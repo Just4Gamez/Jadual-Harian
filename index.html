@@ -131,8 +131,8 @@ select{max-width:60%}
 .days input:checked+span{background:var(--sky2);border-color:var(--sky2);color:#fff}
 .days input:focus-visible+span{outline:3px solid var(--sky2);outline-offset:2px}
 .sw{position:relative;width:54px;height:32px;flex:none}
-.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s;pointer-events:none}
 .sw span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .sw input:checked+span{background:var(--sky2)}
 .sw input:checked+span::after{transform:translateX(22px)}
@@ -387,6 +387,8 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 
   <section class="page" id="pg-tetapan">
     <div class="sethead"><button type="button" class="wkarr" id="btnBalik" aria-label="Kembali ke senarai">‹</button><b>Tetapan</b></div>
+    <h2>Bahasa</h2>
+    <div class="set"><div class="row" style="display:block"><div class="tema" id="setBahasa"><button type="button" data-bh="ms" aria-pressed="true">Bahasa Melayu</button><button type="button" data-bh="en" aria-pressed="false">English</button></div></div></div>
     <h2>Warna tema</h2>
     <div class="set"><div class="row" style="display:block"><div class="tema" id="setTema"></div></div></div>
     <h2>Zon</h2>
@@ -517,6 +519,86 @@ const LN=NATIVE&&window.capacitorLocalNotifications?window.capacitorLocalNotific
 let S=Object.assign({},ASAL,LS.get('jh_tetapan',{}));
 if(!LS.get('jh_tetapan',null)){const wz=(LS.raw('ws_zone_pref')||'').replace(/"/g,'');if(ZON.some(z=>z[0]===wz))S.zon=wz}
 const simpanS=()=>LS.set('jh_tetapan',S);
+// Bahasa: Melayu (asal) atau English. Teks diterjemah terus pada skrin.
+const EN={
+'Tugasan':'Tasks','Kalendar':'Calendar','Habit':'Habits','Fokus':'Focus','Matriks':'Matrix','Tetapan':'Settings','Menu':'Menu',
+'Hari ini':'Today','Esok':'Tomorrow','7 hari akan datang':'Next 7 days','Tiada tugasan':'No tasks',
+'Bulan lepas':'Last month','Bulan depan':'Next month','Kembali ke senarai':'Back to list',
+'+ Tambah habit':'+ Add habit','Tambah habit':'Add habit','Ubah habit':'Edit habit','jumlah hari':'total days','Habit disimpan':'Habit saved','Habit dibuang':'Habit removed',
+'Mula':'Start','Jeda':'Pause','Sambung':'Resume','Set semula':'Reset','Sedang fokus':'Focusing','Dijeda':'Paused','Fokus siap':'Focus done','Rehat sekejap 5 minit':'Take a 5 minute break','Fokus siap. Rehat sekejap 5 minit':'Focus done. Take a 5 minute break',
+'Penting dan segera':'Important and urgent','Penting, tak segera':'Important, not urgent','Segera, tak penting':'Urgent, not important','Tak segera, tak penting':'Not urgent, not important','+ Tambah':'+ Add','Tambah':'Add','Nama tugasan':'Task name',
+'Warna tema':'Theme colour','Putih':'White','Merah jambu':'Pink','Pudina':'Mint','Ungu lembut':'Soft purple','Biru langit':'Sky blue','Hitam':'Black',
+'Bahasa':'Language','Zon':'Zone','Zon JAKIM':'JAKIM zone','Untuk susun masa zikir dan kerja rumah ikut Maghrib':'Used to place zikir and chores around Maghrib',
+'Rutin awak':'Your routine','Hari kerja':'Work days','Mula kerja':'Start work','Habis kerja':'Finish work','Main Free Fire':'Play Free Fire','Tidur':'Sleep',
+'Hari kemas besar':'Big cleaning day','Cadar, kipas atau tingkap':'Bedsheets, fan or windows','Slot edit video / Canva':'Video / Canva editing slot','Waktu malam, boleh langkau':'At night, can be skipped',
+'Peringatan':'Reminders','Notifikasi':'Notifications','Belum dihidupkan':'Not turned on','Hidup':'On','Menunggu kebenaran':'Waiting for permission','Disekat dalam tetapan telefon':'Blocked in phone settings','Pelayar ini tidak sokong notifikasi':'This browser does not support notifications','Tiada kebenaran. Benarkan dalam tetapan telefon':'No permission. Allow it in phone settings',
+'Ingatkan lebih awal':'Remind earlier','Tepat pada waktu':'On time','5 minit sebelum':'5 minutes before','10 minit sebelum':'10 minutes before','Cuba peringatan':'Test a reminder','Uji':'Test',
+'Peringatan keluar bila apps ini dibuka atau baru ditutup. Untuk peringatan walaupun skrin mati, pasang apps Android di bawah.':'Reminders show while this app is open or just closed. For reminders even when the screen is off, install the Android app below.',
+'Peringatan dijadualkan dalam telefon dan berbunyi walaupun skrin mati. Kalau tak berbunyi, pastikan notifikasi Jadual Harian dibenarkan dan penjimat bateri tidak menyekatnya.':'Reminders are scheduled on the phone and ring even when the screen is off. If they do not ring, make sure Jadual Harian notifications are allowed and battery saver is not blocking them.',
+'Apps Android (APK)':'Android app (APK)','Peringatan berbunyi walaupun skrin mati':'Reminders ring even when the screen is off','Muat turun':'Download',
+'Kosongkan tanda hari ini':'Clear today\'s ticks','Kosongkan':'Clear','Buang semua ubahan masa':'Remove all time changes','Tugasan sendiri tidak dibuang':'Your own tasks are kept',
+'Tambah tugasan':'Add task','Ubah tugasan':'Edit task','Nama':'Name','Masa':'Time','Jenis':'Type','Ulang':'Repeat','Ubah untuk':'Change for','Tarikh':'Date','Pilih hari':'Choose days',
+'Kerja rumah':'Chores','Zikir dan ibadah':'Zikir and worship','Senaman':'Exercise','Edit video / Canva':'Edit video / Canva','Game dan hiburan':'Games and fun',
+'Buang':'Remove','Buang?':'Remove?','Sembunyi':'Hide','Batal':'Cancel','Simpan':'Save','Tutup':'Close','Kembali ke asal untuk semua hari':'Back to original for all days','Kembali ke asal':'Back to original',
+'Contoh: Edit video live San':'Example: Edit San\'s live video','Contoh: Minum air 8 gelas':'Example: Drink 8 glasses of water','Ikon':'Icon','Kali':'Times','Berapa kali':'How many times',
+'Zikir':'Zikir','Nama zikir atau selawat':'Zikir or selawat name','Tambah zikir atau selawat':'Add zikir or selawat','Ubah masa atau nama':'Change time or name','+ Tambah atau buang':'+ Add or remove',
+'Belum ada senarai. Tambah zikir atau selawat yang awak amalkan di bawah, contoh Istighfar 100 kali.':'No list yet. Add the zikir or selawat you practise below, for example Istighfar 100 times.',
+'Tekan untuk buat senarai zikir':'Tap to make a zikir list','Dah siap':'Done','Siap':'Done','Dibuang dari senarai':'Removed from the list','Semua siap. Alhamdulillah!':'All done. Alhamdulillah!',
+'Sekali sahaja (pilih tarikh)':'Once only (choose a date)','Setiap hari':'Every day','Setiap hari kerja':'Every work day','Setiap hari cuti':'Every day off','Semua hari':'All days','Hari ini sahaja':'Today only','hari ini':'today',
+'Kalau pilih Semua hari, Tetapan pun ditukar sekali.':'If you choose All days, Settings change too.','Pilih sekurang-kurangnya satu hari':'Choose at least one day','Pilih tarikh dahulu':'Choose a date first',
+'Tugasan disimpan':'Task saved','Tugasan dikemas kini':'Task updated','Tugasan dibuang':'Task removed','Disimpan untuk semua hari':'Saved for all days',
+'Disembunyikan. Tetapan > Set semula untuk tunjuk balik':'Hidden. Settings > Reset to show it again','Semua ubahan masa dibuang':'All time changes removed','Tanda hari ini dikosongkan':'Today\'s ticks cleared',
+'Waktu solat ikut JAKIM, jadi tak boleh diubah':'Prayer times follow JAKIM, so they cannot be changed','Uji peringatan':'Test reminder','Kalau nampak ini, peringatan berfungsi':'If you see this, reminders work',
+'Alhamdulillah, semua siap hari ini!':'Alhamdulillah, all done today!','Peringatan jadual':'Schedule reminders','Peringatan tugasan harian':'Daily task reminders',
+'Pagi':'Morning','Tengah hari dan petang':'Afternoon and evening','Malam':'Night',
+'Zikir pagi':'Morning zikir','Zikir petang':'Evening zikir','Zikir sebelum tidur':'Zikir before sleep','Senaman 15 minit':'15 minute exercise','Kerja':'Work',
+'Balik dan rehat sekejap':'Home and a short rest','Minum, mandi, lepaskan penat':'Drink, shower, unwind','Makan malam':'Dinner','Tiada kerja rumah malam ini':'No chores tonight','Rehat. Simpan tenaga untuk hujung minggu':'Rest. Save energy for the weekend',
+'Selawat malam Jumaat':'Thursday night selawat','Contoh 100 kali, ikut kemampuan':'For example 100 times, as you can','Kalau ada kerja. Kalau tiada, langkau':'If there is work. If not, skip it','Kalau ada kerja edit. Kalau tiada, rehat':'If there is editing work. If not, rest',
+'Semak senarai esok':'Check tomorrow\'s list','Tekan Esok di atas':'Tap Tomorrow above','Paling lewat 1:00 pagi':'Latest 1:00 am','5 minit selepas Subuh':'5 minutes after Subuh','10 minit selepas Maghrib':'10 minutes after Maghrib','5 minit':'5 min',
+'Sapu bilik':'Sweep the room','Sapu bawah katil dan sudut bilik':'Sweep under the bed and room corners','Lap habuk bilik':'Dust the room','Meja, rak, almari, suis lampu. Buat dari atas ke bawah':'Desk, shelves, wardrobe, light switches. Work from top to bottom',
+'Cuci tandas':'Clean the toilet','Mangkuk, lantai, sinki dan cermin':'Bowl, floor, sink and mirror','Cuci cadar':'Wash the bedsheets','Masuk mesin dulu, buat kerja lain sementara mesin jalan':'Put them in the machine first, do other work while it runs',
+'Bersihkan kipas':'Clean the fan','Matikan suis, lap bilah dengan kain lembap':'Switch off, wipe the blades with a damp cloth','Bersihkan tingkap':'Clean the windows','Lap cermin dan bingkai, bahagian luar kalau selamat':'Wipe the glass and frames, the outside if safe',
+'Sapu habuk yang jatuh dari kipas atau tingkap':'Sweep the dust from the fan or windows','Pasang cadar bersih':'Put on clean bedsheets','Cuci langsir':'Wash the curtains','Sebulan sekali: tanggal, masuk mesin, jemur, pasang semula':'Once a month: take down, wash, dry, hang back',
+'Jalan pantas atau regangan santai':'Brisk walk or easy stretching','Kardio ringan: jumping jack, lari setempat':'Light cardio: jumping jacks, running in place','Kaki: squat, lunge, angkat tumit':'Legs: squats, lunges, calf raises',
+'Atas badan: push-up (boleh atas lutut), plank':'Upper body: push-ups (knees are fine), plank','Regangan dan yoga ringan':'Stretching and light yoga','Kardio ringan: lari setempat, high knees':'Light cardio: running in place, high knees','Seluruh badan: squat, push-up, plank':'Full body: squats, push-ups, plank',
+'Ahad':'Sunday','Isnin':'Monday','Selasa':'Tuesday','Rabu':'Wednesday','Khamis':'Thursday','Jumaat':'Friday','Sabtu':'Saturday',
+'Aha':'Sun','Isn':'Mon','Sel':'Tue','Rab':'Wed','Kha':'Thu','Jum':'Fri','Sab':'Sat'};
+const HARI_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BULAN_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ENPRE=[['Ditambah: ','Added: '],['Dah siap: ','Done: '],['Tanda siap: ','Mark done: '],['Buang: ','Remove: '],['Senarai: ','List: '],['Habit ditambah: ','Habit added: '],['Tambah: ','Add: '],['Ubah habit: ','Edit habit: '],
+ ['Dipindah ke setiap ','Moved to every '],['Disimpan untuk setiap ','Saved for every '],['Dipindah ke ','Moved to '],['Tugasan disimpan untuk ','Task saved for '],['Disimpan untuk ','Saved for '],
+ ['Cadangan berhenti pukul ','Suggest stopping at '],['Sesi siap hari ini: ','Sessions done today: '],['Hari ini ','Today '],['Setiap ','Every ']];
+const BI=()=>S.bahasa==='en';
+function trMasa(a){
+  a=a.replace(/(\d{1,2}:\d\d) (pagi|tengah hari|t\.hari|petang|malam)/g,(x,t,p)=>t+(p==='pagi'?' am':' pm'));
+  a=a.replace(/\b(Ahad|Isnin|Selasa|Rabu|Khamis|Jumaat|Sabtu|Aha|Isn|Sel|Rab|Kha|Jum|Sab)\b/g,x=>EN[x]);
+  const B=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  a=a.replace(/\b(Januari|Februari|Mac|April|Mei|Jun|Julai|Ogos|September|Oktober|November|Disember)\b/g,x=>BULAN_EN[B.indexOf(x)]);
+  return a.replace(/(\d+) minit lagi/g,'$1 min left').replace(/(\d+) minit\b/g,'$1 min').replace(/(\d+) kali\b/g,'$1 times').replace(/(\d+\/\d+) ditanda/g,'$1 ticked').replace(/ hingga /g,' to ')}
+function tr1(a){if(EN[a]!=null)return EN[a];
+  let m;
+  if((m=a.match(/^(.+) sahaja$/)))return tr1(m[1])+' only';
+  if(a.includes(' · '))return a.split(' · ').map(tr1).join(' · ');
+  if((m=a.match(/^(.+) ditanda$/))&&/\d/.test(m[1]))return trMasa(a);
+  if(a==='tekan untuk buka')return'tap to open';
+  for(const[p,e]of ENPRE)if(a.startsWith(p)&&a.length>p.length){const r=a.slice(p.length);return e+(/etiap $/.test(p)?r.split(', ').map(tr1).join(', '):tr1(r))}
+  if((m=a.match(/^([\s\S]+?)\. (\d+ minit)$/)))return tr1(m[1])+'. '+trMasa(m[2]);
+  if((m=a.match(/^([\s\S]+?)\. ([\s\S]+)$/))&&EN[m[1]]!=null)return EN[m[1]]+'. '+tr1(m[2]);
+  if(/\d/.test(a))return trMasa(a);
+  return a}
+function tr(s){if(!BI()||s==null)return s;s=String(s);const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[2]?m[1]+tr1(m[2])+m[3]:s}
+// Terjemah apa yang ada pada skrin (dan apa yang dilukis semula)
+const TRA=['placeholder','aria-label','title'];
+function trNod(root){if(!BI()||!root||!root.nodeType)return;if(root.nodeType===3){root=root.parentNode;if(!root)return}
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while((n=w.nextNode()))L.push(n);
+  L.forEach(t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;if(p.closest&&p.closest('[data-asal]'))return;const v=tr(t.nodeValue);if(v!==t.nodeValue)t.nodeValue=v});
+  const els=root.querySelectorAll?[root,...root.querySelectorAll('[placeholder],[aria-label],[title]')]:[];
+  els.forEach(e=>{if(!e.getAttribute)return;TRA.forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}})})}
+let trObs=null;
+function mulaBahasa(){document.documentElement.lang=BI()?'en':'ms';if(!BI())return;trNod(document.body);
+  trObs=new MutationObserver(ms=>{trObs.disconnect();try{ms.forEach(m=>{if(m.type==='characterData')trNod(m.target.parentNode||m.target);else if(m.type==='attributes')trNod(m.target);else m.addedNodes.forEach(x=>trNod(x))})}catch(e){}
+    trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA})});
+  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA})}
+
 const TEMA=[['putih','Putih','#ffffff'],['jambu','Merah jambu','#ffd9e8'],['pudina','Pudina','#cdf2e0'],['ungu','Ungu lembut','#e3d9ff'],['biru','Biru langit','#d3ecfe'],['gelap','Hitam','#000000']];
 function pakaiTema(){const t=TEMA.some(x=>x[0]===S.tema)?S.tema:'putih';document.documentElement.dataset.tema=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='gelap'?'#000000':(TEMA.find(x=>x[0]===t)[2]);
   const box=document.getElementById('setTema');if(box)box.innerHTML=TEMA.map(([k,n,c])=>'<button type="button" data-tema="'+k+'" aria-pressed="'+(k===t)+'"><i style="background:'+c+'"></i>'+n+'</button>').join('')}
@@ -647,6 +729,7 @@ function beritahu(t,b){
     else new Notification(t,{body:b})}}catch(e){}
   toast(t+(b?': '+b:''));bunyi()}
 function bunyi(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.6)}catch(e){}}
+const badanIngat=(i,awal)=>(awal?awal+(BI()?' min before, ':' minit lagi, '):'')+tr(jam(i.min))+(i.d?'. '+tr(i.d):'');
 const bolehIngat=i=>(i.tick||i.id==='tidur'||i.id==='balik');
 const hashId=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
 let lnTm,lnSig='';
@@ -656,7 +739,7 @@ function jadualNative(){if(!LN)return;clearTimeout(lnTm);lnTm=setTimeout(async()
   if(S.notif)for(let k=0;k<7;k++){const d=addDays(now,k),key=ymd(d),{L}=binaHari(d),done=new Set(tanda(key));
     L.forEach(i=>{if(!bolehIngat(i)||(i.tick&&done.has(i.id)))return;
       const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,i.min-awal,0,0);if(at<=now)return;
-      list.push({id:hashId(key+'|'+i.id),title:i.nama,body:(awal?awal+' minit lagi, ':'')+jam(i.min)+(i.d?'. '+i.d:''),schedule:{at,allowWhileIdle:true},channelId:'peringatan_v1',smallIcon:'ic_stat_jadual',iconColor:'#3BA9E8'})})}
+      list.push({id:hashId(key+'|'+i.id),title:tr(i.nama),body:badanIngat(i,awal),schedule:{at,allowWhileIdle:true},channelId:'peringatan_v1',smallIcon:'ic_stat_jadual',iconColor:'#3BA9E8'})})}
   list.sort((a,b)=>a.schedule.at-b.schedule.at);const pilih=list.slice(0,150);
   const sig=pilih.map(n=>n.id+'@'+n.schedule.at.getTime()+n.title).join(',');if(sig===lnSig)return;
   const p=await LN.getPending(),lama=p&&p.notifications?p.notifications.filter(n=>n.id!==FOKUS_ID):[];if(lama.length)await LN.cancel({notifications:lama.map(n=>({id:n.id}))});
@@ -668,7 +751,7 @@ function jadualPeringatan(){timers.forEach(clearTimeout);timers=[];if(NATIVE){ja
     const at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,i.min-awal,0,0),ms=at-now;
     if(ms<-60000||ms>864e5||sent.ids.includes(i.id))return;
     timers.push(setTimeout(()=>{const s=LS.get('jh_dihantar',{k,ids:[]});if(s.k!==k){s.k=k;s.ids=[]}if(s.ids.includes(i.id))return;s.ids.push(i.id);LS.set('jh_dihantar',s);
-      beritahu(i.nama,(awal?awal+' minit lagi, ':'')+jam(i.min)+(i.d?'. '+i.d:''));render()},Math.max(0,ms)))});
+      beritahu(tr(i.nama),badanIngat(i,awal));render()},Math.max(0,ms)))});
   LS.set('jh_dihantar',sent)}
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5000)}
 async function notifTxt(){const el=$('#notifState');
@@ -680,7 +763,8 @@ async function notifTxt(){const el=$('#notifState');
 function isiTetapan(){const sz=$('#setZon');sz.innerHTML=ZON.map(z=>'<option value="'+z[0]+'">'+z[0]+' · '+esc(z[1])+': '+esc(z[2])+'</option>').join('');sz.value=S.zon;
   $('#setHari').innerHTML=[1,2,3,4,5,6,0].map(i=>'<label><input type="checkbox" id="hk'+i+'" value="'+i+'"'+(S.kerja.includes(i)?' checked':'')+'><span>'+HARI[i].slice(0,3)+'</span></label>').join('');
   $('#setKemas').innerHTML=[6,0,1,2,3,4,5].map(i=>'<option value="'+i+'">'+HARI[i]+'</option>').join('');$('#setKemas').value=String(S.kemas);
-  $('#setMula').value=S.mula;$('#setTamat').value=S.tamat;$('#setFF').value=S.ff;$('#setTidur').value=S.tidur;$('#setEdit').checked=!!S.edit;$('#setNotif').checked=!!S.notif;$('#setAwal').value=String(S.awal);notifTxt()}
+  $('#setMula').value=S.mula;$('#setTamat').value=S.tamat;$('#setFF').value=S.ff;$('#setTidur').value=S.tidur;$('#setEdit').checked=!!S.edit;$('#setNotif').checked=!!S.notif;$('#setAwal').value=String(S.awal);notifTxt();
+  document.querySelectorAll('#setBahasa [data-bh]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bh===(S.bahasa||'ms'))))}
 
 // Peristiwa
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.pg;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+pg));scrollTo(0,0);render()}));
@@ -702,6 +786,7 @@ $('#zAdd').addEventListener('submit',e=>{e.preventDefault();if(!ZP)return;const 
   let kali=parseInt(f.elements.k.value,10);kali=kali>0?Math.min(kali,9999):0;
   const all=LS.get(SUBK,{}),L=subList(ZP.id);L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),nama:nama.slice(0,60),kali});all[ZP.id]=L;LS.set(SUBK,all);
   const k=ymd(addDays(new Date(),off));subSiap(k,ZP.id);f.reset();lukisZ();render();f.elements.n.focus();toast('Ditambah: '+nama)});
+$('#setBahasa').addEventListener('click',e=>{const b=e.target.closest('[data-bh]');if(!b||b.dataset.bh===(S.bahasa||'ms'))return;S.bahasa=b.dataset.bh;simpanS();try{sessionStorage.setItem('jh_buka','tetapan')}catch(x){}location.reload()});
 $('#setTema').addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(!b)return;S.tema=b.dataset.tema;simpanS();pakaiTema();render()});
 $('#btnSet').addEventListener('click',()=>document.querySelector('nav button[data-pg="'+(pg==='tetapan'?'hari':'tetapan')+'"]').click());
 $('#btnBalik').addEventListener('click',()=>document.querySelector('nav button[data-pg="hari"]').click());
@@ -733,7 +818,7 @@ function bukaTambah(){const d=addDays(new Date(),off);ED={baru:true,d};$('#fTaju
   tunjuk($('#wKat'),true);tunjuk($('#wUlang'),true);tunjuk($('#wSkop'),false);tunjuk($('#fBuang'),false);tunjuk($('#fAsal'),false);tunjukHari();bukaDlg();$('#fNama').focus()}
 function bukaUbah(id){const d=addDays(new Date(),off),it=binaHari(d).L.find(i=>i.id===id);if(!it)return;
   if(it.cat==='solat'){toast('Waktu solat ikut JAKIM, jadi tak boleh diubah');return}
-  ED={id,d,it};$('#fTajuk').textContent='Ubah tugasan';$('#fNama').value=it.nama;$('#fMasa').value=hhmm(it.min);
+  ED={id,d,it};$('#fTajuk').textContent='Ubah tugasan';$('#fNama').value=it.user?it.nama:tr(it.nama);$('#fMasa').value=hhmm(it.min);
   if(it.user){const t=LS.get('jh_sendiri',[]).find(x=>String(x.id)===String(it.user));if(!t)return;ED.own=t;isiUlang(d);const u0=ulangOf(t);$('#fUlang').value=u0==='mingguan'?'hari':u0;isiHari(hariTugas(t,d));setTarikh(u0==='sekali'&&t.tarikh?t.tarikh:ymd(d));
     $('#fKat').value=t.cat||'tugas';$('#fNota').textContent='';$('#fBuang').textContent='Buang';
     tunjuk($('#wKat'),true);tunjuk($('#wUlang'),true);tunjuk($('#wSkop'),false);tunjuk($('#fAsal'),false)}
@@ -777,7 +862,7 @@ $('#frm').addEventListener('submit',e=>{e.preventDefault();const nama=$('#fNama'
     const t={id:ED.own?ED.own.id:Date.now(),nama,masa,cat:$('#fKat').value,ulang:u,tarikh:u==='sekali'?tk:ymd(d),dow:d.getDay(),hari:u==='hari'?hs:undefined};
     const list=LS.get('jh_sendiri',[]).filter(x=>!ED.own||String(x.id)!==String(ED.own.id));list.push(t);LS.set('jh_sendiri',list);tutup();render();
     const lain=u==='sekali'&&tk!==ymd(d);toast(lain?(ED.baru?'Tugasan disimpan untuk ':'Dipindah ke ')+$('#fTarikhHari').textContent:(ED.baru?'Tugasan disimpan':'Tugasan dikemas kini'));return}
-  const sk=$('#fSkop').value,o={};if(sk==='pilih'&&!hariDipilih().length){toast('Pilih sekurang-kurangnya satu hari');return}if(nama!==ED.it.nama)o.nama=nama;if(masa!==hhmm(ED.it.min))o.masa=masa;
+  const sk=$('#fSkop').value,o={};if(sk==='pilih'&&!hariDipilih().length){toast('Pilih sekurang-kurangnya satu hari');return}if(nama!==ED.it.nama&&nama!==tr(ED.it.nama))o.nama=nama;if(masa!==hhmm(ED.it.min))o.masa=masa;
   if(sk==='semua'&&SETMAP[ED.id]&&o.masa){S[SETMAP[ED.id]]=o.masa;simpanS();isiTetapan();const U=LS.get('jh_ubah',{});if(U[ED.id]&&U[ED.id].semua){delete U[ED.id].semua.masa;LS.set('jh_ubah',U)}delete o.masa}
   let ke=d;if(sk==='tarikh'){const tk=$('#fTarikh').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(tk)){toast('Pilih tarikh dahulu');return}
     const[y,m,dd]=tk.split('-').map(Number);ke=new Date(y,m-1,dd);if(ymd(ke)!==ymd(d))pindahTarikh(ED.id,d,ke)}
@@ -844,11 +929,11 @@ const hTanda=(h,k)=>h.link?tanda(k).includes(h.id):(LS.get('jh_habit_tanda',{})[
 function hSet(h,k,on){if(h.link){setTanda(k,h.id,on);subList(h.id).forEach(x=>setTanda(k,h.id+'::'+x.id,on));return}
   const all=LS.get('jh_habit_tanda',{}),a=new Set(all[k]||[]);on?a.add(h.id):a.delete(h.id);all[k]=[...a];LS.set('jh_habit_tanda',all)}
 function hJumlah(h){const all=h.link?LS.get('jh_tanda',{}):LS.get('jh_habit_tanda',{});return Object.values(all).filter(a=>Array.isArray(a)&&a.includes(h.id)).length}
-function renderHabit(){const t=new Date(),mon=addDays(t,-((t.getDay()+6)%7)),HS1=['I','S','R','K','J','S','A'];
+function renderHabit(){const t=new Date(),mon=addDays(t,-((t.getDay()+6)%7)),HS1=BI()?['M','T','W','T','F','S','S']:['I','S','R','K','J','S','A'];
   $('#habitList').innerHTML='<div class="hgrp">'+habits().map(h=>{const n=hJumlah(h);
     return'<div class="hb"><div class="htop"><button type="button" class="hik" data-hed="'+esc(h.id)+'" aria-label="Ubah habit: '+esc(h.nama)+'">'+esc(h.ikon||'✅')+'</button><button type="button" class="hnm" data-hed="'+esc(h.id)+'">'+esc(h.nama)+'</button><span class="hjum"><b>'+n+'</b><small>jumlah hari</small></span></div>'
     +'<div class="hweek">'+[0,1,2,3,4,5,6].map(x=>{const d=addDays(mon,x),k=ymd(d),on=hTanda(h,k),dpn=d>t&&k!==ymd(t);
-      return'<button type="button" class="hd'+(on?' on':'')+(k===ymd(t)?' kini':'')+'" data-h="'+esc(h.id)+'|'+k+'"'+(dpn?' disabled':'')+' aria-pressed="'+on+'" aria-label="'+esc(h.nama)+' '+HARI[d.getDay()]+'"><small>'+HS1[x]+'</small><span>'+TK+'</span></button>'}).join('')+'</div></div>'}).join('')+'</div>'}
+      return'<button type="button" class="hd'+(on?' on':'')+(k===ymd(t)?' kini':'')+'" data-h="'+esc(h.id)+'|'+k+'"'+(dpn?' disabled':'')+' aria-pressed="'+on+'" aria-label="'+esc(tr(h.nama)+' '+(BI()?HARI_EN:HARI)[d.getDay()])+'"><small>'+HS1[x]+'</small><span>'+TK+'</span></button>'}).join('')+'</div></div>'}).join('')+'</div>'}
 // Fokus
 let FK=Object.assign({min:25,akhir:0,baki:0,sesi:{}},LS.get('jh_fokus',{}));let fTm;
 const FOKUS_ID=990001;
@@ -861,8 +946,8 @@ function renderFokus(){$('#fPilih').innerHTML=[25,15,5].map(m=>'<button type="bu
   $('#fLabel').textContent=FK.akhir?'Sedang fokus':FK.baki?'Dijeda':'Fokus';
   const n=FK.sesi[ymd(new Date())]||0;$('#fSesi').textContent=n?'Sesi siap hari ini: '+n:''}
 function fJalan(){clearInterval(fTm);if(!FK.akhir)return;fTm=setInterval(()=>{if(fBaki()<=0){fTamat();return}if(pg==='fokus')renderFokus()},500)}
-function fTamat(){clearInterval(fTm);FK.akhir=0;FK.baki=0;const k=ymd(new Date());FK.sesi[k]=(FK.sesi[k]||0)+1;simpanF();if(!NATIVE)beritahu('Fokus siap','Rehat sekejap 5 minit');else toast('Fokus siap. Rehat sekejap 5 minit');renderFokus()}
-function fNotif(on){if(!LN)return;LN.cancel({notifications:[{id:FOKUS_ID}]}).catch(()=>{}).then(()=>{if(on&&FK.akhir)LN.schedule({notifications:[{id:FOKUS_ID,title:'Fokus siap',body:'Rehat sekejap 5 minit',schedule:{at:new Date(FK.akhir),allowWhileIdle:true},channelId:'peringatan_v1',smallIcon:'ic_stat_jadual',iconColor:'#3BA9E8'}]}).catch(()=>{})})}
+function fTamat(){clearInterval(fTm);FK.akhir=0;FK.baki=0;const k=ymd(new Date());FK.sesi[k]=(FK.sesi[k]||0)+1;simpanF();if(!NATIVE)beritahu(tr('Fokus siap'),tr('Rehat sekejap 5 minit'));else toast('Fokus siap. Rehat sekejap 5 minit');renderFokus()}
+function fNotif(on){if(!LN)return;LN.cancel({notifications:[{id:FOKUS_ID}]}).catch(()=>{}).then(()=>{if(on&&FK.akhir)LN.schedule({notifications:[{id:FOKUS_ID,title:tr('Fokus siap'),body:tr('Rehat sekejap 5 minit'),schedule:{at:new Date(FK.akhir),allowWhileIdle:true},channelId:'peringatan_v1',smallIcon:'ic_stat_jadual',iconColor:'#3BA9E8'}]}).catch(()=>{})})}
 // Matriks
 const MQ=[[1,'Penting dan segera','#c62828'],[2,'Penting, tak segera','#9a5b00'],[3,'Segera, tak penting','#2456b8'],[4,'Tak segera, tak penting','#0f7a4f']];
 const mData=()=>{const m=LS.get('jh_matriks',{});[1,2,3,4].forEach(q=>{if(!Array.isArray(m[q]))m[q]=[]});return m};
@@ -872,7 +957,7 @@ function renderMatriks(){const M=mData();$('#mGrid').innerHTML=MQ.map(([q,n,c])=
 // Widget skrin utama (APK)
 const WG=NATIVE&&CAPX.registerPlugin?CAPX.registerPlugin('JadualWidget'):null;let wgSig='';
 function kemasWidget(){if(!WG)return;try{const t=new Date(),k=ymd(t),{L}=binaHari(t),d=new Set(tanda(k)),A=L.filter(bolehTanda);
-  const baris=A.map(i=>(d.has(i.id)?'✓ ':'○ ')+jamPendek(i.min)+'  '+i.nama),tajuk='Hari ini '+A.filter(i=>d.has(i.id)).length+'/'+A.length;
+  const baris=A.map(i=>(d.has(i.id)?'✓ ':'○ ')+tr(jamPendek(i.min))+'  '+(i.user?i.nama:tr(i.nama))),tajuk=tr('Hari ini '+A.filter(i=>d.has(i.id)).length+'/'+A.length);
   const sig=k+tajuk+baris.join('|');if(sig===wgSig)return;wgSig=sig;WG.simpan({tajuk,baris:baris.join('\n'),tarikh:k}).catch(()=>{})}catch(e){}}
 const JUDUL={hari:'Tugasan',kalendar:'Kalendar',habit:'Habit',fokus:'Fokus',matriks:'Matriks',tetapan:'Tetapan'};
 function render(){const t=new Date();$('#judul').textContent=JUDUL[pg]||'Tugasan';
@@ -897,12 +982,12 @@ $('#habitList').addEventListener('click',e=>{const b=e.target.closest('[data-h]'
   const ed=e.target.closest('[data-hed]');if(ed)bukaHabit(ed.dataset.hed)});
 const dH=$('#dlgH');let HE=null,hIk='💧';
 function lukisIkon(){$('#hIkon').innerHTML=IKON.map(x=>'<button type="button" data-ik="'+x+'" aria-pressed="'+(x===hIk)+'">'+x+'</button>').join('')}
-function bukaHabit(id){HE=id?habits().find(h=>h.id===id)||null:null;$('#hTajuk').textContent=HE?'Ubah habit':'Tambah habit';$('#hNama').value=HE?HE.nama:'';hIk=HE?HE.ikon:'💧';lukisIkon();$('#hBuang').hidden=!HE;dH.showModal?dH.showModal():dH.setAttribute('open','')}
+function bukaHabit(id){HE=id?habits().find(h=>h.id===id)||null:null;$('#hTajuk').textContent=HE?'Ubah habit':'Tambah habit';$('#hNama').value=HE?tr(HE.nama):'';hIk=HE?HE.ikon:'💧';lukisIkon();$('#hBuang').hidden=!HE;dH.showModal?dH.showModal():dH.setAttribute('open','')}
 const tutupH=()=>dH.close?dH.close():dH.removeAttribute('open');
 $('#hTambah').addEventListener('click',()=>bukaHabit(null));$('#hBatal').addEventListener('click',tutupH);
 $('#hIkon').addEventListener('click',e=>{const b=e.target.closest('[data-ik]');if(b){hIk=b.dataset.ik;lukisIkon()}});
 $('#frmH').addEventListener('submit',e=>{e.preventDefault();const nama=$('#hNama').value.trim();if(!nama)return;const H=habits();
-  if(HE){const h=H.find(x=>x.id===HE.id);if(h){h.nama=nama.slice(0,40);h.ikon=hIk}}else H.push({id:'h'+Date.now().toString(36),nama:nama.slice(0,40),ikon:hIk});
+  if(HE){const h=H.find(x=>x.id===HE.id);if(h){if(nama!==tr(h.nama))h.nama=nama.slice(0,40);h.ikon=hIk}}else H.push({id:'h'+Date.now().toString(36),nama:nama.slice(0,40),ikon:hIk});
   LS.set('jh_habit',H);tutupH();render();toast(HE?'Habit disimpan':'Habit ditambah: '+nama)});
 $('#hBuang').addEventListener('click',()=>{if(!HE)return;if(!$('#hBuang').classList.contains('yakin')){$('#hBuang').classList.add('yakin');$('#hBuang').textContent='Buang?';return}
   LS.set('jh_habit',habits().filter(x=>x.id!==HE.id));$('#hBuang').classList.remove('yakin');$('#hBuang').textContent='Buang';tutupH();render();toast('Habit dibuang')});
@@ -922,8 +1007,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sedangTa
 setInterval(()=>{if(!document.hidden&&!sedangTaip())render()},60000);
 
 if(LN)LN.createChannel({id:'peringatan_v1',name:'Peringatan jadual',description:'Peringatan tugasan harian',importance:5,visibility:1,vibration:true}).catch(()=>{});
+if(LN&&LN.addListener)try{const r=LN.addListener('localNotificationActionPerformed',()=>{const b=document.querySelector('nav button[data-pg="hari"]');if(b)b.click()});if(r&&r.catch)r.catch(()=>{})}catch(e){}
 if(NATIVE&&window.capacitorApp&&window.capacitorApp.App)window.capacitorApp.App.addListener('resume',()=>render());
-isiTetapan();render();
+isiTetapan();render();mulaBahasa();
+try{if(sessionStorage.getItem('jh_buka')==='tetapan'){sessionStorage.removeItem('jh_buka');document.querySelector('nav button[data-pg="tetapan"]').click()}}catch(x){}
 muatApi(new Date()).then(ok=>{if(ok)render()});
 muatApi(addDays(new Date(),1)).then(ok=>{if(ok)render()});
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!NATIVE)navigator.serviceWorker.register('sw.js').catch(()=>{});
