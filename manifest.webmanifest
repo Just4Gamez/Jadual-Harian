@@ -1,7 +1,7 @@
 {
   "name": "Jadual Harian",
   "short_name": "Jadual",
-  "description": "Task list harian, kerja rumah, solat dan peringatan",
+  "description": "Task list harian, zikir, kerja rumah dan peringatan",
   "lang": "ms",
   "start_url": "./",
   "scope": "./",

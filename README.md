@@ -1,13 +1,13 @@
 # Jadual Harian
 
-Apps task list harian: solat 5 waktu, zikir dan selawat, kerja rumah yang dibahagi ikut hari, senaman 15 minit, Free Fire, edit video / Canva, dan tugasan sendiri.
+Apps task list harian: zikir dan selawat, kerja rumah yang dibahagi ikut hari, senaman 15 minit, Free Fire, edit video / Canva, dan tugasan sendiri.
 
 - **Hari Ini:** senarai ikut masa, tanda siap, cincin kemajuan dan tugasan seterusnya.
 - **Minggu:** kerja rumah setiap hari dalam minggu ini.
-- **Tetapan:** zon waktu solat JAKIM, hari dan waktu kerja, masa Free Fire dan tidur, hari kemas besar, peringatan.
+- **Tetapan:** zon JAKIM (masa malam disusun ikut Maghrib), hari dan waktu kerja, masa Free Fire dan tidur, hari kemas besar, peringatan.
 - Tekan mana-mana tugasan untuk ubah masa atau nama (hari ini, setiap minggu atau semua hari) atau sembunyikan. Tambah tugasan sendiri dengan pilihan ulang.
 
-Waktu solat dari JAKIM melalui api.waktusolat.app, dengan kiraan anggaran bila tiada internet.
+Solat tidak disenaraikan kerana apps Waktu Azan dah ingatkan. Waktu Maghrib dari JAKIM (api.waktusolat.app) hanya digunakan untuk menyusun masa malam, dengan kiraan anggaran bila tiada internet.
 
 ## Apps Android (APK)
 

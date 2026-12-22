@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jadual Harian</title>
-<meta name="claude:search" content="Apps jadual harian dalam Bahasa Melayu: senarai tugasan setiap hari dengan kotak tanda, waktu solat, kerja rumah yang dibahagi ikut hari, senaman 15 minit dan peringatan. Tab Hari Ini, Minggu dan Tetapan, warna biru langit. Juga dikenali sebagai to-do list, planner harian atau jadual rutin.">
+<meta name="claude:search" content="Apps jadual harian dalam Bahasa Melayu: senarai tugasan setiap hari dengan kotak tanda, zikir dan selawat, kerja rumah yang dibahagi ikut hari, senaman 15 minit dan peringatan. Tab Hari Ini, Minggu dan Tetapan, warna biru langit. Juga dikenali sebagai to-do list, planner harian atau jadual rutin.">
 <meta name="theme-color" content="#3BA9E8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jadual Harian">
 <meta property="og:title" content="Jadual Harian">
-<meta property="og:description" content="Task list setiap hari, solat 5 waktu, kerja rumah, senaman 15 minit dan peringatan pada waktunya.">
+<meta property="og:description" content="Task list setiap hari, zikir dan selawat, kerja rumah, senaman 15 minit dan peringatan pada waktunya.">
 <meta property="og:url" content="https://just4gamez.github.io/Jadual-Harian/">
 <meta property="og:image" content="https://just4gamez.github.io/Jadual-Harian/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Ikon Jadual Harian: papan klip dengan senarai bertanda">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://just4gamez.github.io/Jadual-Harian/og-image.png">
-<meta name="description" content="Task list setiap hari, solat 5 waktu, kerja rumah, senaman 15 minit dan peringatan pada waktunya.">
+<meta name="description" content="Task list setiap hari, zikir dan selawat, kerja rumah, senaman 15 minit dan peringatan pada waktunya.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -166,9 +166,9 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
   </section>
 
   <section class="page" id="pg-tetapan">
-    <h2>Waktu solat</h2>
+    <h2>Zon</h2>
     <div class="set">
-      <div class="row"><label for="setZon">Zon<small>Ikut zon JAKIM</small></label><select id="setZon"></select></div>
+      <div class="row"><label for="setZon">Zon JAKIM<small>Untuk susun masa zikir dan kerja rumah ikut Maghrib</small></label><select id="setZon"></select></div>
     </div>
     <h2>Rutin awak</h2>
     <div class="set">
@@ -184,7 +184,6 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
     <div class="set">
       <div class="row"><label for="setNotif">Notifikasi<small id="notifState">Belum dihidupkan</small></label><div class="sw"><input type="checkbox" id="setNotif"><span></span></div></div>
       <div class="row"><label for="setAwal">Ingatkan lebih awal</label><select id="setAwal"><option value="0">Tepat pada waktu</option><option value="5">5 minit sebelum</option><option value="10">10 minit sebelum</option></select></div>
-      <div class="row"><label for="setNotifSolat">Ingatkan waktu solat juga<small>Matikan kalau Waktu Azan dah ingatkan</small></label><div class="sw"><input type="checkbox" id="setNotifSolat"><span></span></div></div>
       <div class="row"><span class="k">Cuba peringatan</span><button class="btn" type="button" id="btnUji">Uji</button></div>
     </div>
     <div class="note-box" id="notifNote">Peringatan keluar bila apps ini dibuka atau baru ditutup. Untuk peringatan walaupun skrin mati, pasang apps Android di bawah.</div>
@@ -316,25 +315,21 @@ function ulangTxt(t){const u=ulangOf(t);return u==='harian'?'Setiap hari':u==='m
 function binaHari(d){const dow=d.getDay(),kerja=S.kerja.includes(dow),{w,jakim}=waktu(d),L=[];
   const add=(min,id,nama,cat,o={})=>L.push(Object.assign({min,id,nama,cat,tick:true},o));
   const mula=toMin(S.mula),tamat=toMin(S.tamat);
-  add(w.subuh,'subuh','Solat Subuh','solat',{d:'Zikir pagi dan selawat 5 minit selepas solat'});
+  add(w.subuh+10,'zikir-pagi','Zikir pagi dan selawat','zikir',{d:'5 minit selepas Subuh'});
   if(kerja)add(mula,'kerja','Kerja','kerja',{tick:false,d:jam(mula)+' hingga '+jam(tamat)});
   else add(8*60,'senaman','Senaman 15 minit','senam',{d:SENAM[dow]});
   const rumah=kerjaRumah(d);
   if(!kerja&&rumah.length){let t=9*60;rumah.forEach(([id,n,dur,nt])=>{add(t,'r-'+id,n,'rumah',{d:(nt?nt+'. ':'')+dur+' minit'});t+=dur+5})}
   const inKerja=m=>kerja&&m>=mula&&m<tamat;
-  add(w.zohor,'zohor','Solat Zohor','solat',{d:inKerja(w.zohor)?'Waktu rehat kerja':''});
-  add(w.asar,'asar','Solat Asar','solat',{d:inKerja(w.asar)?'Di tempat kerja':''});
   if(!kerja&&dow!==hariKemas()&&S.edit)add(15*60,'edit-petang','Edit video / Canva','edit',{opt:true,d:'Kalau ada kerja edit. Kalau tiada, rehat'});
   if(kerja){add(tamat,'balik','Balik dan rehat sekejap','rehat',{tick:false,d:'Minum, mandi, lepaskan penat'});
     let s=tamat+30;if(s+15>w.maghrib-10)s=Math.max(tamat,w.maghrib-30);
     add(s,'senaman','Senaman 15 minit','senam',{d:SENAM[dow]})}
-  add(w.maghrib,'maghrib','Solat Maghrib','solat',{d:''});
   add(w.maghrib+12,'zikir-petang','Zikir petang dan selawat','zikir',{d:'10 minit selepas Maghrib'});
   add(w.maghrib+25,'makan','Makan malam','makan',{tick:false});
   if(kerja){let t=w.maghrib+50;
     if(rumah.length)rumah.forEach(([id,n,dur,nt])=>{add(t,'r-'+id,n,'rumah',{d:(nt?nt+'. ':'')+dur+' minit'});t+=dur+5});
     else add(t,'rehat-malam','Tiada kerja rumah malam ini','rehat',{tick:false,d:'Rehat. Simpan tenaga untuk hujung minggu'})}
-  add(w.isyak,'isyak','Solat Isyak','solat',{d:''});
   if(dow===4)add(w.isyak+15,'selawat-jumaat','Malam Jumaat: selawat lebih','zikir',{d:'Contoh 100 kali, ikut kemampuan'});
   const ff=toMin(S.ff),tidur=toMin(S.tidur)<6*60?toMin(S.tidur)+1440:toMin(S.tidur);
   add(ff,'ff','Main Free Fire','game',{d:'Cadangan berhenti pukul '+jam(ff+90)});
@@ -369,7 +364,7 @@ function render(){const today=new Date(),d=addDays(today,off),key=ymd(d),{L,jaki
   $('#tarikh').textContent=HARI[today.getDay()]+', '+today.getDate()+' '+BULAN[today.getMonth()]+' '+today.getFullYear();
   const z=zonInfo();$('#zonChip').textContent=z[0];
   document.querySelectorAll('.daynav button').forEach(b=>b.classList.toggle('on',Number(b.dataset.off)===off));
-  $('#srcTxt').textContent=(off?HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+'. ':'')+'Waktu solat '+(jakim?'JAKIM':'anggaran')+' untuk '+z[1]+' ('+z[2]+').';
+  $('#srcTxt').textContent=(off?HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+'. ':'')+'Masa malam disusun ikut waktu Maghrib '+(jakim?'JAKIM':'anggaran')+', zon '+z[0]+'. Solat ikut apps Waktu Azan.';
   const nm=nowMin();let nowId=null;if(off===0){const past=L.filter(i=>i.min<=nm);nowId=past.length?past[past.length-1].id:null}
   const sec=(lo,hi)=>L.filter(i=>i.min>=lo&&i.min<hi);
   const bounds=BAH.map(([t,a,b])=>[t,typeof a==='function'?a(w):a,typeof b==='function'?b(w):b]);
@@ -410,7 +405,7 @@ function beritahu(t,b){
     else new Notification(t,{body:b})}}catch(e){}
   toast(t+(b?': '+b:''));bunyi()}
 function bunyi(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.001,a.currentTime);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.6)}catch(e){}}
-const bolehIngat=i=>(i.tick||i.id==='tidur'||i.id==='balik')&&(i.cat!=='solat'||S.notifSolat);
+const bolehIngat=i=>(i.tick||i.id==='tidur'||i.id==='balik');
 const hashId=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
 let lnTm,lnSig='';
 // APK: jadualkan peringatan 7 hari ke depan dalam telefon (berbunyi walaupun skrin mati)
@@ -443,7 +438,7 @@ async function notifTxt(){const el=$('#notifState');
 function isiTetapan(){const sz=$('#setZon');sz.innerHTML=ZON.map(z=>'<option value="'+z[0]+'">'+z[0]+' · '+esc(z[1])+': '+esc(z[2])+'</option>').join('');sz.value=S.zon;
   $('#setHari').innerHTML=[1,2,3,4,5,6,0].map(i=>'<label><input type="checkbox" id="hk'+i+'" value="'+i+'"'+(S.kerja.includes(i)?' checked':'')+'><span>'+HARI[i].slice(0,3)+'</span></label>').join('');
   $('#setKemas').innerHTML=[6,0,1,2,3,4,5].map(i=>'<option value="'+i+'">'+HARI[i]+'</option>').join('');$('#setKemas').value=String(S.kemas);
-  $('#setMula').value=S.mula;$('#setTamat').value=S.tamat;$('#setFF').value=S.ff;$('#setTidur').value=S.tidur;$('#setEdit').checked=!!S.edit;$('#setNotif').checked=!!S.notif;$('#setNotifSolat').checked=!!S.notifSolat;$('#setAwal').value=String(S.awal);notifTxt()}
+  $('#setMula').value=S.mula;$('#setTamat').value=S.tamat;$('#setFF').value=S.ff;$('#setTidur').value=S.tidur;$('#setEdit').checked=!!S.edit;$('#setNotif').checked=!!S.notif;$('#setAwal').value=String(S.awal);notifTxt()}
 
 // Peristiwa
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.pg;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+pg));scrollTo(0,0);render()}));
@@ -457,7 +452,6 @@ $('#setHari').addEventListener('change',()=>{S.kerja=[...document.querySelectorA
 [['#setMula','mula'],['#setTamat','tamat'],['#setFF','ff'],['#setTidur','tidur']].forEach(([s,k])=>$(s).addEventListener('change',e=>{if(e.target.value){S[k]=e.target.value;simpanS();render()}}));
 $('#setKemas').addEventListener('change',e=>{S.kemas=Number(e.target.value);simpanS();render()});
 $('#setEdit').addEventListener('change',e=>{S.edit=e.target.checked;simpanS();render()});
-$('#setNotifSolat').addEventListener('change',e=>{S.notifSolat=e.target.checked;simpanS();render()});
 $('#setAwal').addEventListener('change',e=>{S.awal=Number(e.target.value);simpanS();render()});
 $('#setNotif').addEventListener('change',async e=>{S.notif=e.target.checked;simpanS();
   if(S.notif&&LN){try{await LN.requestPermissions()}catch(x){}}
