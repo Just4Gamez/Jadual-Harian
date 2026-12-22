@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_akar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:id="@+id/widget_tajuk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Hari ini"
+        android:textColor="#0B5F96"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:paddingBottom="6dp" />
+
+    <TextView
+        android:id="@+id/widget_baris"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="Buka Jadual Harian untuk lihat senarai hari ini"
+        android:textColor="#111A24"
+        android:textSize="14sp"
+        android:lineSpacingExtra="5dp" />
+</LinearLayout>
