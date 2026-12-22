@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jadual Harian</title>
 <meta name="claude:search" content="Apps jadual harian dalam Bahasa Melayu: senarai tugasan setiap hari dengan kotak tanda, zikir dan selawat, kerja rumah yang dibahagi ikut hari, senaman 15 minit dan peringatan. Tab Hari Ini, Minggu dan Tetapan, warna biru langit. Juga dikenali sebagai to-do list, planner harian atau jadual rutin.">
-<meta name="theme-color" content="#3BA9E8">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jadual Harian">
 <meta property="og:title" content="Jadual Harian">
@@ -24,23 +24,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f3f9fe,#0d1a24);--card:light-dark(#ffffff,#152634);--ink:light-dark(#11263a,#e8f2fa);--sub:light-dark(#5b7288,#9db3c6);--line:light-dark(#e2edf6,#24384a);
---sky:#8BD4FD;--sky2:#3BA9E8;--deep:light-dark(#0f6fae,#7cc8f5);
---solat:#16a37f;--zikir:#3b82f6;--rumah:#f08a24;--senam:#e8457a;--game:#8b5cf6;--edit:#d946ef;--kerja:#64748b;--tugas:#0ea5e9}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#f3f5f7;--card:#ffffff;--ink:#111a24;--sub:#3f5163;--line:#cfd8e1;--deep:#0b5f96;--hdr:#ffffff;
+--sky:#8BD4FD;--sky2:var(--deep);
+--solat:#0b7a53;--zikir:#2f6fd6;--rumah:#d8740f;--senam:#d23a6c;--game:#7c4ddb;--edit:#b632c9;--kerja:#5a6878;--tugas:#0b7fb8}
+:root[data-tema=jambu]{--bg:#fff0f5;--ink:#2a1320;--sub:#5c3a4b;--line:#f0c2d4;--deep:#a8285f;--hdr:#ffd9e8}
+:root[data-tema=pudina]{--bg:#ecfaf3;--ink:#0f2a1f;--sub:#355447;--line:#b9e5d1;--deep:#0b6e4a;--hdr:#cdf2e0}
+:root[data-tema=ungu]{--bg:#f4f0ff;--ink:#1d1530;--sub:#4a3f66;--line:#d6c8f5;--deep:#55379f;--hdr:#e3d9ff}
+:root[data-tema=biru]{--bg:#eef7ff;--ink:#0f2235;--sub:#3a5168;--line:#c6dff4;--deep:#0b5f96;--hdr:#d3ecfe}
+:root[data-tema=gelap]{color-scheme:dark;--bg:#000000;--card:#1c1c1e;--ink:#ffffff;--sub:#d6d6d6;--line:#48484a;--deep:#8fd0ff;--hdr:#000000;--solat:#2fc88c;--zikir:#7fb0ff;--rumah:#ffad5c;--senam:#ff7aa8;--game:#b89cff;--edit:#ef8bff;--kerja:#b8c2cc;--tugas:#6fd0ff}
+:root[data-tema=gelap] .btn,:root[data-tema=gelap] .daynav button.on,:root[data-tema=gelap] .days input:checked+span{color:#000}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
-header{background:linear-gradient(180deg,var(--sky) 0%,light-dark(#cfeeff,#123049) 70%,var(--bg) 100%);padding:18px 16px 8px}
+header{background:var(--hdr);padding:18px 16px 8px;border-bottom:1px solid var(--line)}
 .wrap{max-width:720px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:30px;line-height:1.05;margin:0;font-weight:900;color:light-dark(#0b3b5c,#e8f2fa)}
-.date{color:light-dark(#1f4f70,#b9d9ef);font-weight:700;margin-top:4px}
-.chip{background:light-dark(#ffffffcc,#ffffff1a);border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px;color:light-dark(#0b3b5c,#e8f2fa);min-height:40px}
-.hero{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;background:var(--card);border-radius:22px;padding:16px;box-shadow:0 8px 24px light-dark(#3ba9e826,#0006)}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:900;color:var(--ink)}
+.date{color:var(--sub);font-weight:700;margin-top:4px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:800;font-size:13px;color:var(--ink);min-height:40px}
+.hero{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;background:var(--card);border-radius:22px;padding:16px;box-shadow:none;border:2px solid var(--line)}
 .ring{position:relative;width:120px;height:120px}
 .ring svg{width:120px;height:120px;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:900}
@@ -57,7 +62,7 @@ main{padding:8px 16px 16px}
 .src{font-size:13px;color:var(--sub);margin:4px 2px 10px}
 h2{font-size:15px;color:var(--sub);margin:18px 2px 8px;font-weight:900}
 .list{display:grid;gap:8px}
-.it{display:grid;grid-template-columns:64px 40px minmax(0,1fr) 48px;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 10px 10px 12px;border-left:5px solid var(--c,var(--sky2))}
+.it{display:grid;grid-template-columns:64px 40px minmax(0,1fr) 48px;align-items:center;gap:10px;background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 12px;border-left:5px solid var(--c,var(--sky2))}
 .it .t{font-weight:900;font-size:14px;line-height:1.2}
 .it .t small{display:block;font-weight:700;color:var(--sub);font-size:12px}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
@@ -88,7 +93,7 @@ dialog .act .sp{flex:1}
 .stick{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:transparent;display:grid;place-items:center;padding:0;margin-left:2px}
 .stick svg{width:20px;height:20px;opacity:0}
 .srow.on .stick{background:var(--c);border-color:var(--c);color:#fff}.srow.on .stick svg{opacity:1}
-.srow.on .sn{opacity:.75}
+.srow.on .sn{color:var(--sub)}
 .sn{font-weight:700;font-size:15px;line-height:1.3}
 .sk{font-size:13px;font-weight:800;color:var(--c);white-space:nowrap}
 .pm{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:900;line-height:1;color:var(--sub);padding:0}
@@ -134,7 +139,7 @@ select{max-width:60%}
 .sw input:focus-visible+span{outline:3px solid var(--sky2);outline-offset:2px}
 .btn{min-height:44px;border-radius:12px;border:0;background:var(--sky2);color:#fff;font-weight:900;padding:0 16px}
 .btn.ghost{background:var(--line);color:var(--ink)}
-.note-box{font-size:14px;color:var(--sub);background:color-mix(in srgb,var(--sky) 18%,transparent);border-radius:14px;padding:10px 12px;margin:8px 0 12px}
+.note-box{font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 12px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{flex:1;max-width:240px;min-height:64px;border:0;background:transparent;font-weight:800;font-size:13px;color:var(--sub);display:grid;place-items:center;gap:2px;padding:6px 0}
 nav button svg{width:24px;height:24px}
@@ -169,19 +174,22 @@ h2{font-size:14px;margin:14px 2px 6px}
 .it .t{font-size:15px}
 .it .body{min-height:48px;padding:4px 2px;font-size:16px}
 .it .n{font-weight:800;font-size:16px;line-height:1.25}
-.zc{display:inline-block;margin-left:6px;font-size:12px;font-weight:900;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border-radius:99px;padding:1px 8px;vertical-align:2px}
-.edb{width:40px;height:40px;border:0;background:transparent;color:var(--sub);border-radius:10px;display:grid;place-items:center;padding:0;opacity:.7}
+.zc{display:inline-block;margin-left:6px;font-size:12px;font-weight:900;color:var(--ink);background:color-mix(in srgb,var(--c) 15%,transparent);border-radius:99px;padding:1px 8px;vertical-align:2px}
+.edb{width:40px;height:40px;border:0;background:transparent;color:var(--sub);border-radius:10px;display:grid;place-items:center;padding:0}
 .edb svg{width:18px;height:18px}
 .it .tick{width:52px;height:48px;border-radius:14px;border:2px solid var(--solat);background:transparent;font-size:24px;display:grid;place-items:center}
 .it .tick .em{filter:grayscale(1);opacity:.4}
 .it.done .tick{background:var(--solat);border-color:var(--solat)}
 .it.done .tick .em{filter:none;opacity:1}
-.it.done{opacity:.85}
-.it.done .n{text-decoration:line-through;opacity:.55}
+.it.done .n{text-decoration:line-through;color:var(--sub)}
 .it.info{min-height:0;background:transparent;border:0;border-left:4px solid var(--line);padding:2px 6px 2px 10px}
 .it.info .n{font-weight:700;color:var(--sub);font-size:14px}
 .it.info .t{color:var(--sub)}
 @media(max-width:420px){.it{grid-template-columns:50px minmax(0,1fr) 36px 52px;gap:4px}}
+.tema{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tema button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:14px;color:var(--ink)}
+.tema button i{width:24px;height:24px;border-radius:50%;border:1px solid #0003;display:block}
+.tema button[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -222,6 +230,8 @@ h2{font-size:14px;margin:14px 2px 6px}
   </section>
 
   <section class="page" id="pg-tetapan">
+    <h2>Warna tema</h2>
+    <div class="set"><div class="row" style="display:block"><div class="tema" id="setTema"></div></div></div>
     <h2>Zon</h2>
     <div class="set">
       <div class="row"><label for="setZon">Zon JAKIM<small>Untuk susun masa zikir dan kerja rumah ikut Maghrib</small></label><select id="setZon"></select></div>
@@ -330,6 +340,10 @@ const LN=NATIVE&&window.capacitorLocalNotifications?window.capacitorLocalNotific
 let S=Object.assign({},ASAL,LS.get('jh_tetapan',{}));
 if(!LS.get('jh_tetapan',null)){const wz=(LS.raw('ws_zone_pref')||'').replace(/"/g,'');if(ZON.some(z=>z[0]===wz))S.zon=wz}
 const simpanS=()=>LS.set('jh_tetapan',S);
+const TEMA=[['putih','Putih','#ffffff'],['jambu','Merah jambu','#ffd9e8'],['pudina','Pudina','#cdf2e0'],['ungu','Ungu lembut','#e3d9ff'],['biru','Biru langit','#d3ecfe'],['gelap','Hitam','#000000']];
+function pakaiTema(){const t=TEMA.some(x=>x[0]===S.tema)?S.tema:'putih';document.documentElement.dataset.tema=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='gelap'?'#000000':(TEMA.find(x=>x[0]===t)[2]);
+  const box=document.getElementById('setTema');if(box)box.innerHTML=TEMA.map(([k,n,c])=>'<button type="button" data-tema="'+k+'" aria-pressed="'+(k===t)+'"><i style="background:'+c+'"></i>'+n+'</button>').join('')}
+pakaiTema();
 
 // Senaman 15 minit (tanpa alat), ikut hari
 const SENAM=['Jalan pantas atau regangan santai','Kardio ringan: jumping jack, lari setempat','Kaki: squat, lunge, angkat tumit','Atas badan: push-up (boleh atas lutut), plank','Regangan dan yoga ringan','Kardio ringan: lari setempat, high knees','Seluruh badan: squat, push-up, plank'];
@@ -546,6 +560,7 @@ $('#zAdd').addEventListener('submit',e=>{e.preventDefault();if(!ZP)return;const 
   const all=LS.get(SUBK,{}),L=subList(ZP.id);L.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),nama:nama.slice(0,60),kali});all[ZP.id]=L;LS.set(SUBK,all);
   const k=ymd(addDays(new Date(),off));subSiap(k,ZP.id);f.reset();lukisZ();render();f.elements.n.focus();toast('Ditambah: '+nama)});
 $('#minggu').addEventListener('click',e=>{const b=e.target.closest('[data-lihat]');if(!b)return;off=Number(b.dataset.lihat);document.querySelector('nav button[data-pg="hari"]').click()});
+$('#setTema').addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(!b)return;S.tema=b.dataset.tema;simpanS();pakaiTema();render()});
 $('#zonChip').addEventListener('click',()=>{document.querySelector('nav button[data-pg="tetapan"]').click();$('#setZon').focus()});
 $('#setZon').addEventListener('change',async e=>{S.zon=e.target.value;simpanS();render();if(await muatApi(new Date()))render()});
 $('#setHari').addEventListener('change',()=>{S.kerja=[...document.querySelectorAll('#setHari input:checked')].map(x=>Number(x.value));simpanS();render()});
