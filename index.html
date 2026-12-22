@@ -225,6 +225,7 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
     <div class="f" id="wKat"><label for="fKat">Jenis</label><select id="fKat"><option value="tugas">Tugasan</option><option value="rumah">Kerja rumah</option><option value="zikir">Zikir dan ibadah</option><option value="senam">Senaman</option><option value="edit">Edit video / Canva</option><option value="game">Game dan hiburan</option></select></div>
     <div class="f" id="wUlang"><label for="fUlang">Ulang</label><select id="fUlang"></select></div>
     <div class="f" id="wSkop"><label for="fSkop">Ubah untuk</label><select id="fSkop"></select></div>
+    <div class="f" id="wHari"><span class="k" style="font-weight:800;font-size:14px">Pilih hari</span><div class="days" id="fHari"></div></div>
     <div class="act"><button type="button" class="btn ghost" id="fBuang">Buang</button><span class="sp"></span><button type="button" class="btn ghost" id="fBatal">Batal</button><button type="submit" class="btn">Simpan</button></div>
     <button type="button" class="linkbtn" id="fAsal">Kembali ke asal untuk semua hari</button>
   </form>
@@ -332,7 +333,9 @@ const malam=m=>m<4*60?m+1440:m; // 12 hingga 4 pagi dikira malam yang sama
 const hhmm=m=>pad(Math.floor((m%1440)/60))+':'+pad(m%60);
 function ubahUntuk(U,id,d){const u=U&&U[id];if(!u||typeof u!=='object')return null;const o=Object.assign({},u.semua||{},(u.dow||{})[d.getDay()]||{},(u.tarikh||{})[ymd(d)]||{});return Object.keys(o).length?o:null}
 const ulangOf=t=>t.ulang||(t.harian?'harian':'sekali');
-function ulangTxt(t){const u=ulangOf(t);return u==='harian'?'Setiap hari':u==='mingguan'?'Setiap '+HARI[Number(t.dow)]:u==='kerja'?'Setiap hari kerja':u==='cuti'?'Setiap hari cuti':''}
+function hariTugas(t,d){if(Array.isArray(t.hari)&&t.hari.length)return t.hari.map(Number);if(ulangOf(t)==='mingguan')return[Number(t.dow)];return d?[d.getDay()]:[]}
+const SUSUN=[1,2,3,4,5,6,0];
+function ulangTxt(t){const u=ulangOf(t);return u==='harian'?'Setiap hari':(u==='mingguan'||u==='hari')?'Setiap '+SUSUN.filter(h=>hariTugas(t).includes(h)).map(h=>HARI[h]).join(', '):u==='kerja'?'Setiap hari kerja':u==='cuti'?'Setiap hari cuti':''}
 // Bina senarai satu hari
 function binaHari(d){const dow=d.getDay(),kerja=S.kerja.includes(dow),{w,jakim}=waktu(d),L=[];
   const add=(min,id,nama,cat,o={})=>L.push(Object.assign({min,id,nama,cat,tick:true},o));
@@ -367,7 +370,7 @@ function binaHari(d){const dow=d.getDay(),kerja=S.kerja.includes(dow),{w,jakim}=
     if(o.nama){it.nama=o.nama;it.ubah=true}}
   // tugasan sendiri
   LS.get('jh_sendiri',[]).forEach(t=>{const u=ulangOf(t);
-    const show=u==='harian'||(u==='sekali'&&t.tarikh===key)||(u==='mingguan'&&Number(t.dow)===dow)||(u==='kerja'&&kerja)||(u==='cuti'&&!kerja);
+    const show=u==='harian'||(u==='sekali'&&t.tarikh===key)||((u==='mingguan'||u==='hari')&&hariTugas(t).includes(dow))||(u==='kerja'&&kerja)||(u==='cuti'&&!kerja);
     if(show)add(malam(toMin(t.masa)),'u-'+t.id,t.nama,t.cat||'tugas',{d:ulangTxt(t),user:t.id})});
   L.sort((a,b)=>a.min-b.min);
   return{L,jakim}}
@@ -515,39 +518,43 @@ const dlg=$('#dlg'),SETMAP={kerja:'mula',balik:'tamat',ff:'ff',tidur:'tidur'};le
 const tunjuk=(el,on)=>{el.hidden=!on;el.style.display=on?'':'none'};
 const tutup=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
 function bukaDlg(){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
-function isiUlang(d){$('#fUlang').innerHTML=[['sekali',HARI[d.getDay()]+' '+d.getDate()+' '+BULAN[d.getMonth()]+' sahaja'],['harian','Setiap hari'],['mingguan','Setiap '+HARI[d.getDay()]],['kerja','Setiap hari kerja'],['cuti','Setiap hari cuti']].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')}
+function isiHari(pilih){$('#fHari').innerHTML=[1,2,3,4,5,6,0].map(i=>'<label><input type="checkbox" value="'+i+'"'+(pilih.includes(i)?' checked':'')+'><span>'+HARI[i].slice(0,3)+'</span></label>').join('')}
+const hariDipilih=()=>[...document.querySelectorAll('#fHari input:checked')].map(x=>Number(x.value));
+function tunjukHari(){tunjuk($('#wHari'),($('#wSkop').style.display!=='none'&&$('#fSkop').value==='pilih')||($('#wUlang').style.display!=='none'&&$('#fUlang').value==='hari'))}
+function isiUlang(d){$('#fUlang').innerHTML=[['sekali',HARI[d.getDay()]+' '+d.getDate()+' '+BULAN[d.getMonth()]+' sahaja'],['harian','Setiap hari'],['hari','Pilih hari'],['kerja','Setiap hari kerja'],['cuti','Setiap hari cuti']].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')}
 function bukaTambah(){const d=addDays(new Date(),off);ED={baru:true,d};$('#fTajuk').textContent='Tambah tugasan';$('#fNama').value='';$('#fNama').disabled=false;
-  const h=new Date().getHours();$('#fMasa').value=pad(Math.min(23,h+1))+':00';$('#fNota').textContent='';isiUlang(d);$('#fUlang').value='sekali';$('#fKat').value='tugas';
-  tunjuk($('#wKat'),true);tunjuk($('#wUlang'),true);tunjuk($('#wSkop'),false);tunjuk($('#fBuang'),false);tunjuk($('#fAsal'),false);bukaDlg();$('#fNama').focus()}
+  const h=new Date().getHours();$('#fMasa').value=pad(Math.min(23,h+1))+':00';$('#fNota').textContent='';isiUlang(d);$('#fUlang').value='sekali';$('#fKat').value='tugas';isiHari([d.getDay()]);
+  tunjuk($('#wKat'),true);tunjuk($('#wUlang'),true);tunjuk($('#wSkop'),false);tunjuk($('#fBuang'),false);tunjuk($('#fAsal'),false);tunjukHari();bukaDlg();$('#fNama').focus()}
 function bukaUbah(id){const d=addDays(new Date(),off),it=binaHari(d).L.find(i=>i.id===id);if(!it)return;
   if(it.cat==='solat'){toast('Waktu solat ikut JAKIM, jadi tak boleh diubah');return}
   ED={id,d,it};$('#fTajuk').textContent='Ubah tugasan';$('#fNama').value=it.nama;$('#fMasa').value=hhmm(it.min);
-  if(it.user){const t=LS.get('jh_sendiri',[]).find(x=>String(x.id)===String(it.user));if(!t)return;ED.own=t;isiUlang(d);$('#fUlang').value=ulangOf(t);
-    if(ulangOf(t)==='mingguan'&&Number(t.dow)!==d.getDay())$('#fUlang').insertAdjacentHTML('beforeend','<option value="mingguan-asal">Setiap '+HARI[Number(t.dow)]+'</option>'),$('#fUlang').value='mingguan-asal';
+  if(it.user){const t=LS.get('jh_sendiri',[]).find(x=>String(x.id)===String(it.user));if(!t)return;ED.own=t;isiUlang(d);const u0=ulangOf(t);$('#fUlang').value=u0==='mingguan'?'hari':u0;isiHari(hariTugas(t,d));
     $('#fKat').value=t.cat||'tugas';$('#fNota').textContent='';$('#fBuang').textContent='Buang';
     tunjuk($('#wKat'),true);tunjuk($('#wUlang'),true);tunjuk($('#wSkop'),false);tunjuk($('#fAsal'),false)}
   else{const hari=HARI[d.getDay()];
-    $('#fSkop').innerHTML=[['tarikh',(off===0?'Hari ini':hari+' '+d.getDate()+' '+BULAN[d.getMonth()])+' sahaja'],['dow','Setiap '+hari],['semua','Semua hari']].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
-    $('#fSkop').value=id.startsWith('r-')||id==='senaman'?'dow':'semua';
+    $('#fSkop').innerHTML=[['tarikh',(off===0?'Hari ini':hari+' '+d.getDate()+' '+BULAN[d.getMonth()])+' sahaja'],['pilih','Pilih hari'],['semua','Semua hari']].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+    $('#fSkop').value=id.startsWith('r-')||id==='senaman'?'pilih':'semua';isiHari([d.getDay()]);
     $('#fNota').textContent=SETMAP[id]?'Kalau pilih Semua hari, Tetapan pun ditukar sekali.':'';
     $('#fBuang').textContent='Sembunyi';tunjuk($('#wKat'),false);tunjuk($('#wUlang'),false);tunjuk($('#wSkop'),true);tunjuk($('#fAsal'),!!LS.get('jh_ubah',{})[id])}
-  tunjuk($('#fBuang'),true);bukaDlg()}
+  tunjuk($('#fBuang'),true);tunjukHari();bukaDlg()}
 function setUbah(id,sk,d,o){const U=LS.get('jh_ubah',{});if(typeof U[id]!=='object'||!U[id])U[id]={};const u=U[id];
   if(sk==='semua')u.semua=Object.assign(u.semua||{},o);
-  else if(sk==='dow'){u.dow=u.dow||{};u.dow[d.getDay()]=Object.assign(u.dow[d.getDay()]||{},o)}
+  else if(sk==='dow'||sk==='pilih'){const hs=sk==='pilih'?hariDipilih():[d.getDay()];u.dow=u.dow||{};hs.forEach(h=>{u.dow[h]=Object.assign(u.dow[h]||{},o)})}
   else{u.tarikh=u.tarikh||{};u.tarikh[ymd(d)]=Object.assign(u.tarikh[ymd(d)]||{},o);const keep=ymd(addDays(new Date(),-60));for(const k in u.tarikh)if(k<keep)delete u.tarikh[k]}
   LS.set('jh_ubah',U)}
 $('#btnTambah').addEventListener('click',bukaTambah);
+$('#fSkop').addEventListener('change',tunjukHari);$('#fUlang').addEventListener('change',tunjukHari);
 $('#fBatal').addEventListener('click',tutup);
 $('#frm').addEventListener('submit',e=>{e.preventDefault();const nama=$('#fNama').value.trim(),masa=$('#fMasa').value;if(!nama||!masa||!ED)return;const d=ED.d;
-  if(ED.baru||ED.own){let u=$('#fUlang').value,dow=d.getDay();if(u==='mingguan-asal'){u='mingguan';dow=Number(ED.own.dow)}
-    const t={id:ED.own?ED.own.id:Date.now(),nama,masa,cat:$('#fKat').value,ulang:u,tarikh:ED.own&&u==='sekali'&&ED.own.tarikh&&ulangOf(ED.own)==='sekali'?ED.own.tarikh:ymd(d),dow};
+  if(ED.baru||ED.own){const u=$('#fUlang').value,hs=hariDipilih();if(u==='hari'&&!hs.length){toast('Pilih sekurang-kurangnya satu hari');return}
+    const t={id:ED.own?ED.own.id:Date.now(),nama,masa,cat:$('#fKat').value,ulang:u,tarikh:ED.own&&u==='sekali'&&ED.own.tarikh&&ulangOf(ED.own)==='sekali'?ED.own.tarikh:ymd(d),dow:d.getDay(),hari:u==='hari'?hs:undefined};
     const list=LS.get('jh_sendiri',[]).filter(x=>!ED.own||String(x.id)!==String(ED.own.id));list.push(t);LS.set('jh_sendiri',list);tutup();render();toast(ED.baru?'Tugasan disimpan':'Tugasan dikemas kini');return}
-  const sk=$('#fSkop').value,o={};if(nama!==ED.it.nama)o.nama=nama;if(masa!==hhmm(ED.it.min))o.masa=masa;
+  const sk=$('#fSkop').value,o={};if(sk==='pilih'&&!hariDipilih().length){toast('Pilih sekurang-kurangnya satu hari');return}if(nama!==ED.it.nama)o.nama=nama;if(masa!==hhmm(ED.it.min))o.masa=masa;
   if(sk==='semua'&&SETMAP[ED.id]&&o.masa){S[SETMAP[ED.id]]=o.masa;simpanS();isiTetapan();const U=LS.get('jh_ubah',{});if(U[ED.id]&&U[ED.id].semua){delete U[ED.id].semua.masa;LS.set('jh_ubah',U)}delete o.masa}
   if(Object.keys(o).length)setUbah(ED.id,sk,d,o);tutup();render();toast('Disimpan')});
 $('#fBuang').addEventListener('click',()=>{if(!ED)return;
   if(ED.own){LS.set('jh_sendiri',LS.get('jh_sendiri',[]).filter(t=>String(t.id)!==String(ED.own.id)));tutup();render();toast('Tugasan dibuang');return}
+  if($('#fSkop').value==='pilih'&&!hariDipilih().length){toast('Pilih sekurang-kurangnya satu hari');return}
   setUbah(ED.id,$('#fSkop').value,ED.d,{sembunyi:true});tutup();render();toast('Disembunyikan. Tetapan > Set semula untuk tunjuk balik')});
 $('#fAsal').addEventListener('click',()=>{if(!ED||ED.own)return;const U=LS.get('jh_ubah',{});delete U[ED.id];LS.set('jh_ubah',U);
   if(SETMAP[ED.id]){S[SETMAP[ED.id]]=ASAL[SETMAP[ED.id]];simpanS();isiTetapan()}tutup();render();toast('Kembali ke asal')});
