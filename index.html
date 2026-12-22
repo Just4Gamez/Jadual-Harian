@@ -148,6 +148,40 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;font-weight:800;z-index:9;max-width:calc(100vw - 32px);transition:transform .3s;box-shadow:0 8px 24px #0004}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:420px){.it{grid-template-columns:54px 34px minmax(0,1fr) 44px;gap:8px}.ico{width:34px;height:34px}.hero{grid-template-columns:96px minmax(0,1fr)}.ring,.ring svg{width:96px;height:96px}.ring b{font-size:22px}.ring small{bottom:18px}}
+/* Rupa ringkas */
+header{padding:14px 16px 6px}
+h1{font-size:26px}
+.hero{display:block;margin-top:10px;padding:12px 14px;border-radius:18px}
+.prog{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 10px}
+.prog b{font-size:26px;font-weight:900}
+.prog span{color:var(--sub);font-weight:800;font-size:14px}
+.pbar{grid-column:1/-1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--solat);border-radius:9px;transition:width .3s}
+.next{margin-top:8px;font-size:15px;line-height:1.35}
+.next .lbl{font-size:14px;color:var(--sub);font-weight:800}
+.next .ttl{font-size:15px;font-weight:900;display:inline;margin:0}
+.next .when{font-weight:800;color:var(--deep);font-size:14px}
+.src{margin:2px 2px 6px;font-weight:800;color:var(--deep)}
+.src:empty{display:none}
+h2{font-size:14px;margin:14px 2px 6px}
+.list{gap:6px}
+.it{grid-template-columns:56px minmax(0,1fr) 40px 56px;gap:6px;padding:6px 6px 6px 10px;border-radius:14px;border-left-width:4px;min-height:60px}
+.it .t{font-size:15px}
+.it .body{min-height:48px;padding:4px 2px;font-size:16px}
+.it .n{font-weight:800;font-size:16px;line-height:1.25}
+.zc{display:inline-block;margin-left:6px;font-size:12px;font-weight:900;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);border-radius:99px;padding:1px 8px;vertical-align:2px}
+.edb{width:40px;height:40px;border:0;background:transparent;color:var(--sub);border-radius:10px;display:grid;place-items:center;padding:0;opacity:.7}
+.edb svg{width:18px;height:18px}
+.it .tick{width:52px;height:48px;border-radius:14px;border:2px solid var(--solat);background:transparent;font-size:24px;display:grid;place-items:center}
+.it .tick .em{filter:grayscale(1);opacity:.4}
+.it.done .tick{background:var(--solat);border-color:var(--solat)}
+.it.done .tick .em{filter:none;opacity:1}
+.it.done{opacity:.85}
+.it.done .n{text-decoration:line-through;opacity:.55}
+.it.info{min-height:0;background:transparent;border:0;border-left:4px solid var(--line);padding:2px 6px 2px 10px}
+.it.info .n{font-weight:700;color:var(--sub);font-size:14px}
+.it.info .t{color:var(--sub)}
+@media(max-width:420px){.it{grid-template-columns:50px minmax(0,1fr) 36px 52px;gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -158,8 +192,8 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
     <button class="chip" id="zonChip" type="button">Zon</button>
   </div>
   <div class="hero">
-    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--sky2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="pct">0%</b><small id="pctTxt">0/0 siap</small></div>
-    <div class="next"><div class="lbl" id="nextLbl">Seterusnya</div><div class="ttl" id="nextTtl">&nbsp;</div><div class="when" id="nextWhen"></div><div class="note" id="nextNote"></div></div>
+    <div class="prog"><b id="pct">0%</b><span id="pctTxt">0/0 siap</span><div class="pbar"><i id="pbar"></i></div><svg hidden><circle id="ringArc"/></svg></div>
+    <div class="next"><span class="lbl" id="nextLbl">Seterusnya</span> <span class="ttl" id="nextTtl"></span> <span class="when" id="nextWhen"></span><div class="note" id="nextNote" hidden></div></div>
   </div>
 </div></header>
 
@@ -171,7 +205,6 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}
       <button type="button" data-off="1" id="dnNext">Esok</button>
     </div>
     <div class="src" id="srcTxt"></div>
-    <p class="tip">Tekan nama tugasan untuk ubah masa atau nama. Tekan zikir atau selawat untuk buka senarai awak.</p>
     <div id="senarai"></div>
     <button class="add" type="button" id="btnTambah">+ Tambah tugasan sendiri</button>
   </section>
@@ -409,22 +442,23 @@ function render(){const today=new Date(),d=addDays(today,off),key=ymd(d),{L,jaki
   $('#tarikh').textContent=HARI[today.getDay()]+', '+today.getDate()+' '+BULAN[today.getMonth()]+' '+today.getFullYear();
   const z=zonInfo();$('#zonChip').textContent=z[0];
   document.querySelectorAll('.daynav button').forEach(b=>b.classList.toggle('on',Number(b.dataset.off)===off));
-  $('#srcTxt').textContent=(off?HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+'. ':'')+'Masa malam disusun ikut waktu Maghrib '+(jakim?'JAKIM':'anggaran')+', zon '+z[0]+'. Solat ikut apps Waktu Azan.';
+  $('#srcTxt').textContent=off?HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]:'';
   const nm=nowMin();let nowId=null;if(off===0){const past=L.filter(i=>i.min<=nm);nowId=past.length?past[past.length-1].id:null}
-  const sec=(lo,hi)=>L.filter(i=>i.min>=lo&&i.min<hi);
+  const sec=(lo,hi)=>L.filter(i=>i.min>=lo&&i.min<hi&&i.id!=='rehat-malam');
   const bounds=BAH.map(([t,a,b])=>[t,typeof a==='function'?a(w):a,typeof b==='function'?b(w):b]);
   $('#senarai').innerHTML=bounds.map(([t,a,b])=>{const it=sec(a,b);if(!it.length)return'';
     return'<h2>'+t+'</h2><div class="list">'+it.map(i=>{const dn=done.has(i.id);
+      const z=i.cat==='zikir',SL=z?subList(i.id):[],zn=SL.filter(x=>done.has(i.id+'::'+x.id)).length;
       return'<div class="it'+(i.tick?'':' info')+(dn?' done':'')+(i.id===nowId?' now':'')+'" style="--c:var('+COL[i.cat]+')">'
       +'<div class="t">'+jam(i.min).replace(/ (\S.*)$/,'<small>$1</small>')+'</div>'
-      +'<div class="ico">'+ico(i.cat)+'</div>'
-      +'<button type="button" class="body" data-ed="'+esc(i.id)+'" aria-label="Ubah: '+esc(i.nama)+'"><div class="n">'+esc(i.nama)+(i.opt?'<span class="tag">kalau ada</span>':'')+(i.ubah?'<span class="tag">diubah</span>':'')+(i.user?'<span class="tag">sendiri</span>':'')+'</div>'+(i.d?'<div class="d">'+esc(i.d)+'</div>':'')+(i.cat==='zikir'?subRingkas(i.id,done):'')+'</button>'
-      +(i.tick?'<button type="button" class="tick" data-id="'+esc(i.id)+'" aria-pressed="'+dn+'" aria-label="Tanda siap: '+esc(i.nama)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button>'
-        :'<span></span>')
+      +(i.tick?'<button type="button" class="body" '+(z?'data-z="'+esc(i.id)+'" aria-label="Buka senarai: '+esc(i.nama)+'"':'data-tog="'+esc(i.id)+'" aria-label="Tanda siap: '+esc(i.nama)+'"')+'><span class="n">'+esc(i.nama)+'</span>'+(z?'<span class="zc">'+(SL.length?zn+'/'+SL.length:'senarai')+'</span>':'')+'</button>'
+        :'<div class="body"><span class="n">'+esc(i.nama)+'</span></div>')
+      +'<button type="button" class="edb" data-ed="'+esc(i.id)+'" aria-label="Ubah: '+esc(i.nama)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>'
+      +(i.tick?'<button type="button" class="tick" data-id="'+esc(i.id)+'" aria-pressed="'+dn+'" aria-label="Tanda siap: '+esc(i.nama)+'"><span class="em">✅</span></button>':'<span></span>')
       +'</div>'}).join('')+'</div>'}).join('');
   // cincin & seterusnya (sentiasa hari ini)
   const T=binaHari(today),k0=ymd(today),c=kira(T.L,k0),p=c.n?Math.round(c.s/c.n*100):0;
-  $('#ringArc').style.strokeDashoffset=314.16*(1-p/100);$('#pct').textContent=p+'%';$('#pctTxt').textContent=c.s+'/'+c.n+' siap';
+  $('#pbar').style.width=p+'%';$('#pct').textContent=p+'%';$('#pctTxt').textContent=c.s+'/'+c.n+' siap';
   const d0=new Set(tanda(k0));let nx=T.L.find(i=>i.min>=nm&&!(i.tick&&d0.has(i.id)));let besok=false;
   if(!nx){nx=binaHari(addDays(today,1)).L[0];besok=true}
   if(nx){const diff=nx.min+(besok?1440:0)-nm;$('#nextLbl').textContent='Seterusnya';$('#nextTtl').textContent=nx.nama;
@@ -489,8 +523,9 @@ function isiTetapan(){const sz=$('#setZon');sz.innerHTML=ZON.map(z=>'<option val
 // Peristiwa
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{pg=b.dataset.pg;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+pg));scrollTo(0,0);render()}));
 document.querySelectorAll('.daynav button').forEach(b=>b.addEventListener('click',()=>{off=Number(b.dataset.off);render()}));
-$('#senarai').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]');if(ed){const it=binaHari(addDays(new Date(),off)).L.find(x=>x.id===ed.dataset.ed);if(it&&it.cat==='zikir'){bukaZikir(it);return}bukaUbah(ed.dataset.ed);return}
-  const b=e.target.closest('.tick');if(!b)return;const k=ymd(addDays(new Date(),off)),on=!tanda(k).includes(b.dataset.id);setTanda(k,b.dataset.id,on);subList(b.dataset.id).forEach(x=>setTanda(k,b.dataset.id+'::'+x.id,on));render();
+$('#senarai').addEventListener('click',e=>{const zb=e.target.closest('[data-z]');if(zb){const it=binaHari(addDays(new Date(),off)).L.find(x=>x.id===zb.dataset.z);if(it)bukaZikir(it);return}
+  const ed=e.target.closest('[data-ed]');if(ed){bukaUbah(ed.dataset.ed);return}
+  const b=e.target.closest('.tick,[data-tog]');if(!b)return;const bid=b.dataset.id||b.dataset.tog;const k=ymd(addDays(new Date(),off)),on=!tanda(k).includes(bid);setTanda(k,bid,on);subList(bid).forEach(x=>setTanda(k,bid+'::'+x.id,on));render();
   if(on&&off===0){const T=binaHari(new Date()),c=kira(T.L,k);if(c.s===c.n)toast('Alhamdulillah, semua siap hari ini!')}});
 // Senarai zikir dalam dialog
 const dZ=$('#dlgZ');let ZP=null;
