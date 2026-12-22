@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jadual Harian</string>
+    <string name="title_activity_main">Jadual Harian</string>
+    <string name="package_name">io.github.just4gamez.jadualharian</string>
+    <string name="custom_url_scheme">io.github.just4gamez.jadualharian</string>
+</resources>

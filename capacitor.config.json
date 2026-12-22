@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.just4gamez.jadualharian",
+  "appName": "Jadual Harian",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_jadual",
+      "iconColor": "#3BA9E8"
+    }
+  }
+}
