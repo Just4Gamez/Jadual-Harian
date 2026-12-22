@@ -342,7 +342,8 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 :root[data-tema=gelap] .mr,:root[data-tema=gelap] .mi.done .mcb{color:#000}
 .madd{margin-top:auto;border:0;background:transparent;color:var(--m);font-weight:800;text-align:left;padding:8px 4px;min-height:40px}
 .sethead{display:flex;align-items:center;gap:12px;margin:0 2px 4px}
-.toast{visibility:hidden;box-shadow:none}.toast.on{visibility:visible;box-shadow:0 8px 24px #0004}
+.toast{visibility:hidden;box-shadow:none;pointer-events:none}
+#apkLink{flex:none;white-space:nowrap}.row>.k,.row>label{min-width:0}.toast.on{visibility:visible;box-shadow:0 8px 24px #0004}
 </style>
 </head>
 <body>
@@ -375,7 +376,7 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
   <section class="page" id="pg-fokus">
     <div class="fok">
       <div class="fpilih" id="fPilih"></div>
-      <div class="fring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="fbg"/><circle cx="110" cy="110" r="100" class="fjalan" id="fArc"/></svg><b id="fMasa">25:00</b><small id="fLabel">Fokus</small></div>
+      <div class="fring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" class="fbg"/><circle cx="110" cy="110" r="100" class="fjalan" id="fArc"/></svg><b id="fJam">25:00</b><small id="fLabel">Fokus</small></div>
       <div class="fbtn"><button type="button" class="btn big" id="fMula">Mula</button><button type="button" class="btn ghost" id="fSet" hidden>Set semula</button></div>
       <p class="fsesi" id="fSesi"></p>
     </div>
@@ -792,7 +793,8 @@ $('#btnSet').addEventListener('click',()=>document.querySelector('nav button[dat
 $('#btnBalik').addEventListener('click',()=>document.querySelector('nav button[data-pg="hari"]').click());
 $('#setZon').addEventListener('change',async e=>{S.zon=e.target.value;simpanS();render();if(await muatApi(new Date()))render()});
 $('#setHari').addEventListener('change',()=>{S.kerja=[...document.querySelectorAll('#setHari input:checked')].map(x=>Number(x.value));simpanS();render()});
-[['#setMula','mula'],['#setTamat','tamat'],['#setFF','ff'],['#setTidur','tidur']].forEach(([s,k])=>$(s).addEventListener('change',e=>{if(e.target.value){S[k]=e.target.value;simpanS();render()}}));
+[['#setMula','mula','kerja'],['#setTamat','tamat','balik'],['#setFF','ff','ff'],['#setTidur','tidur','tidur']].forEach(([s,k,id])=>$(s).addEventListener('change',e=>{if(e.target.value){S[k]=e.target.value;simpanS();
+  const U=LS.get('jh_ubah',{});if(U[id]){if(U[id].semua)delete U[id].semua.masa;buangLama(U[id],['masa'],null);LS.set('jh_ubah',U)}render()}}));
 $('#setKemas').addEventListener('change',e=>{S.kemas=Number(e.target.value);simpanS();render()});
 $('#setEdit').addEventListener('change',e=>{S.edit=e.target.checked;simpanS();render()});
 $('#setAwal').addEventListener('change',e=>{S.awal=Number(e.target.value);simpanS();render()});
@@ -800,7 +802,7 @@ $('#setNotif').addEventListener('change',async e=>{S.notif=e.target.checked;simp
   if(S.notif&&LN){try{await LN.requestPermissions()}catch(x){}}
   else if(S.notif&&'Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(x){}}
   notifTxt();render()});
-$('#btnUji').addEventListener('click',()=>beritahu('Uji peringatan','Kalau nampak ini, peringatan berfungsi'));
+$('#btnUji').addEventListener('click',()=>beritahu(tr('Uji peringatan'),tr('Kalau nampak ini, peringatan berfungsi')));
 $('#btnReset').addEventListener('click',()=>{const all=LS.get('jh_tanda',{});delete all[ymd(new Date())];LS.set('jh_tanda',all);render();toast('Tanda hari ini dikosongkan')});
 const dlg=$('#dlg'),SETMAP={kerja:'mula',balik:'tamat',ff:'ff',tidur:'tidur'};let ED=null;
 const tunjuk=(el,on)=>{el.hidden=!on;el.style.display=on?'':'none'};
@@ -828,7 +830,13 @@ function bukaUbah(id){const d=addDays(new Date(),off),it=binaHari(d).L.find(i=>i
     $('#fNota').textContent=SETMAP[id]?'Kalau pilih Semua hari, Tetapan pun ditukar sekali.':'';
     $('#fBuang').textContent='Sembunyi';tunjuk($('#wKat'),false);tunjuk($('#wUlang'),false);tunjuk($('#wSkop'),true);tunjuk($('#fAsal'),!!LS.get('jh_ubah',{})[id])}
   tunjuk($('#fBuang'),true);tunjukHari();bukaDlg()}
+// Buang ubahan lama yang lebih khusus supaya ubahan terbaru menang (contoh: masa lama untuk satu tarikh)
+function buangLama(u,keys,dows){if(!u)return;const del=e=>{if(e)keys.forEach(k=>delete e[k])};
+  if(u.dow)for(const h in u.dow)if(!dows||dows.includes(Number(h)))del(u.dow[h]);
+  if(u.tarikh)for(const k in u.tarikh){const[y,m,dd]=k.split('-').map(Number);if(!dows||dows.includes(new Date(y,m-1,dd).getDay()))del(u.tarikh[k])}}
 function setUbah(id,sk,d,o){const U=LS.get('jh_ubah',{});if(typeof U[id]!=='object'||!U[id])U[id]={};const u=U[id];
+  const keys=Object.keys(o).filter(k=>k==='masa'||k==='nama');
+  if(keys.length&&sk==='semua')buangLama(u,keys,null);else if(keys.length&&(sk==='pilih'||sk==='dow'))buangLama(u,keys,sk==='pilih'?hariDipilih():[d.getDay()]);
   if(sk==='semua')u.semua=Object.assign(u.semua||{},o);
   else if(sk==='dow'||sk==='pilih'){const hs=sk==='pilih'?hariDipilih():[d.getDay()];u.dow=u.dow||{};hs.forEach(h=>{u.dow[h]=Object.assign(u.dow[h]||{},o)})}
   else{u.tarikh=u.tarikh||{};u.tarikh[ymd(d)]=Object.assign(u.tarikh[ymd(d)]||{},o);const keep=ymd(addDays(new Date(),-60));for(const k in u.tarikh)if(k<keep)delete u.tarikh[k]}
@@ -863,7 +871,7 @@ $('#frm').addEventListener('submit',e=>{e.preventDefault();const nama=$('#fNama'
     const list=LS.get('jh_sendiri',[]).filter(x=>!ED.own||String(x.id)!==String(ED.own.id));list.push(t);LS.set('jh_sendiri',list);tutup();render();
     const lain=u==='sekali'&&tk!==ymd(d);toast(lain?(ED.baru?'Tugasan disimpan untuk ':'Dipindah ke ')+$('#fTarikhHari').textContent:(ED.baru?'Tugasan disimpan':'Tugasan dikemas kini'));return}
   const sk=$('#fSkop').value,o={};if(sk==='pilih'&&!hariDipilih().length){toast('Pilih sekurang-kurangnya satu hari');return}if(nama!==ED.it.nama&&nama!==tr(ED.it.nama))o.nama=nama;if(masa!==hhmm(ED.it.min))o.masa=masa;
-  if(sk==='semua'&&SETMAP[ED.id]&&o.masa){S[SETMAP[ED.id]]=o.masa;simpanS();isiTetapan();const U=LS.get('jh_ubah',{});if(U[ED.id]&&U[ED.id].semua){delete U[ED.id].semua.masa;LS.set('jh_ubah',U)}delete o.masa}
+  if(sk==='semua'&&SETMAP[ED.id]&&o.masa){S[SETMAP[ED.id]]=o.masa;simpanS();isiTetapan();const U=LS.get('jh_ubah',{});if(U[ED.id]){if(U[ED.id].semua)delete U[ED.id].semua.masa;buangLama(U[ED.id],['masa'],null);LS.set('jh_ubah',U)}delete o.masa}
   let ke=d;if(sk==='tarikh'){const tk=$('#fTarikh').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(tk)){toast('Pilih tarikh dahulu');return}
     const[y,m,dd]=tk.split('-').map(Number);ke=new Date(y,m-1,dd);if(ymd(ke)!==ymd(d))pindahTarikh(ED.id,d,ke)}
   if(sk==='pilih')pindahHari(ED.id,d,hariDipilih());
@@ -940,7 +948,7 @@ const FOKUS_ID=990001;
 const simpanF=()=>LS.set('jh_fokus',FK);
 function fBaki(){return FK.akhir?Math.max(0,FK.akhir-Date.now()):(FK.baki||FK.min*60000)}
 function renderFokus(){$('#fPilih').innerHTML=[25,15,5].map(m=>'<button type="button" data-fm="'+m+'" aria-pressed="'+(FK.min===m)+'"'+(FK.akhir||FK.baki?' disabled':'')+'>'+m+' minit</button>').join('');
-  const b=fBaki(),s=Math.ceil(b/1000);$('#fMasa').textContent=pad(Math.floor(s/60))+':'+pad(s%60);
+  const b=fBaki(),s=Math.ceil(b/1000);$('#fJam').textContent=pad(Math.floor(s/60))+':'+pad(s%60);
   const C=2*Math.PI*100;$('#fArc').style.strokeDasharray=C;$('#fArc').style.strokeDashoffset=C*(1-b/(FK.min*60000));
   $('#fMula').textContent=FK.akhir?'Jeda':FK.baki?'Sambung':'Mula';$('#fSet').hidden=!(FK.akhir||FK.baki);
   $('#fLabel').textContent=FK.akhir?'Sedang fokus':FK.baki?'Dijeda':'Fokus';
