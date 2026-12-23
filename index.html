@@ -372,6 +372,8 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .nmenu button{text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:16px;padding:0 14px;min-height:48px;border-radius:10px}
 .nmenu button:active{background:var(--soft,#ece6f8)}.nmenu #nBuang.yakin{color:#c62850}
 .nbadan{flex:1;min-height:0;overflow-y:auto;padding:12px 14px;-webkit-overflow-scrolling:touch}
+#dlgN,#frmN{overflow:hidden}
+.nbadan{overflow-x:hidden}
 .nbadan.cvmod{display:flex;flex-direction:column;padding:0;overflow:hidden;background:#e9e6ef}
 .nbadan.cvmod #nTplW{flex:1;min-height:0;display:flex}
 .nbadan.cvmod .cvzoom{flex:1;max-height:none;border-radius:0;touch-action:pan-x pan-y}
@@ -380,6 +382,21 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .cvkan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .cvkan.aktif{pointer-events:auto;touch-action:none}
 .cvlukis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tp .cvkan,.tp .cvlukis{border-radius:inherit}
+.nbadan .tp{touch-action:pan-y}
+.cvin{position:absolute;box-sizing:border-box;margin:0;padding:0 .6cqw;border:0;outline:2px solid #6c5ce7;outline-offset:0;border-radius:3px;background:rgba(255,255,255,.92);color:#2a2633;font-weight:600;font-family:system-ui,"Segoe UI",Roboto,sans-serif;resize:none;overflow:auto;z-index:4;display:block!important;-webkit-appearance:none;appearance:none}
+.cvin.cvpu{background:rgba(255,255,255,.95);color:#2a2633}
+.cvin.cv1in{white-space:pre;overflow-x:auto;overflow-y:hidden}
+.lt{position:absolute;z-index:3;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;line-height:1}
+.lt img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 2px 8px #0003;pointer-events:none}
+.ltem{display:block;text-align:center;line-height:1;pointer-events:none}
+.lt.pilih{outline:2px dashed #6c5ce7;outline-offset:3px;border-radius:8px}
+.ltk{display:none;position:absolute;left:50%;top:-50px;transform:translateX(-50%);gap:6px;white-space:nowrap}
+.lt.pilih .ltk{display:flex}
+.ltb .ltk{top:auto;bottom:-50px}
+.ltk button{width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#6c5ce7;color:#fff;font-size:22px;font-weight:900;line-height:1;padding:0;box-shadow:0 2px 6px #0004}
+.ltk button[data-ltx]{background:#e0475b}
+.pena .lt{pointer-events:none}
 .nalat{flex:none;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:3}
 .npanel{padding:4px 2px 8px;max-height:34vh;overflow-y:auto}
 #nPenBar{flex-wrap:nowrap;overflow-x:auto}
@@ -450,6 +467,17 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .nk{padding:10px 10px 4px}
 .nk>:first-child{margin-right:48px}
 .nk .nbuka{padding:10px 4px 12px}
+.nkt{padding:0;border-color:color-mix(in srgb,var(--tw) 35%,var(--line));overflow:hidden}
+.nkt .nbuka{display:flex;gap:12px;align-items:center;padding:10px 56px 10px 10px;min-height:108px}
+.nmini{flex:0 0 66px;height:92px;border-radius:10px;overflow:hidden;background:#fff;border:1.5px solid var(--line);position:relative;pointer-events:none}
+.nmini.cvm .cvp{border-radius:0;box-shadow:none}
+.tpmz{width:330px;transform:scale(.2);transform-origin:0 0}
+.tpmz .tp{border:0;box-shadow:none}
+.nkb{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.nkn{font-size:16px;font-weight:800;color:var(--ink)}
+.nkr{font-size:13px;color:var(--sub);font-weight:600}
+.nka{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nkbuka{font-size:13px;font-weight:800;color:var(--tw)}
 .nk .nst{padding:0 4px}
 .tpw{margin-bottom:6px;cursor:pointer}
 .sbar{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sbar h3{flex:1;margin:0}
@@ -557,6 +585,7 @@ button.cvt:active{background:rgba(108,92,231,.1)}
 .tmed .tlab{flex:none;font-weight:800;font-size:13px;color:#55606e}
 .tp .ti,.tp .tta{background:#fff;color:#1d2733}
 .tp .tck{background:#fff}
+.tp .tck[aria-pressed=true],.tck[aria-pressed=true]{background:var(--w);color:#fff}
 .tp .tmood>*{background:#fff}
 .tp .tval{color:#1d2733}
 .tpil .tpra{max-height:380px}
@@ -868,7 +897,7 @@ const EN={
 'Tulis nota di sini':'Write your note here','Ruang tulis tangan':'Handwriting area','Halus':'Thin','Tebal':'Thick','Pemadam':'Eraser','Undur':'Undo','Gambar':'Picture','Emoji':'Emoji','Sticker':'Sticker',
 'Buang gambar':'Remove picture','Buang sticker':'Remove sticker','Tiada nota. Tekan + untuk tambah.':'No notes. Tap + to add one.','Nota disimpan':'Note saved','Nota dibuang':'Note removed','Nota masih kosong':'The note is still empty',
 'Storan telefon penuh. Buang gambar atau nota lama dahulu.':'Phone storage is full. Remove pictures or old notes first.','Maksimum 12 sticker':'Up to 12 stickers','Maksimum 4 gambar':'Up to 4 pictures','Gambar tak dapat dibuka':'The picture could not be opened',
-'Pilih templat':'Choose a template','Versi apps':'App version','Simpan dan kembali':'Save and go back','Undur':'Undo','Lagi':'More','Buang nota':'Delete note','Tutup tanpa simpan':'Close without saving','Gaya tulisan':'Text style','Warna':'Colour','Gambar':'Photo','Tulis':'Write','Tulis tangan atas halaman':'Handwriting on the page',"Pilih tugasan":"Pick a task","Kemas rumah, ibadah, rutin dan hobi, tekan untuk tambah":"Chores, prayers, routine and hobbies, tap to add","Ubah":"Edit","Tambah pilihan sendiri":"Add your own choice","Nama pilihan baru":"New choice name","Kemas rumah":"Chores","Ibadah":"Prayers","Rutin harian":"Daily routine","Hobi dan santai":"Hobbies and rest","Pilihan saya":"My choices","Buang pilihan":"Remove choice","Taip di bawah untuk tambah pilihan sendiri":"Type below to add your own choice","Pilihan ditambah:":"Choice added:","Pilihan dibuang:":"Choice removed:","Basuh pakaian":"Do the laundry","Cuci tandas":"Clean the toilet","Kemas bilik":"Tidy the room","Cuci beg":"Wash bags","Cuci kasut":"Wash shoes","Bersihkan kipas":"Clean the fan","Lap habuk":"Dust","Sapu lantai":"Sweep the floor","Basuh cadar":"Wash the bedsheets","Basuh langsir":"Wash the curtains","Solat":"Pray","Zikir":"Zikir","Bangun tidur":"Wake up","Makan":"Eat","Mula kerja":"Start work","Habis kerja":"Finish work","Tidur":"Sleep","Main game":"Play games","Belajar":"Study","Bersenam":"Exercise","Tonton TV":"Watch TV","Berehat":"Rest","Baca buku":"Read a book",'Versi baru sedia untuk dipasang. Tugasan dan nota awak kekal.':'A new version is ready to install. Your tasks and notes stay.','Semak kemas kini':'Check for update','Versi baru ada':'New version available','Pasang':'Install','Nanti':'Later','Tutup':'Close','Apps ini sudah versi terkini':'This app is up to date','Tak dapat semak. Pastikan ada internet.':'Could not check. Make sure you are online.','Benarkan pasang apps':'Allow app installs','Telefon perlu izin sekali. Hidupkan "Benarkan dari sumber ini" untuk Jadual Harian, kemudian kembali dan tekan Pasang lagi.':'Your phone needs permission once. Turn on "Allow from this source" for Jadual Harian, then come back and tap Install again.','Buka tetapan':'Open settings','Memuat turun':'Downloading','Memuat turun versi baru...':'Downloading the new version...','Hampir siap':'Almost done','Tekan Pasang pada skrin Android untuk siapkan kemas kini.':'Tap Install on the Android screen to finish the update.','Tak berjaya':'Did not work','Telefon belum benarkan Jadual Harian pasang apps.':'Your phone has not allowed Jadual Harian to install apps yet.','Muat turun gagal. Cuba lagi bila ada internet.':'Download failed. Try again when you are online.','Cuba lagi':'Try again','Versi':'Version','Rancang hari awak, cara awak.':'Plan your day, your way.','Tekan + untuk tambah':'Tap + to add','Nota hari ini':'Today\'s notes','Guna templat':'Use a template','Mula cepat dengan susun atur siap, termasuk Study Planner':'Start faster with a ready-made layout, including Study Planner','Tugasan pantas':'Quick task','Tugasan dengan masa dan peringatan':'A task with a time and reminder','Tulis atau lukis dengan bebas':'Write or draw freely','Habit baru':'New habit','Bina tabiat yang awak mahu jaga setiap hari':'Build a habit you want to keep every day','Rutin siap':'Ready-made routine','Zikir, kerja rumah, senaman dan Free Fire disusun oleh apps':'Zikir, chores, exercise and Free Fire planned by the app','Rutin siap ditunjuk':'Ready-made routine shown','Rutin siap disembunyikan':'Ready-made routine hidden','Buang semua tugasan sendiri':'Remove all my own tasks','Nota dan habit tidak dibuang':'Notes and habits are kept','Pasti? Tekan lagi':'Sure? Tap again','Tugasan sendiri dibuang:':'Own tasks removed:','Tiada tugasan sendiri':'No own tasks','Tambah':'Add','Tulis di sini':'Write here','Gelas air':'Glass of water','Pilih':'Choose','Kecilkan':'Zoom out','Besarkan':'Zoom in','Tekan kotak untuk tulis. Tekan + untuk besarkan halaman.':'Tap a box to write. Tap + to zoom in on the page.','Tulis':'Write','Padam':'Clear','+ Nota':'+ Note','+ Tambah nota atau templat':'+ Add a note or template','Tambah nota atau templat':'Add a note or template','Minggu':'Week','Sasaran harian':'Daily goal','gelas air':'glasses of water','Renungan':'Reflection','Guna templat':'Use template','📝 Nota kosong':'📝 Blank note','Buang templat':'Remove template','Tanda':'Tick',
+'Pilih templat':'Choose a template','Buka':'Open','ditanda':'ticked','ditulis':'written','Belum diisi':'Not filled yet','Tekan untuk buka':'Tap to open','Kecilkan':'Smaller','Besarkan':'Bigger','Gambar diletak atas halaman. Seret untuk alih.':'Photo placed on the page. Drag to move.','Sticker diletak atas halaman. Seret untuk alih.':'Sticker placed on the page. Drag to move.','Maksimum 4 gambar':'Maximum 4 photos','Maksimum 16 gambar dan sticker':'Maximum 16 photos and stickers','Versi apps':'App version','Simpan dan kembali':'Save and go back','Undur':'Undo','Lagi':'More','Buang nota':'Delete note','Tutup tanpa simpan':'Close without saving','Gaya tulisan':'Text style','Warna':'Colour','Gambar':'Photo','Tulis':'Write','Tulis tangan atas halaman':'Handwriting on the page',"Pilih tugasan":"Pick a task","Kemas rumah, ibadah, rutin dan hobi, tekan untuk tambah":"Chores, prayers, routine and hobbies, tap to add","Ubah":"Edit","Tambah pilihan sendiri":"Add your own choice","Nama pilihan baru":"New choice name","Kemas rumah":"Chores","Ibadah":"Prayers","Rutin harian":"Daily routine","Hobi dan santai":"Hobbies and rest","Pilihan saya":"My choices","Buang pilihan":"Remove choice","Taip di bawah untuk tambah pilihan sendiri":"Type below to add your own choice","Pilihan ditambah:":"Choice added:","Pilihan dibuang:":"Choice removed:","Basuh pakaian":"Do the laundry","Cuci tandas":"Clean the toilet","Kemas bilik":"Tidy the room","Cuci beg":"Wash bags","Cuci kasut":"Wash shoes","Bersihkan kipas":"Clean the fan","Lap habuk":"Dust","Sapu lantai":"Sweep the floor","Basuh cadar":"Wash the bedsheets","Basuh langsir":"Wash the curtains","Solat":"Pray","Zikir":"Zikir","Bangun tidur":"Wake up","Makan":"Eat","Mula kerja":"Start work","Habis kerja":"Finish work","Tidur":"Sleep","Main game":"Play games","Belajar":"Study","Bersenam":"Exercise","Tonton TV":"Watch TV","Berehat":"Rest","Baca buku":"Read a book",'Versi baru sedia untuk dipasang. Tugasan dan nota awak kekal.':'A new version is ready to install. Your tasks and notes stay.','Semak kemas kini':'Check for update','Versi baru ada':'New version available','Pasang':'Install','Nanti':'Later','Tutup':'Close','Apps ini sudah versi terkini':'This app is up to date','Tak dapat semak. Pastikan ada internet.':'Could not check. Make sure you are online.','Benarkan pasang apps':'Allow app installs','Telefon perlu izin sekali. Hidupkan "Benarkan dari sumber ini" untuk Jadual Harian, kemudian kembali dan tekan Pasang lagi.':'Your phone needs permission once. Turn on "Allow from this source" for Jadual Harian, then come back and tap Install again.','Buka tetapan':'Open settings','Memuat turun':'Downloading','Memuat turun versi baru...':'Downloading the new version...','Hampir siap':'Almost done','Tekan Pasang pada skrin Android untuk siapkan kemas kini.':'Tap Install on the Android screen to finish the update.','Tak berjaya':'Did not work','Telefon belum benarkan Jadual Harian pasang apps.':'Your phone has not allowed Jadual Harian to install apps yet.','Muat turun gagal. Cuba lagi bila ada internet.':'Download failed. Try again when you are online.','Cuba lagi':'Try again','Versi':'Version','Rancang hari awak, cara awak.':'Plan your day, your way.','Tekan + untuk tambah':'Tap + to add','Nota hari ini':'Today\'s notes','Guna templat':'Use a template','Mula cepat dengan susun atur siap, termasuk Study Planner':'Start faster with a ready-made layout, including Study Planner','Tugasan pantas':'Quick task','Tugasan dengan masa dan peringatan':'A task with a time and reminder','Tulis atau lukis dengan bebas':'Write or draw freely','Habit baru':'New habit','Bina tabiat yang awak mahu jaga setiap hari':'Build a habit you want to keep every day','Rutin siap':'Ready-made routine','Zikir, kerja rumah, senaman dan Free Fire disusun oleh apps':'Zikir, chores, exercise and Free Fire planned by the app','Rutin siap ditunjuk':'Ready-made routine shown','Rutin siap disembunyikan':'Ready-made routine hidden','Buang semua tugasan sendiri':'Remove all my own tasks','Nota dan habit tidak dibuang':'Notes and habits are kept','Pasti? Tekan lagi':'Sure? Tap again','Tugasan sendiri dibuang:':'Own tasks removed:','Tiada tugasan sendiri':'No own tasks','Tambah':'Add','Tulis di sini':'Write here','Gelas air':'Glass of water','Pilih':'Choose','Kecilkan':'Zoom out','Besarkan':'Zoom in','Tekan kotak untuk tulis. Tekan + untuk besarkan halaman.':'Tap a box to write. Tap + to zoom in on the page.','Tulis':'Write','Padam':'Clear','+ Nota':'+ Note','+ Tambah nota atau templat':'+ Add a note or template','Tambah nota atau templat':'Add a note or template','Minggu':'Week','Sasaran harian':'Daily goal','gelas air':'glasses of water','Renungan':'Reflection','Guna templat':'Use template','📝 Nota kosong':'📝 Blank note','Buang templat':'Remove template','Tanda':'Tick',
 'Perancang':'Planner','Senarai':'To-do','Diari':'Diary','Belajar':'Study','Kehidupan':'Life',
 'Perancang harian':'Daily planner','Perancang mingguan':'Weekly planner','3 perkara utama':'Top 3 things','Senarai tugasan':'Task list','Senarai beli-belah':'Shopping list','Diari harian':'Daily diary','Jurnal syukur':'Gratitude journal',
 'Nota kelas':'Class notes','Jadual belajar':'Study timetable','Penjejak air':'Water tracker','Penjejak solat':'Prayer tracker','Bajet harian':'Daily budget',
@@ -1301,16 +1330,30 @@ const notaHari=k=>{const a=notaSemua()[k];return Array.isArray(a)?a:[]};
 function simpanNotaSemua(all){try{localStorage.setItem('jh_nota',JSON.stringify(all));return true}catch(e){return false}}
 const nFont=id=>(NF.find(f=>f[0]===id)||NF[0])[2];
 const nWarna=w=>w&&w!=='ink'?w:'var(--ink)';
-function kadNota(n){const T=n.tpl&&tplCari(n.tpl.id);const bebas=(n.teks||'').trim()||n.lukisan||(n.gambar&&n.gambar.length);const ada=bebas||(n.stiker&&n.stiker.length)||T;
+function tplRingkas(T,d){d=d||{};let tanda=0,tulis=0,awal='';const huruf=/[\p{L}\d]/u;
+  const teks=v=>{if(typeof v==='string'&&v.trim()){tulis++;if(!awal&&huruf.test(v))awal=v.trim().split('\n')[0]}};
+  if(T.cv){for(const m of cvMedan(T.cv)){if(m.t==='tx')teks(d[m.k]);else if(m.t==='mo'){if(d['m'+m.g]===m.k)tanda++}else if(d[m.k])tanda++}}
+  else{const jalan=v=>{if(v==null)return;if(typeof v==='string')teks(v);else if(v===1||v===true)tanda++;else if(typeof v==='number'){if(v>0)tanda++}else if(Array.isArray(v))v.forEach(x=>{if(x&&typeof x==='object'&&'t' in x){teks(x.t);if(x.s)tanda++}else jalan(x)});else if(typeof v==='object')Object.values(v).forEach(jalan)};
+    for(const k in d)if(k[0]!=='_')jalan(d[k])}
+  const gam=(Array.isArray(d._lt)?d._lt:[]).filter(o=>o.j==='g').length;return{tanda,tulis,awal,gam,lukis:!!d._lukis}}
+function kadNota(n){const T=n.tpl&&tplCari(n.tpl.id);
+  if(T){const d=n.tpl.data||{},r=tplRingkas(T,d),bh=[];
+    if(r.tanda)bh.push('✓ '+r.tanda+' '+tr('ditanda'));if(r.tulis)bh.push('✎ '+r.tulis+' '+tr('ditulis'));if(r.gam)bh.push('🖼 '+r.gam);
+    const awal=(n.teks||'').trim()?n.teks.trim().split('\n')[0]:r.awal;
+    const mini=T.cv?'<div class="nmini cvm" aria-hidden="true">'+cvHTML(T,d,'kad')+'</div>'
+      :'<div class="nmini tpm" aria-hidden="true"><div class="tpmz">'+tplHTML(T,d,'kad',dariKey(kPilih)).replace(/<button\b/g,'<span').replace(/<\/button>/g,'</span>')+'</div></div>';
+    return'<div class="nk nkt" data-nk="'+esc(n.id)+'" style="--tw:'+esc(T.w||'#d63a7a')+'"><button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="'+tr('Buka')+' '+esc(T.nama)+'">'+mini
+      +'<span class="nkb"><b class="nkn">'+esc(T.nama)+'</b><span class="nkr">'+(bh.length?bh.join(' · '):tr('Belum diisi'))+'</span>'+(awal?'<span class="nka" data-asal="1">'+esc(awal)+'</span>':'')+'<span class="nkbuka">'+tr('Tekan untuk buka')+' ›</span></span></button>'
+      +'<button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
+  const bebas=(n.teks||'').trim()||n.lukisan||(n.gambar&&n.gambar.length);const ada=bebas||(n.stiker&&n.stiker.length);
   return'<div class="nk" data-nk="'+esc(n.id)+'">'
   +(n.stiker&&n.stiker.length?'<div class="nst" data-asal="1">'+n.stiker.map(esc).join('')+'</div>':'')
-  +(T?'<div class="tpw">'+tplHTML(T,n.tpl.data,'kad',dariKey(kPilih))+'</div>':'')
-  +(bebas||!ada?'<button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="Ubah nota" data-asal="1">':'')
+  +'<button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="Ubah nota" data-asal="1">'
   +(n.teks?'<div class="ntx" style="font-family:'+esc(nFont(n.font))+';color:'+esc(nWarna(n.warna))+';text-align:'+esc(n.align||'left')+';font-size:'+(Number(n.saiz)||17)+'px">'+esc(n.teks)+'</div>':'')
   +(n.lukisan?'<img class="nimg nlk" alt="" src="'+esc(n.lukisan)+'">':'')
   +(n.gambar&&n.gambar.length?'<div class="ngam">'+n.gambar.map(g=>'<img class="nimg" alt="" src="'+esc(g)+'">').join('')+'</div>':'')
   +(ada?'':'<div class="ntx" style="color:var(--sub)">…</div>')
-  +(bebas||!ada?'</button>':'')+'<button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
+  +'</button><button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
 function lukisNota(){const L=notaHari(kPilih);$('#nList').innerHTML=L.map(kadNota).join('')+'<button type="button" class="ntambah" data-tambahnota="1">+ Tambah nota atau templat</button>';if(typeof cvMuat==='function')cvMuat($('#nList'))}
 const dN=$('#dlgN');let NE=null;// nota yang sedang diubah
 const kv=$('#nKanvas'),kx=kv.getContext('2d');let kvSiap=false,kvAda=false,kvUndo=[],kvPen=3,kvPadam=false,kvLukis=false,kvAkhir=null;
@@ -1326,17 +1369,23 @@ function nUndo(){if(!NE)return;const f=NE.undo.pop();if(f)f();$('#nUndo').disabl
 // Kanvas tulis tangan di atas halaman templat Canva
 const pkv=document.createElement('canvas');pkv.className='cvkan';pkv.width=794;pkv.height=1123;pkv.setAttribute('aria-label','Tulis tangan atas halaman');const pkx=pkv.getContext('2d');pkx.lineCap='round';pkx.lineJoin='round';
 let pkLukis=false,pkAkhir=null,pkUbah=false,pkJari=new Set(),pkSebelum=null;
-const pkPos=e=>{const b=pkv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*794,(e.clientY-b.top)/b.height*1123]};
+const pkPos=e=>{const b=pkv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*pkv.width,(e.clientY-b.top)/b.height*pkv.height]};
+let pkSrc=null;
+function pkSedia(){if(!NE||!NE.tpl)return;const cv=nCv(),c=$('#nTplW .cvp')||$('#nTplW .tp');if(!c)return;if(pkv.parentNode!==c)c.appendChild(pkv);
+  let w=794,h=1123;if(!cv){const r=c.getBoundingClientRect();if(!r.width)return;const k=Math.min(2,1600/Math.max(r.width,r.height));w=Math.round(r.width*k);h=Math.round(r.height*k)}
+  if(pkv.width!==w||pkv.height!==h){let lama=null;if(pkUbah&&pkv.width>10){try{lama=document.createElement('canvas');lama.width=pkv.width;lama.height=pkv.height;lama.getContext('2d').drawImage(pkv,0,0)}catch(x){lama=null}}
+    pkv.width=w;pkv.height=h;pkx.lineCap='round';pkx.lineJoin='round';if(lama)pkx.drawImage(lama,0,0,w,h);else if(pkSrc){const im=new Image();im.onload=()=>pkx.drawImage(im,0,0,pkv.width,pkv.height);im.src=pkSrc}}
+  pkv.classList.toggle('aktif',NE.mod==='tulis')}
 pkv.addEventListener('pointerdown',e=>{if(!NE)return;pkJari.add(e.pointerId);
   if(pkJari.size>1){if(pkLukis&&pkSebelum){pkx.putImageData(pkSebelum,0,0);NE.undo.pop();$('#nUndo').disabled=!NE.undo.length}pkLukis=false;return}
   e.preventDefault();try{pkv.setPointerCapture(e.pointerId)}catch(x){}
-  try{pkSebelum=pkx.getImageData(0,0,794,1123);const im=pkSebelum;nUndoTolak(()=>{pkx.putImageData(im,0,0);pkUbah=true})}catch(x){}
+  try{pkSebelum=pkx.getImageData(0,0,pkv.width,pkv.height);const im=pkSebelum;nUndoTolak(()=>{pkx.putImageData(im,0,0);pkUbah=true})}catch(x){}
   pkLukis=true;pkAkhir=pkPos(e);pkx.globalCompositeOperation=kvPadam?'destination-out':'source-over';pkx.strokeStyle=nWarna(NE.warna==='ink'?'ink':NE.warna);if(NE.warna==='ink')pkx.strokeStyle='#111a24';
-  pkx.lineWidth=kvPadam?kvPen*5:kvPen*1.4;pkx.beginPath();pkx.arc(pkAkhir[0],pkAkhir[1],pkx.lineWidth/2,0,Math.PI*2);pkx.fillStyle=pkx.strokeStyle;pkx.fill();pkUbah=true});
+  const pks=pkv.width/794;pkx.lineWidth=(kvPadam?kvPen*5:kvPen*1.4)*pks;pkx.beginPath();pkx.arc(pkAkhir[0],pkAkhir[1],pkx.lineWidth/2,0,Math.PI*2);pkx.fillStyle=pkx.strokeStyle;pkx.fill();pkUbah=true});
 pkv.addEventListener('pointermove',e=>{if(!pkLukis)return;e.preventDefault();const q=pkPos(e);pkx.beginPath();pkx.moveTo(pkAkhir[0],pkAkhir[1]);pkx.lineTo(q[0],q[1]);pkx.stroke();pkAkhir=q});
 ['pointerup','pointercancel'].forEach(ev=>pkv.addEventListener(ev,e=>{pkJari.delete(e.pointerId);pkLukis=false}));
-function pkMuat(src){pkx.globalCompositeOperation='source-over';pkx.clearRect(0,0,794,1123);pkUbah=false;if(src){const im=new Image();im.onload=()=>pkx.drawImage(im,0,0,794,1123);im.src=src}}
-function pkKosong(){const d=pkx.getImageData(0,0,794,1123).data;for(let i=3;i<d.length;i+=16)if(d[i])return false;return true}
+function pkMuat(src){pkSrc=src||null;pkx.globalCompositeOperation='source-over';pkx.clearRect(0,0,pkv.width,pkv.height);pkUbah=false;if(src){const im=new Image();im.onload=()=>pkx.drawImage(im,0,0,pkv.width,pkv.height);im.src=src}}
+function pkKosong(){const d=pkx.getImageData(0,0,pkv.width,pkv.height).data;for(let i=3;i<d.length;i+=16)if(d[i])return false;return true}
 // Cubit dua jari untuk zum, gerak dua jari untuk alih
 function nZoomUI(){document.querySelectorAll('#nZoom [data-cvz]').forEach(b=>b.disabled=Number(b.dataset.cvz)<0?cvZ<=1:cvZ>=3)}
 function cvSetZ(z,cx,cy){const zs=$('#nTplW .cvzoom'),zi=$('#nTplW .cvzin');if(!zs||!zi)return;z=Math.min(3,Math.max(1,z));const r=zs.getBoundingClientRect();
@@ -1356,8 +1405,10 @@ kv.addEventListener('pointermove',e=>{if(!kvLukis)return;e.preventDefault();cons
 function nCv(){const T=NE&&NE.tpl&&tplCari(NE.tpl.id);return !!(T&&T.cv)}
 function nPanel(n){['Teks','Pen','Warna','Emoji','Stiker'].forEach(x=>{const on=x===n;$('#nPanel'+x).hidden=!on;const b=document.querySelector('#nAlat [data-panel="'+x+'"]');if(b)b.setAttribute('aria-pressed',String(on))});NE&&(NE.panel=n||'')}
 function nMod(m){if(!NE)return;NE.mod=m;document.querySelectorAll('#nMod [data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===m)));const cv=nCv();
-  $('#nTeksW').hidden=cv||m!=='taip';$('#nLukisW').hidden=cv||m!=='tulis';$('#nAaB').hidden=cv||m!=='taip';pkv.classList.toggle('aktif',cv&&m==='tulis');$('#nTplW').classList.toggle('pena',cv&&m==='tulis');
-  nPanel(m==='tulis'?'Pen':'');if(m==='tulis'&&!cv)requestAnimationFrame(nKanvasSedia);nGaya()}
+  const tp=!!NE.tpl,teksLama=tp&&!!(NE.teks||'').trim();
+  $('#nTeksW').hidden=(tp&&!teksLama)||m!=='taip';$('#nLukisW').hidden=tp||m!=='tulis';$('#nAaB').hidden=(tp&&!teksLama)||m!=='taip';pkv.classList.toggle('aktif',tp&&m==='tulis');$('#nTplW').classList.toggle('pena',tp&&m==='tulis');
+  if(m==='tulis'){cvTulisTutup(true);ltPilih=-1;document.querySelectorAll('#nTplW .lt.pilih').forEach(x=>x.classList.remove('pilih'))}
+  nPanel(m==='tulis'?'Pen':'');if(m==='tulis'&&!tp)requestAnimationFrame(nKanvasSedia);if(tp)requestAnimationFrame(pkSedia);nGaya()}
 $('#nAlat').addEventListener('click',e=>{const b=e.target.closest('[data-panel]');if(!b||!NE)return;const n=b.dataset.panel;nPanel(NE.panel===n?(NE.mod==='tulis'?'Pen':''):n)});
 function nGaya(){if(!NE)return;$('#nDot').style.background=NE.warna==='ink'?'#111a24':nWarna(NE.warna);const t=$('#nTeks');t.style.fontFamily=nFont(NE.font);t.style.color=nWarna(NE.warna);t.style.textAlign=NE.align;t.style.fontSize=NE.saiz+'px';$('#nSaiz').textContent=NE.saiz;
   document.querySelectorAll('#nWarna [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===NE.warna)));
@@ -1372,7 +1423,7 @@ function bukaNota(id,tplId){const n=id?notaHari(kPilih).find(x=>String(x.id)===S
   $('#nTajuk').textContent=TT?tr(TT.nama):tr(n?'Ubah nota':'Nota baru');pkMuat(NE.tpl&&NE.tpl.data._lukis);const d=dariKey(kPilih);$('#nTarikh').textContent=HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear();
   $('#nTeks').value=NE.teks;$('#nFont').value=NE.font;$('#nBuang').hidden=!n;
   kvSiap=false;kvAda=false;kvPen=3;kvPadam=false;kx.clearRect(0,0,kv.width,kv.height);
-  nLampir();if(!NE.tpl)cvZ=1;lukisTplEdit();dN.showModal?dN.showModal():dN.setAttribute('open','');$('#nBadan').scrollTop=0;nMod(NE.mod);if(NE.tpl&&document.activeElement&&dN.contains(document.activeElement))document.activeElement.blur()}
+  ltPilih=-1;cvZ=1;nLampir();lukisTplEdit();dN.showModal?dN.showModal():dN.setAttribute('open','');$('#nBadan').scrollTop=0;if(NE.tpl)pkSedia();nMod(NE.tpl?'taip':NE.mod);if(NE.tpl&&document.activeElement&&dN.contains(document.activeElement))document.activeElement.blur()}
 const tutupN=()=>dN.close?dN.close():dN.removeAttribute('open');
 $('#nFont').innerHTML=NF.map(f=>'<option value="'+f[0]+'" style="font-family:'+esc(f[2])+'">'+f[1]+'</option>').join('');
 $('#nWarna').innerHTML=NW.map(([w,n])=>'<button type="button" data-w="'+w+'" aria-label="'+n+'" title="'+n+'" style="background:'+(w==='ink'?'#111a24':w)+'"></button>').join('');
@@ -1382,8 +1433,7 @@ $('#nTambah').addEventListener('click',()=>bukaPilihTpl());
 function klikNota(e){const x=e.target.closest('[data-nbuang]');if(x){if(!x.classList.contains('yakin')){x.classList.add('yakin');x.textContent=tr('Buang?');setTimeout(()=>{if(x.isConnected){x.classList.remove('yakin');x.textContent='−'}},3000);return}
     const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==x.dataset.nbuang);if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);render();toast('Nota dibuang');return}
   if(e.target.closest('[data-tambahnota]')){bukaPilihTpl();return}
-  const nk=e.target.closest('[data-nk]');if(!nk)return;const el=e.target.closest(TSEL);
-  if(el){const all=notaSemua(),L=notaHari(kPilih),n=L.find(x=>String(x.id)===nk.dataset.nk);if(n&&n.tpl){n.tpl.data=n.tpl.data||{};if(tplTogol(el,n.tpl.data)){all[kPilih]=L;if(!simpanNotaSemua(all)){toast('Storan telefon penuh. Buang gambar atau nota lama dahulu.');return}render()}}return}
+  const nk=e.target.closest('[data-nk]');if(!nk)return;
   bukaNota(nk.dataset.nk)}
 $('#nList').addEventListener('click',klikNota);
 $('#nMod').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b)nMod(b.dataset.mod)});
@@ -1395,15 +1445,15 @@ $('#nAlign').addEventListener('click',e=>{const b=e.target.closest('[data-al]');
 $('#nPenBar').addEventListener('click',e=>{const b=e.target.closest('[data-pen]');if(b){kvPen=Number(b.dataset.pen);kvPadam=false;nGaya()}});
 $('#nPadam').addEventListener('click',()=>{kvPadam=!kvPadam;nGaya()});
 $('#nUndur').addEventListener('click',nUndo);$('#nUndo').addEventListener('click',nUndo);
-$('#nKosongkan').addEventListener('click',()=>{if(nCv()){try{const im=pkx.getImageData(0,0,794,1123);nUndoTolak(()=>{pkx.putImageData(im,0,0);pkUbah=true})}catch(x){}pkx.clearRect(0,0,794,1123);pkUbah=true;return}nSimpanUndo();kx.save();kx.setTransform(1,0,0,1,0,0);kx.clearRect(0,0,kv.width,kv.height);kx.restore();kvAda=false});
-$('#nEmoji').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b||!NE)return;if(NE.mod!=='taip')nMod('taip');const t=$('#nTeks'),a=t.selectionStart??t.value.length,z=t.selectionEnd??t.value.length;
+$('#nKosongkan').addEventListener('click',()=>{if(NE&&NE.tpl){try{const im=pkx.getImageData(0,0,pkv.width,pkv.height);nUndoTolak(()=>{pkx.putImageData(im,0,0);pkUbah=true})}catch(x){}pkx.clearRect(0,0,pkv.width,pkv.height);pkUbah=true;return}nSimpanUndo();kx.save();kx.setTransform(1,0,0,1,0,0);kx.clearRect(0,0,kv.width,kv.height);kx.restore();kvAda=false});
+$('#nEmoji').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b||!NE)return;if(NE.tpl&&$('#nTeksW').hidden){ltTambah('s',b.dataset.em);return}if(NE.mod!=='taip')nMod('taip');const t=$('#nTeks'),a=t.selectionStart??t.value.length,z=t.selectionEnd??t.value.length;
   t.value=t.value.slice(0,a)+b.dataset.em+t.value.slice(z);const p=a+b.dataset.em.length;try{t.setSelectionRange(p,p)}catch(x){}});
-$('#nStiker').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b||!NE)return;if(NE.stiker.length>=12){toast('Maksimum 12 sticker');return}NE.stiker.push(b.dataset.st);nLampir()});
+$('#nStiker').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b||!NE)return;if(NE.tpl){ltTambah('s',b.dataset.st);return}if(NE.stiker.length>=12){toast('Maksimum 12 sticker');return}NE.stiker.push(b.dataset.st);nLampir()});
 $('#nLampir').addEventListener('click',e=>{if(!NE)return;const g=e.target.closest('[data-bg]'),st=e.target.closest('[data-bs]');if(g){NE.gambar.splice(Number(g.dataset.bg),1);nLampir()}else if(st){NE.stiker.splice(Number(st.dataset.bs),1);nLampir()}});
 function kecilGambar(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=900,sk=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*sk);c.height=Math.round(im.height*sk);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.75))};
   im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
-$('#nGambar').addEventListener('change',async e=>{if(!NE)return;const fs=[...e.target.files];e.target.value='';for(const f of fs){if(NE.gambar.length>=4){toast('Maksimum 4 gambar');break}try{NE.gambar.push(await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}nLampir()});
+$('#nGambar').addEventListener('change',async e=>{if(!NE)return;const fs=[...e.target.files];e.target.value='';if(NE.tpl){for(const f of fs){if((NE.tpl.data._lt||[]).filter(o=>o.j==='g').length>=4){toast('Maksimum 4 gambar');break}try{ltTambah('g',await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}return}for(const f of fs){if(NE.gambar.length>=4){toast('Maksimum 4 gambar');break}try{NE.gambar.push(await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}nLampir()});
 $('#nBatal').addEventListener('click',tutupN);
 $('#nLagi').addEventListener('click',()=>{const m=$('#nMenu');m.hidden=!m.hidden;$('#nLagi').setAttribute('aria-expanded',String(!m.hidden))});
 dN.addEventListener('click',e=>{if(!$('#nMenu').hidden&&!e.target.closest('#nMenu,#nLagi')){$('#nMenu').hidden=true;$('#nLagi').setAttribute('aria-expanded','false')}});
@@ -1414,7 +1464,7 @@ $('#nBuang').addEventListener('click',()=>{const b=$('#nBuang');if(!b.classList.
 dN.addEventListener('close',()=>{$('#nBuang').classList.remove('yakin');$('#nBuang').textContent=tr('Buang')});
 $('#frmN').addEventListener('submit',e=>{e.preventDefault();if(!NE)return;const teks=$('#nTeks').value.replace(/\s+$/,'');
   const lukisan=kvSiap?(kvAda?kv.toDataURL('image/png'):''):NE.lukisan;
-  if(NE.tpl&&nCv()&&pkUbah){if(pkKosong())delete NE.tpl.data._lukis;else NE.tpl.data._lukis=pkv.toDataURL('image/png')}
+  cvTulisTutup(true);if(NE.tpl&&pkUbah){if(pkKosong())delete NE.tpl.data._lukis;else NE.tpl.data._lukis=pkv.toDataURL('image/png')}
   if(!teks.trim()&&!lukisan&&!NE.gambar.length&&!NE.stiker.length&&!NE.tpl){const baru=NE.baru;tutupN();if(!baru){const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==String(NE.id));if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);render();toast('Nota dibuang')}NE=null;return}
   const n={id:NE.id,teks,font:NE.font,warna:NE.warna,align:NE.align,saiz:NE.saiz,lukisan,gambar:NE.gambar,stiker:NE.stiker,tpl:NE.tpl||null,dikemas:Date.now()};
   const all=notaSemua(),L=notaHari(kPilih),i=L.findIndex(x=>String(x.id)===String(n.id));if(i>=0)L[i]=n;else L.push(n);all[kPilih]=L;
@@ -1471,6 +1521,10 @@ function cvMedan(p){const S=CVS[p];if(S.flat)return S.flat;const L=[];S.f.forEac
   L.forEach((m,i)=>m.k='f'+i);return S.flat=L}
 let cvZ=1;
 const CVR=1123/794;
+// Gambar dan sticker yang diletak terus atas halaman templat
+function ltHTML(d,ed){const L=Array.isArray(d._lt)?d._lt:[];return L.map((o,i)=>{const st='left:'+(+o.x||0).toFixed(2)+'%;top:'+(+o.y||0).toFixed(2)+'%;width:'+(+o.w||20).toFixed(2)+'%';
+  const isi=o.j==='g'&&/^data:image\/(jpeg|png|webp);base64,/.test(o.v)?'<img alt="" src="'+o.v+'" draggable="false">':'<span class="ltem" style="font-size:'+((+o.w||20)*.8).toFixed(2)+'cqw">'+esc(o.v||'')+'</span>';
+  return'<div class="lt'+(o.j==='g'?' ltg':'')+((+o.y||0)<9?' ltb':'')+'"'+(ed?' data-lt="'+i+'"':'')+' style="'+st+'">'+isi+(ed?'<span class="ltk"><button type="button" data-lts="-1" aria-label="'+tr('Kecilkan')+'">−</button><button type="button" data-lts="1" aria-label="'+tr('Besarkan')+'">+</button><button type="button" data-ltx="1" aria-label="'+tr('Buang')+'">×</button></span>':'')+'</div>'}).join('')}
 function cvHTML(T,d,mod){const p=T.cv,img='canva/'+T.id+'.webp';
   if(mod==='pra')return'<div class="cvpra"><img src="'+img+'" alt="" loading="lazy"></div><div class="cvnama">'+T.nama+'</div>';
   const ed=mod==='edit',L=cvMedan(p);let h='';
@@ -1485,7 +1539,7 @@ function cvHTML(T,d,mod){const p=T.cv,img='canva/'+T.id+'.webp';
       h+=ed?'<button type="button" class="'+cls+'" '+at+' aria-pressed="'+on+'" aria-label="'+tr(m.t==='gl'?'Gelas air':m.t==='mo'?'Pilih':'Tanda')+'" style="'+st+'"></button>'
            :'<span class="'+cls+'" aria-pressed="'+on+'" style="'+st+'"></span>'}}
   const lk=d._lukis&&/^data:image\/png;base64,/.test(d._lukis)&&!ed?'<img class="cvlukis" alt="" src="'+d._lukis+'">':'';
-  const pg='<div class="cvp" style="background-image:url('+img+')">'+h+lk+'</div>';
+  const pg='<div class="cvp" style="background-image:url('+img+')">'+h+lk+ltHTML(d,ed)+'</div>';
   if(!ed)return'<div class="cvkad">'+pg+'</div>';
   return'<div class="cvzoom"><div class="cvzin" style="width:'+(cvZ*100)+'%">'+pg+'</div></div>'}
 function cvMuat(root){const rg=document.createRange();(root||document).querySelectorAll('.cvt>span').forEach(s=>{const b=s.parentNode;if(!s.textContent)return;let fs=parseFloat(b.style.fontSize);let n=0;
@@ -1532,7 +1586,7 @@ function tplHTML(T,d,mod,tarikh){d=d||{};if(T.cv)return cvHTML(T,d,mod);tarikh=t
     else if(b.t==='bintang'){const n=Number(d[k])||0;h+='<span class="tl">'+b.l+'</span><div class="tstar">'+Array.from({length:b.n},(_,j)=>'<button type="button" data-tb="'+k+'|'+(j+1)+'" aria-pressed="'+(j<n)+'" aria-label="'+(j+1)+' / '+b.n+'">★</button>').join('')+'</div>'}
     h+='</div>';i++}
   h+='</div>';
-
+  if(!pra){if(d._lukis&&/^data:image\/png;base64,/.test(d._lukis)&&!ed)h+='<img class="cvlukis" alt="" src="'+d._lukis+'">';h+=ltHTML(d,ed)}
   return h+'</div>'}
 function kotakH(b,d,ed,warna){const k=b.k;return'<div class="tkot">'+(b.pin?PIN:'')+'<div class="ttab" style="background:'+warna+'">'+(ed?'<label for="tf_'+k+'">'+b.l+'</label>':b.l)+'</div>'
   +(ed?'<textarea class="tta" id="tf_'+k+'" data-tk="'+k+'" maxlength="1000">'+esc(d[k]||'')+'</textarea>':'<div class="tbox" data-asal="1">'+esc(d[k]||'')+'</div>')+'</div>'}
@@ -1556,15 +1610,51 @@ $('#tList').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');
 $('#tTutup').addEventListener('click',tutupT);
 $('#tGuna').addEventListener('click',()=>{const id=tPilih;tutupT();bukaNota(null,id)});
 // Templat dalam borang nota
-function lukisTplEdit(){const T=NE.tpl&&tplCari(NE.tpl.id);$('#nTplW').innerHTML=T?tplHTML(T,NE.tpl.data,'edit',dariKey(kPilih)):'';cvMuat($('#nTplW'));
+// Letak gambar/sticker atas halaman
+let ltPilih=-1,ltSeret=null;
+function ltTambah(j,v){if(!NE||!NE.tpl)return;const c=$('#nTplW .cvp')||$('#nTplW .tp');if(!c)return;const r=c.getBoundingClientRect(),vp=$('#nBadan').getBoundingClientRect();
+  const w=j==='g'?40:14;const cy=Math.min(r.bottom,vp.bottom)-Math.max(r.top,vp.top);let y=((Math.max(r.top,vp.top)+cy/2)-r.top)/r.height*100-w/2*r.width/r.height;let x=(((Math.max(r.left,vp.left)+Math.min(r.right,vp.right))/2)-r.left)/r.width*100-w/2;
+  y=Math.max(0,Math.min(90,y||10));x=Math.max(0,Math.min(100-w,x||30));nUndoData();const L=Array.isArray(NE.tpl.data._lt)?NE.tpl.data._lt:[];if(L.length>=16){toast('Maksimum 16 gambar dan sticker');return}
+  L.push({j,v,x:+x.toFixed(2),y:+y.toFixed(2),w});NE.tpl.data._lt=L;ltPilih=L.length-1;lukisTplEdit();if(NE.mod==='tulis')nMod('taip');toast(tr(j==='g'?'Gambar diletak atas halaman. Seret untuk alih.':'Sticker diletak atas halaman. Seret untuk alih.'))}
+$('#nTplW').addEventListener('pointerdown',e=>{const it=e.target.closest('[data-lt]');if(!it||e.target.closest('.ltk')||!NE||!NE.tpl||NE.mod==='tulis')return;const c=it.parentNode.getBoundingClientRect();
+  ltSeret={it,i:Number(it.dataset.lt),x0:e.clientX,y0:e.clientY,l:parseFloat(it.style.left),t:parseFloat(it.style.top),cw:c.width,ch:c.height,gerak:false,id:e.pointerId};try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+$('#nTplW').addEventListener('pointermove',e=>{const g=ltSeret;if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(!g.gerak&&Math.hypot(dx,dy)<6)return;if(!g.gerak){g.gerak=true;nUndoData()}
+  g.it.style.left=Math.max(-10,Math.min(100,g.l+dx/g.cw*100)).toFixed(2)+'%';g.it.style.top=Math.max(-5,Math.min(100,g.t+dy/g.ch*100)).toFixed(2)+'%';e.preventDefault()});
+['pointerup','pointercancel'].forEach(ev=>$('#nTplW').addEventListener(ev,e=>{const g=ltSeret;if(!g||e.pointerId!==g.id)return;ltSeret=null;const L=NE.tpl.data._lt||[];
+  if(g.gerak&&L[g.i]){L[g.i].x=+parseFloat(g.it.style.left).toFixed(2);L[g.i].y=+parseFloat(g.it.style.top).toFixed(2)}
+  else{const on=ltPilih!==g.i;document.querySelectorAll('#nTplW .lt.pilih').forEach(x=>x.classList.remove('pilih'));ltPilih=on?g.i:-1;if(on)g.it.classList.add('pilih')}}));
+// Tulis terus dalam petak halaman Study Planner
+let cvEd=null;
+function cvTulisTutup(simpan){const c=cvEd;if(!c)return;cvEd=null;const ta=c.ta,b=c.b;const v=ta.value.replace(/\s+$/,'');ta.remove();b.classList.remove('aktif');
+  if(simpan&&NE&&NE.tpl&&v!==(NE.tpl.data[c.k]||'')){nUndoData();if(v)NE.tpl.data[c.k]=v;else delete NE.tpl.data[c.k]}
+  const sp=b.querySelector('span');if(sp){sp.textContent=NE&&NE.tpl?NE.tpl.data[c.k]||'':v;sp.style.visibility=''}b.style.fontSize=c.fs;b.style.lineHeight=c.lh;cvMuat(b.parentNode)}
+function cvTulisSini(b){if(!NE||!NE.tpl||NE.mod==='tulis')return;cvTulisTutup(true);const r=b.getBoundingClientRect();
+  if(cvZ<2.2){cvSetZ(2.4,r.left+r.width/2,r.top+r.height/2)}
+  const k=b.dataset.cvt,sp=b.querySelector('span'),ta=document.createElement('textarea');ta.className='cvin'+(b.classList.contains('cv1')?' cv1in':'')+(b.classList.contains('cvpu')?' cvpu':'');
+  const fs=b.style.fontSize,lh=b.style.lineHeight;cvEd={b,k,ta,fs,lh};b.style.fontSize=fs;
+  ta.setAttribute('style',b.getAttribute('style'));ta.value=NE.tpl.data[k]||'';ta.setAttribute('aria-label',tr('Tulis di sini'));ta.setAttribute('enterkeyhint',b.classList.contains('cv1')?'next':'enter');
+  if(sp)sp.style.visibility='hidden';b.classList.add('aktif');b.parentNode.appendChild(ta);
+  ta.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();cvTulisTutup(false);return}if(ev.key==='Enter'&&b.classList.contains('cv1')){ev.preventDefault();const L=[...document.querySelectorAll('#nTplW [data-cvt]')],n=L[L.indexOf(b)+1];cvTulisTutup(true);if(n)cvTulisSini(n);else ta.blur()}});
+  ta.addEventListener('blur',()=>setTimeout(()=>{if(cvEd&&cvEd.ta===ta)cvTulisTutup(true)},0));
+  ta.focus({preventScroll:true});try{const n=ta.value.length;ta.setSelectionRange(n,n)}catch(x){}
+  setTimeout(()=>{const zs=$('#nTplW .cvzoom');if(!zs||!ta.isConnected)return;const zr=zs.getBoundingClientRect(),tr2=ta.getBoundingClientRect();const vv=window.visualViewport;const bawah=Math.min(zr.bottom,vv?vv.offsetTop+vv.height:zr.bottom);
+    zs.scrollLeft+=tr2.left+tr2.width/2-(zr.left+zr.width/2);zs.scrollTop+=tr2.top-(zr.top+Math.max(40,(bawah-zr.top)*0.3))},320)}
+['#dlgN','#frmN','#nBadan'].forEach(q=>{const el=$(q);el.addEventListener('scroll',()=>{if(el.scrollLeft)el.scrollLeft=0},{passive:true})});
+function lukisTplEdit(){cvTulisTutup(true);const T=NE.tpl&&tplCari(NE.tpl.id);$('#nTplW').innerHTML=T?tplHTML(T,NE.tpl.data,'edit',dariKey(kPilih)):'';cvMuat($('#nTplW'));
   const cv=!!(T&&T.cv);$('#nBadan').classList.toggle('cvmod',cv);$('#nZoom').hidden=!cv;$('#nEmojiB').hidden=cv;$('#nBuangTpl').hidden=!NE.tpl;
-  if(cv){const c=$('#nTplW .cvp');if(c)c.appendChild(pkv);pkv.classList.toggle('aktif',NE.mod==='tulis');$('#nTeksW').hidden=true;$('#nLukisW').hidden=true}
+  $('#nEmojiB').hidden=cv;
+  if(NE.tpl){const c=$('#nTplW .cvp')||$('#nTplW .tp');if(c)c.appendChild(pkv);pkv.classList.toggle('aktif',NE.mod==='tulis');const teksLama=!!(NE.teks||'').trim();$('#nTeksW').hidden=!teksLama||NE.mod!=='taip';$('#nLukisW').hidden=true;
+    if(ltPilih>=0){const x=$('#nTplW [data-lt="'+ltPilih+'"]');if(x)x.classList.add('pilih')}requestAnimationFrame(pkSedia)}
   nZoomUI()}
 $('#nTplW').addEventListener('focusin',e=>{if(NE&&NE.tpl&&e.target.closest('[data-tk]'))nUndoData()});
 $('#nTplW').addEventListener('input',e=>{const t=e.target.closest('[data-tk]');if(!t||!NE.tpl)return;const d=NE.tpl.data,[k,i]=t.dataset.tk.split('|');
   if(i==null)d[k]=t.value;else{const b=tplCari(NE.tpl.id).b.find(x=>x.k===k);const a=Array.isArray(d[k])?d[k]:[];if(b.t==='senarai'){a[i]=Object.assign({s:false},a[i]||{});a[i].t=t.value;for(let j=0;j<a.length;j++)if(!a[j])a[j]={t:'',s:false}}else{a[i]=t.value;for(let j=0;j<a.length;j++)if(a[j]==null)a[j]=''}d[k]=a}});
 $('#nTplW').addEventListener('click',e=>{if(!NE||!NE.tpl)return;
-  const ct=e.target.closest('[data-cvt]');if(ct){bukaCvTulis(ct.dataset.cvt);return}
+  const lc=e.target.closest('[data-lts],[data-ltx]');if(lc){const it=lc.closest('[data-lt]'),i=Number(it.dataset.lt),L=NE.tpl.data._lt||[];if(!L[i])return;nUndoData();
+    if(lc.dataset.ltx){L.splice(i,1);ltPilih=-1}else{L[i].w=Math.min(90,Math.max(6,(+L[i].w||20)*(Number(lc.dataset.lts)>0?1.25:0.8)))}NE.tpl.data._lt=L;lukisTplEdit();return}
+  if(e.target.closest('[data-lt]'))return;
+  if(ltPilih>=0){ltPilih=-1;document.querySelectorAll('#nTplW .lt.pilih').forEach(x=>x.classList.remove('pilih'))}
+  const ct=e.target.closest('[data-cvt]');if(ct){cvTulisSini(ct);return}
   const cc=e.target.closest('[data-cvc],[data-cvm]');if(cc){nUndoData();if(cvTogol(cc,NE.tpl.data)){const zs=$('#nTplW .cvzoom'),zx=zs?zs.scrollLeft:0,zy=zs?zs.scrollTop:0,y=$('#nBadan').scrollTop;lukisTplEdit();$('#nBadan').scrollTop=y;const z2=$('#nTplW .cvzoom');if(z2){z2.scrollLeft=zx;z2.scrollTop=zy}}return}
   const el=e.target.closest(TSEL);if(el){nUndoData();if(tplTogol(el,NE.tpl.data)){const y=$('#nBadan').scrollTop;lukisTplEdit();$('#nBadan').scrollTop=y}}});
 // Widget skrin utama (APK)
