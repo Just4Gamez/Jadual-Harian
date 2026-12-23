@@ -420,14 +420,24 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .nk .nbuka{padding:10px 4px 12px}
 .nk .nst{padding:0 4px}
 .tpw{margin-bottom:6px;cursor:pointer}
+.sbar{display:flex;align-items:center;gap:8px;margin-bottom:6px}.sbar h3{flex:1;margin:0}
+#dlgS{max-height:88vh;overflow:auto}
+.sgrp{margin-top:12px}.sgt{font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
+.schips{display:flex;flex-wrap:wrap;gap:8px}
+.schip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line,#e4def3);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+.schip:active{background:var(--soft,#ece6f8)}
+.schipw{display:inline-flex;align-items:center;gap:2px}
+.sx{width:40px;height:40px;border-radius:50%;border:0;background:#ffe0e6;color:#c62850;font-size:22px;font-weight:800}
+.sadd{display:flex;gap:8px;margin-top:14px}.sadd input{flex:1;min-width:0;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border-radius:12px;border:2px solid var(--line,#ccc);background:var(--card);color:var(--ink)}
+
 .kteks{margin:0;font-size:16px;line-height:1.45}
 .kbar{height:12px;border-radius:6px;background:var(--line,#e4def3);overflow:hidden;margin-top:12px}.kbar i{display:block;height:100%;width:0;background:var(--deep);transition:width .2s}
 
 /* Halaman depan kosong + lembar tambah */
-.kosong{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 12px 120px}
+.kosong{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 12px 0;min-height:calc(100vh - 260px - env(safe-area-inset-bottom));box-sizing:border-box}
 .kosongart{width:min(260px,72vw);height:auto}
 .kosongt{margin:14px 0 26px;font-size:18px;color:var(--sub);font-weight:600}
-.kosongb{position:relative;align-self:flex-end;margin-right:2px;border:0;background:var(--soft,#ece6f8);color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:14px 20px;border-radius:22px;min-height:48px}
+.kosongb{position:relative;align-self:flex-end;margin:auto 2px 14px 0;border:0;background:var(--soft,#ece6f8);color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:14px 20px;border-radius:22px;min-height:48px}
 .kosongb::after{content:"";position:absolute;right:30px;bottom:-12px;border:8px solid transparent;border-top:12px solid var(--soft,#ece6f8);border-bottom:0}
 :root[data-tema=gelap] .kosongb,:root[data-tema=gelap] .kosongb::after{--soft:#2a2440}
 .hnota{background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px}
@@ -447,6 +457,7 @@ dialog.lembar:not([open]){display:none}
 .cvf{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .cvt{display:block;padding:0 .6cqw;text-align:left;overflow:hidden;font-weight:600;white-space:pre-wrap;word-break:break-word;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
 .cvt>span{display:block;width:100%}
+.cv1>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button.cvt{cursor:text;border-radius:3px}
 button.cvt:empty,button.cvt:has(>span:empty){background:rgba(120,150,255,.08);outline:1px dashed rgba(90,110,200,.4);outline-offset:-1px}
 button.cvt:active,button.cvt:focus-visible{outline:2px solid #6c5ce7;background:rgba(108,92,231,.1)}
@@ -692,12 +703,17 @@ button.cvt:active,button.cvt:focus-visible{outline:2px solid #6c5ce7;background:
 <dialog id="dlgP" class="lembar" aria-label="Tambah">
   <div class="lpeg"></div>
   <button type="button" class="lpil" data-pt="tpl"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="36" rx="5" fill="#e8f1ff" stroke="#7cc8f8" stroke-width="2.5"/><rect x="14" y="15" width="20" height="5" rx="2.5" fill="#ff8fb3"/><rect x="14" y="24" width="20" height="4" rx="2" fill="#b9a3f5"/><rect x="14" y="32" width="13" height="4" rx="2" fill="#ffd66b"/><g fill="#7b5cd6"><circle cx="18" cy="7" r="3"/><circle cx="30" cy="7" r="3"/></g></svg><span><b>Guna templat</b><small>Mula cepat dengan susun atur siap, termasuk Study Planner</small></span></button>
+  <button type="button" class="lpil" data-pt="pilih"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="15" height="13" rx="4" fill="#ffe0ec"/><rect x="26" y="9" width="15" height="13" rx="4" fill="#dff1ff"/><rect x="7" y="26" width="15" height="13" rx="4" fill="#e3f8ea"/><rect x="26" y="26" width="15" height="13" rx="4" fill="#fff3c7"/><path d="M11 15.5l2.5 2.5 4.5-5" stroke="#ff5c93" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="33.5" cy="15.5" r="3.5" fill="#7cc8f8"/><path d="M11 33h7M30 33h7" stroke="#5fbf86" stroke-width="2.5" stroke-linecap="round"/></svg><span><b>Pilih tugasan</b><small>Kemas rumah, ibadah, rutin dan hobi, tekan untuk tambah</small></span></button>
   <button type="button" class="lpil" data-pt="tugas"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#e3f8ea" stroke="#5fbf86" stroke-width="2.5"/><path d="M16 24l6 6 11-12" stroke="#2fa866" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tugasan pantas</b><small>Tugasan dengan masa dan peringatan</small></span></button>
   <button type="button" class="lpil" data-pt="nota"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="5" fill="#fff6d6" stroke="#ffb547" stroke-width="2.5"/><path d="M16 18h16M16 25h16M16 32h10" stroke="#ffb547" stroke-width="2.5" stroke-linecap="round"/></svg><span><b>Nota</b><small>Tulis atau lukis dengan bebas</small></span></button>
   <button type="button" class="lpil" data-pt="habit"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V22" stroke="#5fbf86" stroke-width="3" stroke-linecap="round"/><path d="M24 26c-10 0-14-6-14-12 8 0 14 4 14 12zM24 22c0-8 5-13 14-13 0 8-5 13-14 13z" fill="#8fd3a8"/><path d="M14 40h20" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/></svg><span><b>Habit baru</b><small>Bina tabiat yang awak mahu jaga setiap hari</small></span></button>
 </dialog>
 <dialog id="dlgKini" aria-labelledby="kTajuk"><h3 id="kTajuk">Versi baru ada</h3><p id="kTeks" class="kteks"></p><div class="kbar" id="kBar" hidden><i id="kIsi"></i></div>
   <div class="act" style="margin-top:14px"><button type="button" class="btn ghost" id="kNanti">Nanti</button><span class="sp"></span><button type="button" class="btn" id="kPasang">Pasang</button></div></dialog>
+<dialog id="dlgS" aria-labelledby="sTajuk"><div class="sbar"><h3 id="sTajuk">Pilih tugasan</h3><button type="button" class="btn ghost" id="sUbah" aria-pressed="false">Ubah</button></div>
+  <div id="sList"></div>
+  <form id="sAdd" class="sadd"><input type="text" id="sNama" maxlength="40" placeholder="Tambah pilihan sendiri" aria-label="Nama pilihan baru"><button type="submit" class="btn">Tambah</button></form>
+  <div class="act" style="margin-top:12px"><span class="sp"></span><button type="button" class="btn ghost" id="sTutup">Tutup</button></div></dialog>
 <dialog id="dlgCv" aria-labelledby="cvTajuk"><h3 id="cvTajuk">Tulis</h3><textarea id="cvTeks" class="cvta" rows="5" maxlength="600" aria-labelledby="cvTajuk"></textarea>
   <div class="act" style="margin-top:12px"><button type="button" class="btn ghost" id="cvPadam">Padam</button><span class="sp"></span><button type="button" class="btn ghost" id="cvBatal">Batal</button><button type="button" class="btn" id="cvSiap">Siap</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -804,7 +820,7 @@ const EN={
 'Tulis nota di sini':'Write your note here','Ruang tulis tangan':'Handwriting area','Halus':'Thin','Tebal':'Thick','Pemadam':'Eraser','Undur':'Undo','Gambar':'Picture','Emoji':'Emoji','Sticker':'Sticker',
 'Buang gambar':'Remove picture','Buang sticker':'Remove sticker','Tiada nota. Tekan + untuk tambah.':'No notes. Tap + to add one.','Nota disimpan':'Note saved','Nota dibuang':'Note removed','Nota masih kosong':'The note is still empty',
 'Storan telefon penuh. Buang gambar atau nota lama dahulu.':'Phone storage is full. Remove pictures or old notes first.','Maksimum 12 sticker':'Up to 12 stickers','Maksimum 4 gambar':'Up to 4 pictures','Gambar tak dapat dibuka':'The picture could not be opened',
-'Pilih templat':'Choose a template','Versi apps':'App version','Versi baru sedia untuk dipasang. Tugasan dan nota awak kekal.':'A new version is ready to install. Your tasks and notes stay.','Semak kemas kini':'Check for update','Versi baru ada':'New version available','Pasang':'Install','Nanti':'Later','Tutup':'Close','Apps ini sudah versi terkini':'This app is up to date','Tak dapat semak. Pastikan ada internet.':'Could not check. Make sure you are online.','Benarkan pasang apps':'Allow app installs','Telefon perlu izin sekali. Hidupkan "Benarkan dari sumber ini" untuk Jadual Harian, kemudian kembali dan tekan Pasang lagi.':'Your phone needs permission once. Turn on "Allow from this source" for Jadual Harian, then come back and tap Install again.','Buka tetapan':'Open settings','Memuat turun':'Downloading','Memuat turun versi baru...':'Downloading the new version...','Hampir siap':'Almost done','Tekan Pasang pada skrin Android untuk siapkan kemas kini.':'Tap Install on the Android screen to finish the update.','Tak berjaya':'Did not work','Telefon belum benarkan Jadual Harian pasang apps.':'Your phone has not allowed Jadual Harian to install apps yet.','Muat turun gagal. Cuba lagi bila ada internet.':'Download failed. Try again when you are online.','Cuba lagi':'Try again','Versi':'Version','Rancang hari awak, cara awak.':'Plan your day, your way.','Tekan + untuk tambah':'Tap + to add','Nota hari ini':'Today\'s notes','Guna templat':'Use a template','Mula cepat dengan susun atur siap, termasuk Study Planner':'Start faster with a ready-made layout, including Study Planner','Tugasan pantas':'Quick task','Tugasan dengan masa dan peringatan':'A task with a time and reminder','Tulis atau lukis dengan bebas':'Write or draw freely','Habit baru':'New habit','Bina tabiat yang awak mahu jaga setiap hari':'Build a habit you want to keep every day','Rutin siap':'Ready-made routine','Zikir, kerja rumah, senaman dan Free Fire disusun oleh apps':'Zikir, chores, exercise and Free Fire planned by the app','Rutin siap ditunjuk':'Ready-made routine shown','Rutin siap disembunyikan':'Ready-made routine hidden','Buang semua tugasan sendiri':'Remove all my own tasks','Nota dan habit tidak dibuang':'Notes and habits are kept','Pasti? Tekan lagi':'Sure? Tap again','Tugasan sendiri dibuang:':'Own tasks removed:','Tiada tugasan sendiri':'No own tasks','Tambah':'Add','Tulis di sini':'Write here','Gelas air':'Glass of water','Pilih':'Choose','Kecilkan':'Zoom out','Besarkan':'Zoom in','Tekan kotak untuk tulis. Tekan + untuk besarkan halaman.':'Tap a box to write. Tap + to zoom in on the page.','Tulis':'Write','Padam':'Clear','+ Nota':'+ Note','+ Tambah nota atau templat':'+ Add a note or template','Tambah nota atau templat':'Add a note or template','Minggu':'Week','Sasaran harian':'Daily goal','gelas air':'glasses of water','Renungan':'Reflection','Guna templat':'Use template','📝 Nota kosong':'📝 Blank note','Buang templat':'Remove template','Tanda':'Tick',
+'Pilih templat':'Choose a template','Versi apps':'App version',"Pilih tugasan":"Pick a task","Kemas rumah, ibadah, rutin dan hobi, tekan untuk tambah":"Chores, prayers, routine and hobbies, tap to add","Ubah":"Edit","Tambah pilihan sendiri":"Add your own choice","Nama pilihan baru":"New choice name","Kemas rumah":"Chores","Ibadah":"Prayers","Rutin harian":"Daily routine","Hobi dan santai":"Hobbies and rest","Pilihan saya":"My choices","Buang pilihan":"Remove choice","Taip di bawah untuk tambah pilihan sendiri":"Type below to add your own choice","Pilihan ditambah:":"Choice added:","Pilihan dibuang:":"Choice removed:","Basuh pakaian":"Do the laundry","Cuci tandas":"Clean the toilet","Kemas bilik":"Tidy the room","Cuci beg":"Wash bags","Cuci kasut":"Wash shoes","Bersihkan kipas":"Clean the fan","Lap habuk":"Dust","Sapu lantai":"Sweep the floor","Basuh cadar":"Wash the bedsheets","Basuh langsir":"Wash the curtains","Solat":"Pray","Zikir":"Zikir","Bangun tidur":"Wake up","Makan":"Eat","Mula kerja":"Start work","Habis kerja":"Finish work","Tidur":"Sleep","Main game":"Play games","Belajar":"Study","Bersenam":"Exercise","Tonton TV":"Watch TV","Berehat":"Rest","Baca buku":"Read a book",'Versi baru sedia untuk dipasang. Tugasan dan nota awak kekal.':'A new version is ready to install. Your tasks and notes stay.','Semak kemas kini':'Check for update','Versi baru ada':'New version available','Pasang':'Install','Nanti':'Later','Tutup':'Close','Apps ini sudah versi terkini':'This app is up to date','Tak dapat semak. Pastikan ada internet.':'Could not check. Make sure you are online.','Benarkan pasang apps':'Allow app installs','Telefon perlu izin sekali. Hidupkan "Benarkan dari sumber ini" untuk Jadual Harian, kemudian kembali dan tekan Pasang lagi.':'Your phone needs permission once. Turn on "Allow from this source" for Jadual Harian, then come back and tap Install again.','Buka tetapan':'Open settings','Memuat turun':'Downloading','Memuat turun versi baru...':'Downloading the new version...','Hampir siap':'Almost done','Tekan Pasang pada skrin Android untuk siapkan kemas kini.':'Tap Install on the Android screen to finish the update.','Tak berjaya':'Did not work','Telefon belum benarkan Jadual Harian pasang apps.':'Your phone has not allowed Jadual Harian to install apps yet.','Muat turun gagal. Cuba lagi bila ada internet.':'Download failed. Try again when you are online.','Cuba lagi':'Try again','Versi':'Version','Rancang hari awak, cara awak.':'Plan your day, your way.','Tekan + untuk tambah':'Tap + to add','Nota hari ini':'Today\'s notes','Guna templat':'Use a template','Mula cepat dengan susun atur siap, termasuk Study Planner':'Start faster with a ready-made layout, including Study Planner','Tugasan pantas':'Quick task','Tugasan dengan masa dan peringatan':'A task with a time and reminder','Tulis atau lukis dengan bebas':'Write or draw freely','Habit baru':'New habit','Bina tabiat yang awak mahu jaga setiap hari':'Build a habit you want to keep every day','Rutin siap':'Ready-made routine','Zikir, kerja rumah, senaman dan Free Fire disusun oleh apps':'Zikir, chores, exercise and Free Fire planned by the app','Rutin siap ditunjuk':'Ready-made routine shown','Rutin siap disembunyikan':'Ready-made routine hidden','Buang semua tugasan sendiri':'Remove all my own tasks','Nota dan habit tidak dibuang':'Notes and habits are kept','Pasti? Tekan lagi':'Sure? Tap again','Tugasan sendiri dibuang:':'Own tasks removed:','Tiada tugasan sendiri':'No own tasks','Tambah':'Add','Tulis di sini':'Write here','Gelas air':'Glass of water','Pilih':'Choose','Kecilkan':'Zoom out','Besarkan':'Zoom in','Tekan kotak untuk tulis. Tekan + untuk besarkan halaman.':'Tap a box to write. Tap + to zoom in on the page.','Tulis':'Write','Padam':'Clear','+ Nota':'+ Note','+ Tambah nota atau templat':'+ Add a note or template','Tambah nota atau templat':'Add a note or template','Minggu':'Week','Sasaran harian':'Daily goal','gelas air':'glasses of water','Renungan':'Reflection','Guna templat':'Use template','📝 Nota kosong':'📝 Blank note','Buang templat':'Remove template','Tanda':'Tick',
 'Perancang':'Planner','Senarai':'To-do','Diari':'Diary','Belajar':'Study','Kehidupan':'Life',
 'Perancang harian':'Daily planner','Perancang mingguan':'Weekly planner','3 perkara utama':'Top 3 things','Senarai tugasan':'Task list','Senarai beli-belah':'Shopping list','Diari harian':'Daily diary','Jurnal syukur':'Gratitude journal',
 'Nota kelas':'Class notes','Jadual belajar':'Study timetable','Penjejak air':'Water tracker','Penjejak solat':'Prayer tracker','Bajet harian':'Daily budget',
@@ -1120,7 +1136,7 @@ const dP=$('#dlgP');
 function bukaPilihTambah(){if(pg!=='kalendar'){off=0;kPilih=ymd(new Date())}dP.showModal?dP.showModal():dP.setAttribute('open','')}
 const tutupP=()=>dP.close?dP.close():dP.removeAttribute('open');
 dP.addEventListener('click',e=>{if(e.target===dP){tutupP();return}const b=e.target.closest('[data-pt]');if(!b)return;const j=b.dataset.pt;tutupP();
-  if(j==='tpl')bukaPilihTpl();else if(j==='tugas'){off=pg==='kalendar'?beza(kPilih):0;bukaTambah()}else if(j==='nota')bukaNota(null,'');else if(j==='habit')bukaHabit()});
+  if(j==='tpl')bukaPilihTpl();else if(j==='tugas'){off=pg==='kalendar'?beza(kPilih):0;bukaTambah()}else if(j==='pilih'){off=pg==='kalendar'?beza(kPilih):0;bukaPilihan()}else if(j==='nota')bukaNota(null,'');else if(j==='habit')bukaHabit()});
 $('#fSkop').addEventListener('change',tunjukHari);$('#fTarikh').addEventListener('input',namaTarikh);$('#fTarikh').addEventListener('change',namaTarikh);$('#fUlang').addEventListener('change',tunjukHari);
 $('#fBatal').addEventListener('click',tutup);
 $('#frm').addEventListener('submit',e=>{e.preventDefault();const nama=$('#fNama').value.trim(),masa=$('#fMasa').value;if(!nama||!masa||!ED)return;const d=ED.d;
@@ -1377,9 +1393,9 @@ function cvHTML(T,d,mod){const p=T.cv,img='canva/'+T.id+'.webp';
   for(const m of L){const st='left:'+m.x.toFixed(2)+'%;top:'+m.y.toFixed(2)+'%;width:'+m.w.toFixed(2)+'%;height:'+m.h.toFixed(2)+'%';const pu=m.pu?' cvpu':'';
     if(m.t==='tx'){const v=d[m.k]||'';let fs,lh;
       if(m.lh){lh=m.lh*CVR;fs=Math.min(lh*.72,3.4)}else if(m.h<6){fs=Math.min(m.h*CVR*.62,3.2);lh=Math.max(fs*1.2,Math.min(m.h*CVR,fs*1.35))}else{fs=3;lh=3.8}
-      const sz='font-size:'+fs.toFixed(2)+'cqw;line-height:'+lh.toFixed(2)+'cqw'+(m.lh||m.h>=6?';display:flex;align-items:flex-start':';display:flex;align-items:center');
-      h+=ed?'<button type="button" class="cvf cvt'+pu+'" data-cvt="'+m.k+'" aria-label="'+tr('Tulis di sini')+'" style="'+st+';'+sz+'"><span data-asal="1">'+esc(v)+'</span></button>'
-           :'<div class="cvf cvt'+pu+'" style="'+st+';'+sz+'"><span data-asal="1">'+esc(v)+'</span></div>'}
+      const satu=!m.lh&&m.h<6;const sz='font-size:'+fs.toFixed(2)+'cqw;line-height:'+lh.toFixed(2)+'cqw'+(m.lh||m.h>=6?';display:flex;align-items:flex-start':';display:flex;align-items:center');
+      h+=ed?'<button type="button" class="cvf cvt'+(satu?' cv1':'')+pu+'" data-cvt="'+m.k+'" aria-label="'+tr('Tulis di sini')+'" style="'+st+';'+sz+'"><span data-asal="1">'+esc(v)+'</span></button>'
+           :'<div class="cvf cvt'+(satu?' cv1':'')+pu+'" style="'+st+';'+sz+'"><span data-asal="1">'+esc(v)+'</span></div>'}
     else{const on=m.t==='mo'?d['m'+m.g]===m.k:!!d[m.k];const cls='cvf cv'+m.t+pu;
       const at=m.t==='mo'?'data-cvm="'+m.g+'|'+m.k+'"':'data-cvc="'+m.k+'"';
       h+=ed?'<button type="button" class="'+cls+'" '+at+' aria-pressed="'+on+'" aria-label="'+tr(m.t==='gl'?'Gelas air':m.t==='mo'?'Pilih':'Tanda')+'" style="'+st+'"></button>'
@@ -1390,8 +1406,9 @@ function cvHTML(T,d,mod){const p=T.cv,img='canva/'+T.id+'.webp';
     +'<p class="cvtip">'+tr('Tekan kotak untuk tulis. Tekan + untuk besarkan halaman.')+'</p>'
     +'<div class="cvzoom"><div class="cvzin" style="width:'+(cvZ*100)+'%">'+pg+'</div></div>'
     +'<button type="button" class="tbuangt" data-tbuang="1" style="margin-top:10px">'+tr('Buang templat')+'</button>'}
-function cvMuat(root){(root||document).querySelectorAll('.cvt>span').forEach(s=>{const b=s.parentNode;if(!s.textContent)return;let fs=parseFloat(b.style.fontSize);let n=0;
-  while(n++<12&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)&&fs>1.2){fs*=.88;b.style.fontSize=fs.toFixed(2)+'cqw';b.style.lineHeight=(fs*1.2).toFixed(2)+'cqw'}})}
+function cvMuat(root){const rg=document.createRange();(root||document).querySelectorAll('.cvt>span').forEach(s=>{const b=s.parentNode;if(!s.textContent)return;let fs=parseFloat(b.style.fontSize);let n=0;
+  const lebar=()=>{if(!b.classList.contains('cv1'))return false;rg.selectNodeContents(s);return rg.getBoundingClientRect().width>s.getBoundingClientRect().width+.5};
+  while(n++<12&&(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1||lebar())&&fs>1.2){fs*=.88;b.style.fontSize=fs.toFixed(2)+'cqw';b.style.lineHeight=(fs*1.2).toFixed(2)+'cqw'}})}
 function cvTogol(el,d){let m;if((m=el.dataset.cvc)){if(d[m])delete d[m];else d[m]=1;return true}
   if((m=el.dataset.cvm)){const[g,k]=m.split('|');d['m'+g]=d['m'+g]===k?'':k;return true}return false}
 // Kotak tulis untuk templat Canva
@@ -1521,6 +1538,25 @@ if(LN)LN.createChannel({id:'peringatan_v1',name:'Peringatan jadual',description:
 if(LN&&LN.addListener)try{const r=LN.addListener('localNotificationActionPerformed',()=>{const b=document.querySelector('nav button[data-pg="hari"]');if(b)b.click()});if(r&&r.catch)r.catch(()=>{})}catch(e){}
 if(NATIVE&&window.capacitorApp&&window.capacitorApp.App)window.capacitorApp.App.addListener('resume',()=>render());
 
+
+// ===== Senarai tugasan pilihan =====
+const PILIHAN=[['Kemas rumah','rumah',[['🧺','Basuh pakaian'],['🚽','Cuci tandas'],['🛏️','Kemas bilik'],['🎒','Cuci beg'],['👟','Cuci kasut'],['🌀','Bersihkan kipas'],['🧽','Lap habuk'],['🧹','Sapu lantai'],['🛌','Basuh cadar'],['🪟','Basuh langsir']]],
+ ['Ibadah','zikir',[['🕌','Solat'],['📿','Zikir']]],
+ ['Rutin harian','tugas',[['⏰','Bangun tidur','06:00'],['🍽️','Makan'],['💼','Mula kerja','@mula'],['🏁','Habis kerja','@tamat'],['😴','Tidur','23:30']]],
+ ['Hobi dan santai','game',[['🎮','Main game'],['📚','Belajar','','tugas'],['🏃','Bersenam','','senam'],['📺','Tonton TV'],['🛋️','Berehat'],['📖','Baca buku']]]];
+const dS=$('#dlgS');let sUbah=false;
+const pilihanSaya=()=>{const a=LS.get('jh_pilihan',[]);return Array.isArray(a)?a:[]};
+function lukisPilihan(){let h=PILIHAN.map(([g,cat,L])=>'<div class="sgrp"><div class="sgt">'+g+'</div><div class="schips">'+L.map(([e,n,m,c])=>'<button type="button" class="schip" data-pn="'+esc(n)+'" data-pc="'+(c||cat)+'" data-pm="'+(m||'')+'"><span aria-hidden="true">'+e+'</span>'+n+'</button>').join('')+'</div></div>').join('');
+  const M=pilihanSaya();h+='<div class="sgrp"><div class="sgt">Pilihan saya</div><div class="schips">'+(M.length?M.map((n,i)=>'<span class="schipw"><button type="button" class="schip" data-pn="'+esc(n)+'" data-pc="tugas" data-pm=""><span aria-hidden="true">⭐</span><span data-asal="1">'+esc(n)+'</span></button>'+(sUbah?'<button type="button" class="sx" data-px="'+i+'" aria-label="'+tr('Buang pilihan')+'">×</button>':'')+'</span>').join(''):'<span class="hint">'+tr('Taip di bawah untuk tambah pilihan sendiri')+'</span>')+'</div></div>';
+  $('#sList').innerHTML=h;$('#sUbah').setAttribute('aria-pressed',String(sUbah));$('#sUbah').textContent=tr(sUbah?'Siap':'Ubah')}
+function bukaPilihan(){sUbah=false;lukisPilihan();$('#sNama').value='';dS.showModal?dS.showModal():dS.setAttribute('open','')}
+const tutupS=()=>dS.close?dS.close():dS.removeAttribute('open');
+$('#sTutup').addEventListener('click',tutupS);
+$('#sUbah').addEventListener('click',()=>{sUbah=!sUbah;lukisPilihan()});
+$('#sAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('#sNama').value.trim().slice(0,40);if(!n)return;const M=pilihanSaya();if(!M.some(x=>x.toLowerCase()===n.toLowerCase())){M.push(n);LS.set('jh_pilihan',M)}$('#sNama').value='';lukisPilihan();toast(tr('Pilihan ditambah:')+' '+n)});
+$('#sList').addEventListener('click',e=>{const x=e.target.closest('[data-px]');if(x){const M=pilihanSaya(),n=M[Number(x.dataset.px)];M.splice(Number(x.dataset.px),1);LS.set('jh_pilihan',M);lukisPilihan();if(n)toast(tr('Pilihan dibuang:')+' '+n);return}
+  const c=e.target.closest('[data-pn]');if(!c||sUbah)return;tutupS();bukaTambah();$('#fNama').value=tr(c.dataset.pn);$('#fKat').value=c.dataset.pc;
+  const m=c.dataset.pm;if(m)$('#fMasa').value=m==='@mula'?S.mula:m==='@tamat'?S.tamat:m;$('#fMasa').focus()});
 // ===== Kemas kini apps sendiri (APK) =====
 const KM=NATIVE&&CAPX.registerPlugin?CAPX.registerPlugin('Kemaskini'):null;const dK=$('#dlgKini');let kiniUrl='',kiniSibuk=false;
 const tutupK=()=>dK.close?dK.close():dK.removeAttribute('open');
