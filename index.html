@@ -343,7 +343,45 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .madd{margin-top:auto;border:0;background:transparent;color:var(--m);font-weight:800;text-align:left;padding:8px 4px;min-height:40px}
 .sethead{display:flex;align-items:center;gap:12px;margin:0 2px 4px}
 .toast{visibility:hidden;box-shadow:none;pointer-events:none}
-#apkLink{flex:none;white-space:nowrap}.row>.k,.row>label{min-width:0}.toast.on{visibility:visible;box-shadow:0 8px 24px #0004}
+#apkLink{flex:none;white-space:nowrap}
+/* Nota (Kalendar) */
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 4px 8px}
+.nhead .khari{margin:0}
+.nplus{width:44px;height:44px;border-radius:14px;border:0;background:var(--deep);color:#fff;font-size:26px;font-weight:800;line-height:1;padding:0;flex:none}
+:root[data-tema=gelap] .nplus{color:#000}
+.nk{position:relative;background:var(--card);border-radius:16px;margin:0 0 10px;box-shadow:0 1px 3px #0000000f;border:2px solid var(--line)}
+.nbuka{display:block;width:100%;border:0;background:none;color:var(--ink);padding:12px 54px 12px 14px;text-align:start;font:inherit;min-height:56px}
+.nx{position:absolute;top:8px;right:8px;min-width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--sub);font-size:22px;font-weight:900;line-height:1;padding:0 8px}
+.nx.yakin{background:#d32f2f;border-color:#d32f2f;color:#fff;font-size:14px}
+.nst{display:flex;flex-wrap:wrap;gap:4px;font-size:32px;line-height:1.1;margin-bottom:4px}
+.ntx{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+.nimg{display:block;max-width:100%;border-radius:12px;margin-top:8px}
+.nlk{background:#fff;border:1px solid var(--line)}
+.ngam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ngam .nimg{width:100%;height:auto}
+#dlgN{max-height:92vh;overflow-y:auto}
+#dlgN [hidden],#nList [hidden]{display:none!important}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
+.seg button,.nb{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;padding:0 10px;display:inline-grid;place-items:center}
+.seg button[aria-pressed=true],.nb[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
+:root[data-tema=gelap] .seg button[aria-pressed=true],:root[data-tema=gelap] .nb[aria-pressed=true]{color:#000}
+.nbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.nbar select{flex:1;min-width:0}
+.nsz{min-width:34px;text-align:center;font-weight:900}
+.nb svg{width:20px;height:20px}
+.nwarna{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.nwarna button{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}
+.nwarna button[aria-pressed=true]{box-shadow:0 0 0 3px var(--deep)}
+#nTeks{width:100%;min-height:150px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:10px;resize:vertical;line-height:1.4}
+#nKanvas{display:block;width:100%;height:280px;background:#fff;border-radius:12px;border:2px solid var(--line);touch-action:none;margin-bottom:8px}
+.ngrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px;background:var(--bg);border-radius:12px;padding:6px}
+.ngrid button{min-height:44px;border:0;background:none;font-size:24px;padding:0;border-radius:10px}
+.ngrid.besar button{font-size:30px}
+.nlampir{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.nlampir .lp{position:relative;width:72px;height:72px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font-size:34px;overflow:hidden;background:var(--bg)}
+.nlampir .lp img{width:100%;height:100%;object-fit:cover}
+.nlampir .lp button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:16px;line-height:1;padding:0}
+.row>.k,.row>label{min-width:0}.toast.on{visibility:visible;box-shadow:0 8px 24px #0004}
 </style>
 </head>
 <body>
@@ -364,8 +402,8 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
       <div class="kalhead"><button type="button" class="kpan" id="kPrev" aria-label="Bulan lepas">‹</button><b id="kBulan"></b><button type="button" class="kpan" id="kNext" aria-label="Bulan depan">›</button></div>
       <div class="kgrid" id="kGrid"></div>
     </div>
-    <div class="khari" id="kHari"></div>
-    <div class="grp"><div class="rows" id="kList"></div></div>
+    <div class="nhead"><div class="khari" id="kHari"></div><button type="button" class="nplus" id="nTambah" aria-label="Tambah nota">+</button></div>
+    <div id="nList"></div>
   </section>
 
   <section class="page" id="pg-habit">
@@ -466,6 +504,23 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
     <div class="act"><span class="sp"></span><button type="button" class="btn ghost" id="mBatal">Batal</button><button type="submit" class="btn">Simpan</button></div>
   </form>
 </dialog>
+<dialog id="dlgN" aria-labelledby="nTajuk">
+  <form id="frmN" method="dialog">
+    <h3 id="nTajuk">Nota baru</h3><div class="hint" id="nTarikh"></div>
+    <div class="seg" id="nMod"><button type="button" data-mod="taip" aria-pressed="true">Taip</button><button type="button" data-mod="tulis" aria-pressed="false">Tulis tangan</button></div>
+    <div class="nbar" id="nBarTeks"><select id="nFont" aria-label="Jenis tulisan"></select><button type="button" class="nb" id="nKecil" aria-label="Kecilkan tulisan">A−</button><span class="nsz" id="nSaiz">17</span><button type="button" class="nb" id="nBesar" aria-label="Besarkan tulisan">A+</button></div>
+    <div class="nwarna" id="nWarna"></div>
+    <div class="nbar" id="nAlign"><button type="button" class="nb" data-al="left" aria-label="Kiri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button><button type="button" class="nb" data-al="center" aria-label="Tengah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button><button type="button" class="nb" data-al="right" aria-label="Kanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button></div>
+    <div id="nTeksW"><textarea id="nTeks" placeholder="Tulis nota di sini" aria-label="Nota"></textarea></div>
+    <div id="nLukisW" hidden><canvas id="nKanvas" aria-label="Ruang tulis tangan"></canvas>
+      <div class="nbar"><button type="button" class="nb" data-pen="3" aria-pressed="true">Halus</button><button type="button" class="nb" data-pen="8" aria-pressed="false">Tebal</button><button type="button" class="nb" id="nPadam" aria-pressed="false">Pemadam</button><button type="button" class="nb" id="nUndur">Undur</button><button type="button" class="nb" id="nKosongkan">Kosongkan</button></div></div>
+    <div class="nbar"><label class="nb" for="nGambar">Gambar</label><input type="file" id="nGambar" accept="image/*" hidden><button type="button" class="nb" id="nEmojiB" aria-pressed="false">Emoji</button><button type="button" class="nb" id="nStikerB" aria-pressed="false">Sticker</button></div>
+    <div class="ngrid" id="nEmoji" hidden></div>
+    <div class="ngrid besar" id="nStiker" hidden></div>
+    <div class="nlampir" id="nLampir"></div>
+    <div class="act"><button type="button" class="btn ghost" id="nBuang">Buang</button><span class="sp"></span><button type="button" class="btn ghost" id="nBatal">Batal</button><button type="submit" class="btn">Simpan</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/capacitor.js"></script>
@@ -563,7 +618,13 @@ const EN={
 'Jalan pantas atau regangan santai':'Brisk walk or easy stretching','Kardio ringan: jumping jack, lari setempat':'Light cardio: jumping jacks, running in place','Kaki: squat, lunge, angkat tumit':'Legs: squats, lunges, calf raises',
 'Atas badan: push-up (boleh atas lutut), plank':'Upper body: push-ups (knees are fine), plank','Regangan dan yoga ringan':'Stretching and light yoga','Kardio ringan: lari setempat, high knees':'Light cardio: running in place, high knees','Seluruh badan: squat, push-up, plank':'Full body: squats, push-ups, plank',
 'Ahad':'Sunday','Isnin':'Monday','Selasa':'Tuesday','Rabu':'Wednesday','Khamis':'Thursday','Jumaat':'Friday','Sabtu':'Saturday',
-'Aha':'Sun','Isn':'Mon','Sel':'Tue','Rab':'Wed','Kha':'Thu','Jum':'Fri','Sab':'Sat'};
+'Aha':'Sun','Isn':'Mon','Sel':'Tue','Rab':'Wed','Kha':'Thu','Jum':'Fri','Sab':'Sat',
+'Tambah nota':'Add note','Nota baru':'New note','Ubah nota':'Edit note','Buang nota':'Remove note','Nota':'Note','Taip':'Type','Tulis tangan':'Handwriting','Jenis tulisan':'Font',
+'Biasa':'Normal','Serif':'Serif','Tulisan tangan':'Handwritten','Mesin taip':'Typewriter','Kecilkan tulisan':'Smaller text','Besarkan tulisan':'Bigger text',
+'Merah':'Red','Oren':'Orange','Hijau':'Green','Biru':'Blue','Ungu':'Purple','Coklat':'Brown','Kiri':'Left','Tengah':'Centre','Kanan':'Right',
+'Tulis nota di sini':'Write your note here','Ruang tulis tangan':'Handwriting area','Halus':'Thin','Tebal':'Thick','Pemadam':'Eraser','Undur':'Undo','Gambar':'Picture','Emoji':'Emoji','Sticker':'Sticker',
+'Buang gambar':'Remove picture','Buang sticker':'Remove sticker','Tiada nota. Tekan + untuk tambah.':'No notes. Tap + to add one.','Nota disimpan':'Note saved','Nota dibuang':'Note removed','Nota masih kosong':'The note is still empty',
+'Storan telefon penuh. Buang gambar atau nota lama dahulu.':'Phone storage is full. Remove pictures or old notes first.','Maksimum 12 sticker':'Up to 12 stickers','Maksimum 4 gambar':'Up to 4 pictures','Gambar tak dapat dibuka':'The picture could not be opened'};
 const HARI_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BULAN_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ENPRE=[['Ditambah: ','Added: '],['Dah siap: ','Done: '],['Tanda siap: ','Mark done: '],['Buang: ','Remove: '],['Senarai: ','List: '],['Habit ditambah: ','Habit added: '],['Tambah: ','Add: '],['Ubah habit: ','Edit habit: '],
  ['Dipindah ke setiap ','Moved to every '],['Disimpan untuk setiap ','Saved for every '],['Dipindah ke ','Moved to '],['Tugasan disimpan untuk ','Task saved for '],['Disimpan untuk ','Saved for '],
@@ -923,12 +984,12 @@ function renderKalendar(){const t=new Date(),y=kBln.getFullYear(),m=kBln.getMont
   $('#kBulan').textContent=BULAN[m]+' '+y;
   const mula=addDays(kBln,-((kBln.getDay()+6)%7));let h=['Isn','Sel','Rab','Kha','Jum','Sab','Aha'].map(x=>'<span class="kd">'+x+'</span>').join('');
   for(let n=0;n<42;n++){const d=addDays(mula,n),k=ymd(d);if(n>=35&&d.getMonth()!==m)break;
-    const ada=binaHari(d).L.some(i=>/^u-|^r-(cadar|kipas|tingkap|langsir)$|^selawat-jumaat$/.test(i.id));
+    const ada=(notaHari(k).length>0)||binaHari(d).L.some(i=>/^u-|^r-(cadar|kipas|tingkap|langsir)$|^selawat-jumaat$/.test(i.id));
     h+='<button type="button" data-k="'+k+'" class="kc'+(d.getMonth()!==m?' luar':'')+(k===ymd(t)?' kini':'')+(k===kPilih?' pilih':'')+'" aria-label="'+HARI[d.getDay()]+' '+d.getDate()+' '+BULAN[d.getMonth()]+'"'+(k===kPilih?' aria-current="date"':'')+'>'+d.getDate()+(ada?'<i></i>':'')+'</button>'}
   $('#kGrid').innerHTML=h;
   const d=dariKey(kPilih),{L}=binaHari(d),dd=new Set(tanda(kPilih)),A=L.filter(bolehTanda);
   $('#kHari').textContent=HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()];
-  $('#kList').innerHTML=A.map(i=>barisTugas(i,kPilih,dd)).join('')||'<p class="kosong">Tiada tugasan</p>'}
+  lukisNota()}
 // Habit
 const HABIT_ASAL=[{id:'zikir-pagi',nama:'Zikir pagi',ikon:'🌅',link:1},{id:'zikir-petang',nama:'Zikir petang',ikon:'🌇',link:1},{id:'zikir-tidur',nama:'Zikir sebelum tidur',ikon:'🌙',link:1},{id:'senaman',nama:'Senaman 15 minit',ikon:'💪',link:1}];
 const IKON=['💧','📖','🍎','🧹','🎨','🎬','🛏️','🚶','🤲','☀️','🎮','✅'];
@@ -962,6 +1023,93 @@ const mData=()=>{const m=LS.get('jh_matriks',{});[1,2,3,4].forEach(q=>{if(!Array
 function renderMatriks(){const M=mData();$('#mGrid').innerHTML=MQ.map(([q,n,c])=>'<div class="mq" style="--m0:'+c+'"><div class="mh"><span class="mr">'+['I','II','III','IV'][q-1]+'</span>'+n+'</div>'
   +M[q].map(x=>'<div class="mi'+(x.siap?' done':'')+'"><button type="button" class="mcb" data-mt="'+q+'|'+esc(x.id)+'" aria-pressed="'+!!x.siap+'" aria-label="Tanda siap: '+esc(x.nama)+'">'+TK+'</button><span>'+esc(x.nama)+'</span><button type="button" class="mx" data-mx="'+q+'|'+esc(x.id)+'" aria-label="Buang: '+esc(x.nama)+'">×</button></div>').join('')
   +'<button type="button" class="madd" data-ma="'+q+'">+ Tambah</button></div>').join('')}
+
+// ===== Nota harian (Kalendar) =====
+const NF=[['biasa','Biasa','inherit'],['serif','Serif','Georgia,"Noto Serif",serif'],['tangan','Tulisan tangan','"Dancing Script","Segoe Script","Comic Sans MS",cursive'],['mesin','Mesin taip','"Courier New",monospace']];
+const NW=[['ink','Biasa'],['#d32f2f','Merah'],['#e67700','Oren'],['#2e7d32','Hijau'],['#1565c0','Biru'],['#6a1b9a','Ungu'],['#c2185b','Merah jambu'],['#6d4c41','Coklat']];
+const NEMOJI=['😀','😂','🥰','😍','😊','😢','😴','🤲','🙏','💪','✅','❌','⭐','❤️','💜','💙','💚','🔥','🎉','📌','📖','🕌','☕','🍽️','🛒','💡','⏰','📞'];
+const NSTIKER=['🌸','🌷','🌻','🌈','☁️','⭐','✨','🌙','☀️','🍀','🦋','🎀','💖','🧸','🐱','🐰','🐣','🍓','🍰','🎈','🎁'];
+const notaSemua=()=>{const a=LS.get('jh_nota',{});return a&&typeof a==='object'?a:{}};
+const notaHari=k=>{const a=notaSemua()[k];return Array.isArray(a)?a:[]};
+function simpanNotaSemua(all){try{localStorage.setItem('jh_nota',JSON.stringify(all));return true}catch(e){return false}}
+const nFont=id=>(NF.find(f=>f[0]===id)||NF[0])[2];
+const nWarna=w=>w&&w!=='ink'?w:'var(--ink)';
+function kadNota(n){const ada=(n.teks||'').trim()||n.lukisan||(n.gambar&&n.gambar.length)||(n.stiker&&n.stiker.length);
+  return'<div class="nk"><button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="Ubah nota" data-asal="1">'
+  +(n.stiker&&n.stiker.length?'<div class="nst">'+n.stiker.map(esc).join('')+'</div>':'')
+  +(n.teks?'<div class="ntx" style="font-family:'+esc(nFont(n.font))+';color:'+esc(nWarna(n.warna))+';text-align:'+esc(n.align||'left')+';font-size:'+(Number(n.saiz)||17)+'px">'+esc(n.teks)+'</div>':'')
+  +(n.lukisan?'<img class="nimg nlk" alt="" src="'+esc(n.lukisan)+'">':'')
+  +(n.gambar&&n.gambar.length?'<div class="ngam">'+n.gambar.map(g=>'<img class="nimg" alt="" src="'+esc(g)+'">').join('')+'</div>':'')
+  +(ada?'':'<div class="ntx" style="color:var(--sub)">…</div>')
+  +'</button><button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
+function lukisNota(){const L=notaHari(kPilih);$('#nList').innerHTML=L.length?L.map(kadNota).join(''):'<p class="kosong">Tiada nota. Tekan + untuk tambah.</p>'}
+const dN=$('#dlgN');let NE=null;// nota yang sedang diubah
+const kv=$('#nKanvas'),kx=kv.getContext('2d');let kvSiap=false,kvAda=false,kvUndo=[],kvPen=3,kvPadam=false,kvLukis=false,kvAkhir=null;
+function nKanvasSedia(){const w=kv.clientWidth,h=kv.clientHeight;if(!w)return;const r=window.devicePixelRatio||1;
+  if(kvSiap&&kv.width===Math.round(w*r))return;const lama=kvAda?kv.toDataURL('image/png'):null;
+  kv.width=Math.round(w*r);kv.height=Math.round(h*r);kx.setTransform(r,0,0,r,0,0);kx.lineCap='round';kx.lineJoin='round';kvSiap=true;
+  const src=lama||(NE&&NE.lukisan);if(src){const im=new Image();im.onload=()=>{kx.globalCompositeOperation='source-over';kx.drawImage(im,0,0,w,h);kvAda=true};im.src=src}}
+function nPosisi(e){const b=kv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+function nSimpanUndo(){try{kvUndo.push(kx.getImageData(0,0,kv.width,kv.height));if(kvUndo.length>15)kvUndo.shift()}catch(e){}}
+kv.addEventListener('pointerdown',e=>{if(!kvSiap)nKanvasSedia();e.preventDefault();try{kv.setPointerCapture(e.pointerId)}catch(x){}nSimpanUndo();kvLukis=true;kvAkhir=nPosisi(e);
+  kx.globalCompositeOperation=kvPadam?'destination-out':'source-over';kx.strokeStyle=NE.warna&&NE.warna!=='ink'?NE.warna:'#111a24';kx.lineWidth=kvPadam?kvPen*4:kvPen;
+  kx.beginPath();kx.arc(kvAkhir[0],kvAkhir[1],kx.lineWidth/2,0,Math.PI*2);kx.fillStyle=kx.strokeStyle;kx.fill();kvAda=true});
+kv.addEventListener('pointermove',e=>{if(!kvLukis)return;e.preventDefault();const p=nPosisi(e);kx.beginPath();kx.moveTo(kvAkhir[0],kvAkhir[1]);kx.lineTo(p[0],p[1]);kx.stroke();kvAkhir=p});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>kv.addEventListener(ev,()=>{kvLukis=false}));
+function nMod(m){NE.mod=m;document.querySelectorAll('#nMod [data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===m)));
+  $('#nTeksW').hidden=m!=='taip';$('#nBarTeks').hidden=m!=='taip';$('#nAlign').hidden=m!=='taip';$('#nLukisW').hidden=m!=='tulis';if(m==='tulis')requestAnimationFrame(nKanvasSedia);nGaya()}
+function nGaya(){const t=$('#nTeks');t.style.fontFamily=nFont(NE.font);t.style.color=nWarna(NE.warna);t.style.textAlign=NE.align;t.style.fontSize=NE.saiz+'px';$('#nSaiz').textContent=NE.saiz;
+  document.querySelectorAll('#nWarna [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===NE.warna)));
+  document.querySelectorAll('#nAlign [data-al]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.al===NE.align)));
+  document.querySelectorAll('#nLukisW [data-pen]').forEach(b=>b.setAttribute('aria-pressed',String(!kvPadam&&Number(b.dataset.pen)===kvPen)));$('#nPadam').setAttribute('aria-pressed',String(kvPadam))}
+function nLampir(){$('#nLampir').innerHTML=NE.gambar.map((g,i)=>'<div class="lp"><img alt="" src="'+esc(g)+'"><button type="button" data-bg="'+i+'" aria-label="Buang gambar">×</button></div>').join('')
+  +NE.stiker.map((x,i)=>'<div class="lp">'+esc(x)+'<button type="button" data-bs="'+i+'" aria-label="Buang sticker">×</button></div>').join('')}
+function bukaNota(id){const n=id?notaHari(kPilih).find(x=>String(x.id)===String(id)):null;
+  NE={id:n?n.id:'n'+Date.now().toString(36),baru:!n,teks:n?n.teks||'':'',font:n?n.font||'biasa':'biasa',warna:n?n.warna||'ink':'ink',align:n?n.align||'left':'left',saiz:n?Number(n.saiz)||17:17,lukisan:n?n.lukisan||'':'',gambar:n&&n.gambar?n.gambar.slice():[],stiker:n&&n.stiker?n.stiker.slice():[],mod:n&&n.lukisan&&!n.teks?'tulis':'taip'};
+  $('#nTajuk').textContent=n?'Ubah nota':'Nota baru';const d=dariKey(kPilih);$('#nTarikh').textContent=HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear();
+  $('#nTeks').value=NE.teks;$('#nFont').value=NE.font;$('#nBuang').hidden=!n;$('#nEmoji').hidden=true;$('#nStiker').hidden=true;$('#nEmojiB').setAttribute('aria-pressed','false');$('#nStikerB').setAttribute('aria-pressed','false');
+  kvSiap=false;kvAda=false;kvUndo=[];kvPen=3;kvPadam=false;kx.clearRect(0,0,kv.width,kv.height);
+  nLampir();dN.showModal?dN.showModal():dN.setAttribute('open','');nMod(NE.mod)}
+const tutupN=()=>dN.close?dN.close():dN.removeAttribute('open');
+$('#nFont').innerHTML=NF.map(f=>'<option value="'+f[0]+'" style="font-family:'+esc(f[2])+'">'+f[1]+'</option>').join('');
+$('#nWarna').innerHTML=NW.map(([w,n])=>'<button type="button" data-w="'+w+'" aria-label="'+n+'" title="'+n+'" style="background:'+(w==='ink'?'#111a24':w)+'"></button>').join('');
+$('#nEmoji').innerHTML=NEMOJI.map(x=>'<button type="button" data-em="'+x+'">'+x+'</button>').join('');
+$('#nStiker').innerHTML=NSTIKER.map(x=>'<button type="button" data-st="'+x+'">'+x+'</button>').join('');
+$('#nTambah').addEventListener('click',()=>bukaNota(null));
+$('#nList').addEventListener('click',e=>{const x=e.target.closest('[data-nbuang]');if(x){if(!x.classList.contains('yakin')){x.classList.add('yakin');x.textContent=tr('Buang?');setTimeout(()=>{if(x.isConnected){x.classList.remove('yakin');x.textContent='−'}},3000);return}
+    const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==x.dataset.nbuang);if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);render();toast('Nota dibuang');return}
+  const b=e.target.closest('[data-nid]');if(b)bukaNota(b.dataset.nid)});
+$('#nMod').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b)nMod(b.dataset.mod)});
+$('#nFont').addEventListener('change',e=>{NE.font=e.target.value;nGaya()});
+$('#nKecil').addEventListener('click',()=>{NE.saiz=Math.max(12,NE.saiz-2);nGaya()});
+$('#nBesar').addEventListener('click',()=>{NE.saiz=Math.min(36,NE.saiz+2);nGaya()});
+$('#nWarna').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){NE.warna=b.dataset.w;nGaya()}});
+$('#nAlign').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b){NE.align=b.dataset.al;nGaya()}});
+$('#nLukisW').addEventListener('click',e=>{const b=e.target.closest('[data-pen]');if(b){kvPen=Number(b.dataset.pen);kvPadam=false;nGaya()}});
+$('#nPadam').addEventListener('click',()=>{kvPadam=!kvPadam;nGaya()});
+$('#nUndur').addEventListener('click',()=>{const u=kvUndo.pop();if(u)kx.putImageData(u,0,0)});
+$('#nKosongkan').addEventListener('click',()=>{nSimpanUndo();kx.save();kx.setTransform(1,0,0,1,0,0);kx.clearRect(0,0,kv.width,kv.height);kx.restore();kvAda=false});
+$('#nEmojiB').addEventListener('click',()=>{const on=$('#nEmoji').hidden;$('#nEmoji').hidden=!on;$('#nStiker').hidden=true;$('#nEmojiB').setAttribute('aria-pressed',String(on));$('#nStikerB').setAttribute('aria-pressed','false')});
+$('#nStikerB').addEventListener('click',()=>{const on=$('#nStiker').hidden;$('#nStiker').hidden=!on;$('#nEmoji').hidden=true;$('#nStikerB').setAttribute('aria-pressed',String(on));$('#nEmojiB').setAttribute('aria-pressed','false')});
+$('#nEmoji').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;if(NE.mod!=='taip')nMod('taip');const t=$('#nTeks'),a=t.selectionStart??t.value.length,z=t.selectionEnd??t.value.length;
+  t.value=t.value.slice(0,a)+b.dataset.em+t.value.slice(z);const p=a+b.dataset.em.length;try{t.setSelectionRange(p,p)}catch(x){}});
+$('#nStiker').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(NE.stiker.length>=12){toast('Maksimum 12 sticker');return}NE.stiker.push(b.dataset.st);nLampir()});
+$('#nLampir').addEventListener('click',e=>{const g=e.target.closest('[data-bg]'),st=e.target.closest('[data-bs]');if(g){NE.gambar.splice(Number(g.dataset.bg),1);nLampir()}else if(st){NE.stiker.splice(Number(st.dataset.bs),1);nLampir()}});
+function kecilGambar(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=900,sk=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*sk);c.height=Math.round(im.height*sk);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.75))};
+  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('#nGambar').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){if(NE.gambar.length>=4){toast('Maksimum 4 gambar');break}try{NE.gambar.push(await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}nLampir()});
+$('#nBatal').addEventListener('click',tutupN);
+$('#nBuang').addEventListener('click',()=>{const b=$('#nBuang');if(!b.classList.contains('yakin')){b.classList.add('yakin');b.textContent=tr('Buang?');return}
+  const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==String(NE.id));if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);tutupN();render();toast('Nota dibuang')});
+dN.addEventListener('close',()=>{$('#nBuang').classList.remove('yakin');$('#nBuang').textContent=tr('Buang')});
+$('#frmN').addEventListener('submit',e=>{e.preventDefault();if(!NE)return;const teks=$('#nTeks').value.replace(/\s+$/,'');
+  const lukisan=kvSiap?(kvAda?kv.toDataURL('image/png'):''):NE.lukisan;
+  if(!teks.trim()&&!lukisan&&!NE.gambar.length&&!NE.stiker.length){toast('Nota masih kosong');return}
+  const n={id:NE.id,teks,font:NE.font,warna:NE.warna,align:NE.align,saiz:NE.saiz,lukisan,gambar:NE.gambar,stiker:NE.stiker,dikemas:Date.now()};
+  const all=notaSemua(),L=notaHari(kPilih),i=L.findIndex(x=>String(x.id)===String(n.id));if(i>=0)L[i]=n;else L.push(n);all[kPilih]=L;
+  if(!simpanNotaSemua(all)){toast('Storan telefon penuh. Buang gambar atau nota lama dahulu.');return}
+  tutupN();render();toast('Nota disimpan')});
 // Widget skrin utama (APK)
 const WG=NATIVE&&CAPX.registerPlugin?CAPX.registerPlugin('JadualWidget'):null;let wgSig='';
 function kemasWidget(){if(!WG)return;try{const t=new Date(),k=ymd(t),{L}=binaHari(t),d=new Set(tanda(k)),A=L.filter(bolehTanda);
@@ -970,7 +1118,7 @@ function kemasWidget(){if(!WG)return;try{const t=new Date(),k=ymd(t),{L}=binaHar
 const JUDUL={hari:'Tugasan',kalendar:'Kalendar',habit:'Habit',fokus:'Fokus',matriks:'Matriks',tetapan:'Tetapan'};
 function render(){const t=new Date();$('#judul').textContent=JUDUL[pg]||'Tugasan';
   $('#tarikh').textContent=pg==='hari'?HARI[t.getDay()]+', '+t.getDate()+' '+BULAN[t.getMonth()]+' '+t.getFullYear():'';$('#tarikh').hidden=pg!=='hari';
-  $('#btnTambah').hidden=!(pg==='hari'||pg==='kalendar');document.body.dataset.pg=pg;
+  $('#btnTambah').hidden=pg!=='hari';document.body.dataset.pg=pg;
   if(pg==='hari')renderTugas();else if(pg==='kalendar')renderKalendar();else if(pg==='habit')renderHabit();else if(pg==='fokus')renderFokus();else if(pg==='matriks')renderMatriks();
   jadualPeringatan();kemasWidget()}
 function togolTugas(k,id){const on=!tanda(k).includes(id);setTanda(k,id,on);subList(id).forEach(x=>setTanda(k,id+'::'+x.id,on));render();
@@ -982,7 +1130,7 @@ function klikSenarai(e){
   const z=e.target.closest('[data-z]');if(z){const[k,id]=z.dataset.z.split('|');bukaItem(k,id);return}
   const c=e.target.closest('[data-t]');if(c){const[k,id]=c.dataset.t.split('|');togolTugas(k,id);return}
   const b=e.target.closest('[data-buka]');if(b){const[k,id]=b.dataset.buka.split('|');bukaItem(k,id)}}
-$('#senarai').addEventListener('click',klikSenarai);$('#kList').addEventListener('click',klikSenarai);
+$('#senarai').addEventListener('click',klikSenarai);
 $('#kGrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;kPilih=b.dataset.k;const d=dariKey(kPilih);if(d.getMonth()!==kBln.getMonth())kBln=new Date(d.getFullYear(),d.getMonth(),1);render()});
 $('#kPrev').addEventListener('click',()=>{kBln=new Date(kBln.getFullYear(),kBln.getMonth()-1,1);render()});
 $('#kNext').addEventListener('click',()=>{kBln=new Date(kBln.getFullYear(),kBln.getMonth()+1,1);render()});
