@@ -55,3 +55,5 @@ jobs:
             --title "Apps Jadual Harian (APK terkini)" \
             --notes "Muat turun jadual-harian.apk di bawah dan buka di telefon Android untuk pasang."
           gh release upload apk-terkini jadual-harian.apk --clobber
+          # Nombor versi untuk butang kemas kini dalam apps (jangan buang baris kod:)
+          gh release edit apk-terkini --notes "Muat turun jadual-harian.apk di bawah dan buka di telefon Android untuk pasang. Versi 1.0.${GITHUB_RUN_NUMBER}. kod:${GITHUB_RUN_NUMBER}"

@@ -20,7 +20,7 @@ for (const [src, name] of libs) {
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const item of ["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "vendor"]) {
+for (const item of ["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "vendor", "canva"]) {
   const src = join(root, item);
   if (existsSync(src)) cpSync(src, join(out, item), { recursive: true });
 }
