@@ -361,6 +361,64 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
 .ngam .nimg{width:100%;height:auto}
 #dlgN{max-height:92vh;overflow-y:auto}
 #dlgN [hidden],#nList [hidden]{display:none!important}
+/* Templat nota */
+#dlgT{width:min(480px,calc(100vw - 16px));height:92vh;max-height:92vh;padding:0;overflow:hidden}
+#dlgT[open]{display:flex;flex-direction:column}
+.thd{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}
+.thd h3{margin:0}
+.tchip{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;flex:none;scrollbar-width:none}
+.tchip button{flex:none;min-height:42px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;padding:0 16px}
+.tchip button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-tema=gelap] .tchip button[aria-pressed=true]{color:#000}
+.tlist{flex:1;overflow-y:auto;padding:4px 14px 14px}
+.tlist .tpil{margin-bottom:12px}
+.tpil{display:block;width:100%;border:3px solid var(--line);border-radius:18px;background:var(--card);padding:10px;text-align:start;color:var(--ink);font:inherit}
+.tpil[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
+.tpil .tpra{pointer-events:none;max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.tkosong{display:grid;place-items:center;min-height:90px;border:2px dashed var(--line);border-radius:12px;font-weight:800;color:var(--sub);font-size:15px}
+.tbawah{padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;background:var(--card)}
+.tbawah .btn{width:100%;min-height:52px;font-size:17px;border-radius:16px}
+.tp{border-radius:14px;background:color-mix(in srgb,var(--w) 9%,var(--card));padding:10px 10px 12px;border:1.5px solid color-mix(in srgb,var(--w) 30%,var(--card))}
+.tph{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--w);font-size:17px}
+:root[data-tema=gelap] .tph{color:color-mix(in srgb,var(--w) 55%,#fff)}
+.tb{margin-top:10px}
+.tl{display:block;font-weight:800;font-size:13px;color:var(--sub);margin:0 0 4px}
+.tbox{background:var(--card);border:1.5px solid color-mix(in srgb,var(--w) 35%,var(--card));border-radius:10px;padding:8px 10px;min-height:46px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tval{font-weight:700;overflow-wrap:anywhere}
+.ti,.tta{width:100%;min-height:42px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--w) 40%,var(--card));background:var(--card);color:var(--ink);padding:6px 10px;font:inherit;font-size:16px}
+.tta{min-height:80px;resize:vertical}
+.trow{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px dashed color-mix(in srgb,var(--w) 35%,var(--card))}
+.trow:last-child{border-bottom:0}
+.trow .tlab{flex:none;width:76px;font-weight:800;font-size:13px;color:var(--sub)}
+.trow .tval{flex:1;min-width:0}
+.trow .ti{flex:1;min-width:0;min-height:38px}
+.tck{width:32px;height:32px;flex:none;border-radius:9px;border:2px solid var(--w);background:var(--card);display:grid;place-items:center;padding:0;color:#fff}
+.tck svg{width:18px;height:18px;opacity:0}
+.tck[aria-pressed=true]{background:var(--w)}.tck[aria-pressed=true] svg{opacity:1}
+.tck.tdone+.tval{text-decoration:line-through;color:var(--sub)}
+.tgrid{display:grid;gap:4px 2px;align-items:center}
+.tgrid .tlab{font-weight:800;font-size:12px;color:var(--sub);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tgrid .tkol{font-weight:800;font-size:10px;color:var(--sub);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tg{height:36px;min-width:0;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--w)}
+.tg svg{width:22px;height:26px}
+.tg .isi{fill:transparent}.tg[aria-pressed=true] .isi{fill:currentColor}
+.tg.tick span{width:24px;height:24px;border-radius:7px;border:2px solid var(--w);display:grid;place-items:center}
+.tg.tick[aria-pressed=true] span{background:var(--w)}
+.tg.tick svg{width:16px;height:16px;color:#fff;opacity:0}.tg.tick[aria-pressed=true] svg{opacity:1}
+.tmood{display:flex;gap:6px;flex-wrap:wrap}
+.tmood>*{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid transparent;background:var(--card);font-size:26px;padding:0;filter:grayscale(.7);opacity:.6}
+.tmood>[aria-pressed=true]{border-color:var(--w);filter:none;opacity:1}
+.tstar{display:flex;gap:2px}
+.tstar>*{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;font-size:28px;padding:0;color:#c9ccd2;line-height:1}
+.tstar>[aria-pressed=true]{color:#f2b705}
+.tbuangt{margin-top:8px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--sub);font-weight:800;padding:0 12px}
+#nTplW:empty{display:none}#nTplW{margin:8px 0 4px}
+.nk{padding:10px 10px 4px}
+.nk>:first-child{margin-right:48px}
+.nk .nbuka{padding:10px 4px 12px}
+.nk .nst{padding:0 4px}
+.tpw{margin-bottom:6px;cursor:pointer}
+
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
 .seg button,.nb{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;padding:0 10px;display:inline-grid;place-items:center}
 .seg button[aria-pressed=true],.nb[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
@@ -504,9 +562,16 @@ body[data-pg=tetapan] nav button{color:var(--sub)}
     <div class="act"><span class="sp"></span><button type="button" class="btn ghost" id="mBatal">Batal</button><button type="submit" class="btn">Simpan</button></div>
   </form>
 </dialog>
+<dialog id="dlgT" aria-labelledby="tTajuk">
+  <div class="thd"><button type="button" class="wkarr" id="tTutup" aria-label="Tutup">‹</button><h3 id="tTajuk">Pilih templat</h3></div>
+  <div class="tchip" id="tKat"></div>
+  <div class="tlist" id="tList"></div>
+  <div class="tbawah"><button type="button" class="btn" id="tGuna">Guna templat</button></div>
+</dialog>
 <dialog id="dlgN" aria-labelledby="nTajuk">
   <form id="frmN" method="dialog">
     <h3 id="nTajuk">Nota baru</h3><div class="hint" id="nTarikh"></div>
+    <div id="nTplW"></div>
     <div class="seg" id="nMod"><button type="button" data-mod="taip" aria-pressed="true">Taip</button><button type="button" data-mod="tulis" aria-pressed="false">Tulis tangan</button></div>
     <div class="nbar" id="nBarTeks"><select id="nFont" aria-label="Jenis tulisan"></select><button type="button" class="nb" id="nKecil" aria-label="Kecilkan tulisan">A−</button><span class="nsz" id="nSaiz">17</span><button type="button" class="nb" id="nBesar" aria-label="Besarkan tulisan">A+</button></div>
     <div class="nwarna" id="nWarna"></div>
@@ -624,7 +689,16 @@ const EN={
 'Merah':'Red','Oren':'Orange','Hijau':'Green','Biru':'Blue','Ungu':'Purple','Coklat':'Brown','Kiri':'Left','Tengah':'Centre','Kanan':'Right',
 'Tulis nota di sini':'Write your note here','Ruang tulis tangan':'Handwriting area','Halus':'Thin','Tebal':'Thick','Pemadam':'Eraser','Undur':'Undo','Gambar':'Picture','Emoji':'Emoji','Sticker':'Sticker',
 'Buang gambar':'Remove picture','Buang sticker':'Remove sticker','Tiada nota. Tekan + untuk tambah.':'No notes. Tap + to add one.','Nota disimpan':'Note saved','Nota dibuang':'Note removed','Nota masih kosong':'The note is still empty',
-'Storan telefon penuh. Buang gambar atau nota lama dahulu.':'Phone storage is full. Remove pictures or old notes first.','Maksimum 12 sticker':'Up to 12 stickers','Maksimum 4 gambar':'Up to 4 pictures','Gambar tak dapat dibuka':'The picture could not be opened'};
+'Storan telefon penuh. Buang gambar atau nota lama dahulu.':'Phone storage is full. Remove pictures or old notes first.','Maksimum 12 sticker':'Up to 12 stickers','Maksimum 4 gambar':'Up to 4 pictures','Gambar tak dapat dibuka':'The picture could not be opened',
+'Pilih templat':'Choose a template','Guna templat':'Use template','📝 Nota kosong':'📝 Blank note','Buang templat':'Remove template','Tanda':'Tick',
+'Perancang':'Planner','Senarai':'To-do','Diari':'Diary','Belajar':'Study','Kehidupan':'Life',
+'Perancang harian':'Daily planner','Perancang mingguan':'Weekly planner','3 perkara utama':'Top 3 things','Senarai tugasan':'Task list','Senarai beli-belah':'Shopping list','Diari harian':'Daily diary','Jurnal syukur':'Gratitude journal',
+'Nota kelas':'Class notes','Jadual belajar':'Study timetable','Penjejak air':'Water tracker','Penjejak solat':'Prayer tracker','Bajet harian':'Daily budget',
+'Matlamat hari ini':'Today\'s goals','Jadual':'Schedule','Fokus minggu ini':'This week\'s focus','Rancangan setiap hari':'Plan for each day','Perkara paling penting':'Most important','Kalau sempat':'If there is time',
+'Kedai':'Shop','Bajet':'Budget','Barang':'Items','Perasaan hari ini':'How I feel today','Apa yang berlaku hari ini':'What happened today','Saya bersyukur untuk':'I am grateful for','Nilai hari ini':'Rate today',
+'Doa dan hajat':'Prayers and wishes','Esok saya mahu':'Tomorrow I want to','Subjek':'Subject','Topik':'Topic','Isi penting':'Key points','Soalan untuk ditanya':'Questions to ask','Ringkasan':'Summary',
+'Subjek setiap hari':'Subject for each day','Sasaran minggu ini':'This week\'s targets','Sasaran harian':'Daily target','8 gelas':'8 glasses','Gelas air':'Glasses of water','Renungan':'Reflection',
+'Solat 5 waktu':'5 daily prayers','Zikir dan selawat':'Zikir and selawat','Duit masuk':'Money in','Belanja hari ini':'Spending today','Baki':'Balance'};
 const HARI_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BULAN_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ENPRE=[['Ditambah: ','Added: '],['Dah siap: ','Done: '],['Tanda siap: ','Mark done: '],['Buang: ','Remove: '],['Senarai: ','List: '],['Habit ditambah: ','Habit added: '],['Tambah: ','Add: '],['Ubah habit: ','Edit habit: '],
  ['Dipindah ke setiap ','Moved to every '],['Disimpan untuk setiap ','Saved for every '],['Dipindah ke ','Moved to '],['Tugasan disimpan untuk ','Task saved for '],['Disimpan untuk ','Saved for '],
@@ -1034,14 +1108,16 @@ const notaHari=k=>{const a=notaSemua()[k];return Array.isArray(a)?a:[]};
 function simpanNotaSemua(all){try{localStorage.setItem('jh_nota',JSON.stringify(all));return true}catch(e){return false}}
 const nFont=id=>(NF.find(f=>f[0]===id)||NF[0])[2];
 const nWarna=w=>w&&w!=='ink'?w:'var(--ink)';
-function kadNota(n){const ada=(n.teks||'').trim()||n.lukisan||(n.gambar&&n.gambar.length)||(n.stiker&&n.stiker.length);
-  return'<div class="nk"><button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="Ubah nota" data-asal="1">'
-  +(n.stiker&&n.stiker.length?'<div class="nst">'+n.stiker.map(esc).join('')+'</div>':'')
+function kadNota(n){const T=n.tpl&&tplCari(n.tpl.id);const bebas=(n.teks||'').trim()||n.lukisan||(n.gambar&&n.gambar.length);const ada=bebas||(n.stiker&&n.stiker.length)||T;
+  return'<div class="nk" data-nk="'+esc(n.id)+'">'
+  +(n.stiker&&n.stiker.length?'<div class="nst" data-asal="1">'+n.stiker.map(esc).join('')+'</div>':'')
+  +(T?'<div class="tpw">'+tplHTML(T,n.tpl.data,'kad')+'</div>':'')
+  +(bebas||!ada?'<button type="button" class="nbuka" data-nid="'+esc(n.id)+'" aria-label="Ubah nota" data-asal="1">':'')
   +(n.teks?'<div class="ntx" style="font-family:'+esc(nFont(n.font))+';color:'+esc(nWarna(n.warna))+';text-align:'+esc(n.align||'left')+';font-size:'+(Number(n.saiz)||17)+'px">'+esc(n.teks)+'</div>':'')
   +(n.lukisan?'<img class="nimg nlk" alt="" src="'+esc(n.lukisan)+'">':'')
   +(n.gambar&&n.gambar.length?'<div class="ngam">'+n.gambar.map(g=>'<img class="nimg" alt="" src="'+esc(g)+'">').join('')+'</div>':'')
   +(ada?'':'<div class="ntx" style="color:var(--sub)">…</div>')
-  +'</button><button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
+  +(bebas||!ada?'</button>':'')+'<button type="button" class="nx" data-nbuang="'+esc(n.id)+'" aria-label="Buang nota">−</button></div>'}
 function lukisNota(){const L=notaHari(kPilih);$('#nList').innerHTML=L.length?L.map(kadNota).join(''):'<p class="kosong">Tiada nota. Tekan + untuk tambah.</p>'}
 const dN=$('#dlgN');let NE=null;// nota yang sedang diubah
 const kv=$('#nKanvas'),kx=kv.getContext('2d');let kvSiap=false,kvAda=false,kvUndo=[],kvPen=3,kvPadam=false,kvLukis=false,kvAkhir=null;
@@ -1051,65 +1127,134 @@ function nKanvasSedia(){const w=kv.clientWidth,h=kv.clientHeight;if(!w)return;co
   const src=lama||(NE&&NE.lukisan);if(src){const im=new Image();im.onload=()=>{kx.globalCompositeOperation='source-over';kx.drawImage(im,0,0,w,h);kvAda=true};im.src=src}}
 function nPosisi(e){const b=kv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
 function nSimpanUndo(){try{kvUndo.push(kx.getImageData(0,0,kv.width,kv.height));if(kvUndo.length>15)kvUndo.shift()}catch(e){}}
-kv.addEventListener('pointerdown',e=>{if(!kvSiap)nKanvasSedia();e.preventDefault();try{kv.setPointerCapture(e.pointerId)}catch(x){}nSimpanUndo();kvLukis=true;kvAkhir=nPosisi(e);
+kv.addEventListener('pointerdown',e=>{if(!NE)return;if(!kvSiap)nKanvasSedia();e.preventDefault();try{kv.setPointerCapture(e.pointerId)}catch(x){}nSimpanUndo();kvLukis=true;kvAkhir=nPosisi(e);
   kx.globalCompositeOperation=kvPadam?'destination-out':'source-over';kx.strokeStyle=NE.warna&&NE.warna!=='ink'?NE.warna:'#111a24';kx.lineWidth=kvPadam?kvPen*4:kvPen;
   kx.beginPath();kx.arc(kvAkhir[0],kvAkhir[1],kx.lineWidth/2,0,Math.PI*2);kx.fillStyle=kx.strokeStyle;kx.fill();kvAda=true});
 kv.addEventListener('pointermove',e=>{if(!kvLukis)return;e.preventDefault();const p=nPosisi(e);kx.beginPath();kx.moveTo(kvAkhir[0],kvAkhir[1]);kx.lineTo(p[0],p[1]);kx.stroke();kvAkhir=p});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>kv.addEventListener(ev,()=>{kvLukis=false}));
-function nMod(m){NE.mod=m;document.querySelectorAll('#nMod [data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===m)));
+function nMod(m){if(!NE)return;NE.mod=m;document.querySelectorAll('#nMod [data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===m)));
   $('#nTeksW').hidden=m!=='taip';$('#nBarTeks').hidden=m!=='taip';$('#nAlign').hidden=m!=='taip';$('#nLukisW').hidden=m!=='tulis';if(m==='tulis')requestAnimationFrame(nKanvasSedia);nGaya()}
-function nGaya(){const t=$('#nTeks');t.style.fontFamily=nFont(NE.font);t.style.color=nWarna(NE.warna);t.style.textAlign=NE.align;t.style.fontSize=NE.saiz+'px';$('#nSaiz').textContent=NE.saiz;
+function nGaya(){if(!NE)return;const t=$('#nTeks');t.style.fontFamily=nFont(NE.font);t.style.color=nWarna(NE.warna);t.style.textAlign=NE.align;t.style.fontSize=NE.saiz+'px';$('#nSaiz').textContent=NE.saiz;
   document.querySelectorAll('#nWarna [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===NE.warna)));
   document.querySelectorAll('#nAlign [data-al]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.al===NE.align)));
   document.querySelectorAll('#nLukisW [data-pen]').forEach(b=>b.setAttribute('aria-pressed',String(!kvPadam&&Number(b.dataset.pen)===kvPen)));$('#nPadam').setAttribute('aria-pressed',String(kvPadam))}
-function nLampir(){$('#nLampir').innerHTML=NE.gambar.map((g,i)=>'<div class="lp"><img alt="" src="'+esc(g)+'"><button type="button" data-bg="'+i+'" aria-label="Buang gambar">×</button></div>').join('')
+function nLampir(){if(!NE)return;$('#nLampir').innerHTML=NE.gambar.map((g,i)=>'<div class="lp"><img alt="" src="'+esc(g)+'"><button type="button" data-bg="'+i+'" aria-label="Buang gambar">×</button></div>').join('')
   +NE.stiker.map((x,i)=>'<div class="lp">'+esc(x)+'<button type="button" data-bs="'+i+'" aria-label="Buang sticker">×</button></div>').join('')}
-function bukaNota(id){const n=id?notaHari(kPilih).find(x=>String(x.id)===String(id)):null;
-  NE={id:n?n.id:'n'+Date.now().toString(36),baru:!n,teks:n?n.teks||'':'',font:n?n.font||'biasa':'biasa',warna:n?n.warna||'ink':'ink',align:n?n.align||'left':'left',saiz:n?Number(n.saiz)||17:17,lukisan:n?n.lukisan||'':'',gambar:n&&n.gambar?n.gambar.slice():[],stiker:n&&n.stiker?n.stiker.slice():[],mod:n&&n.lukisan&&!n.teks?'tulis':'taip'};
+function bukaNota(id,tplId){const n=id?notaHari(kPilih).find(x=>String(x.id)===String(id)):null;
+  NE={id:n?n.id:'n'+Date.now().toString(36),baru:!n,teks:n?n.teks||'':'',font:n?n.font||'biasa':'biasa',warna:n?n.warna||'ink':'ink',align:n?n.align||'left':'left',saiz:n?Number(n.saiz)||17:17,lukisan:n?n.lukisan||'':'',gambar:n&&n.gambar?n.gambar.slice():[],stiker:n&&n.stiker?n.stiker.slice():[],mod:n&&n.lukisan&&!n.teks?'tulis':'taip',
+    tpl:n?(n.tpl?JSON.parse(JSON.stringify(n.tpl)):null):(tplId&&tplCari(tplId)?{id:tplId,data:{}}:null)};
   $('#nTajuk').textContent=n?'Ubah nota':'Nota baru';const d=dariKey(kPilih);$('#nTarikh').textContent=HARI[d.getDay()]+', '+d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear();
   $('#nTeks').value=NE.teks;$('#nFont').value=NE.font;$('#nBuang').hidden=!n;$('#nEmoji').hidden=true;$('#nStiker').hidden=true;$('#nEmojiB').setAttribute('aria-pressed','false');$('#nStikerB').setAttribute('aria-pressed','false');
   kvSiap=false;kvAda=false;kvUndo=[];kvPen=3;kvPadam=false;kx.clearRect(0,0,kv.width,kv.height);
-  nLampir();dN.showModal?dN.showModal():dN.setAttribute('open','');nMod(NE.mod)}
+  nLampir();lukisTplEdit();dN.showModal?dN.showModal():dN.setAttribute('open','');dN.scrollTop=0;nMod(NE.mod)}
 const tutupN=()=>dN.close?dN.close():dN.removeAttribute('open');
 $('#nFont').innerHTML=NF.map(f=>'<option value="'+f[0]+'" style="font-family:'+esc(f[2])+'">'+f[1]+'</option>').join('');
 $('#nWarna').innerHTML=NW.map(([w,n])=>'<button type="button" data-w="'+w+'" aria-label="'+n+'" title="'+n+'" style="background:'+(w==='ink'?'#111a24':w)+'"></button>').join('');
 $('#nEmoji').innerHTML=NEMOJI.map(x=>'<button type="button" data-em="'+x+'">'+x+'</button>').join('');
 $('#nStiker').innerHTML=NSTIKER.map(x=>'<button type="button" data-st="'+x+'">'+x+'</button>').join('');
-$('#nTambah').addEventListener('click',()=>bukaNota(null));
+$('#nTambah').addEventListener('click',()=>bukaPilihTpl());
 $('#nList').addEventListener('click',e=>{const x=e.target.closest('[data-nbuang]');if(x){if(!x.classList.contains('yakin')){x.classList.add('yakin');x.textContent=tr('Buang?');setTimeout(()=>{if(x.isConnected){x.classList.remove('yakin');x.textContent='−'}},3000);return}
     const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==x.dataset.nbuang);if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);render();toast('Nota dibuang');return}
-  const b=e.target.closest('[data-nid]');if(b)bukaNota(b.dataset.nid)});
+  const nk=e.target.closest('[data-nk]');if(!nk)return;const el=e.target.closest(TSEL);
+  if(el){const all=notaSemua(),L=notaHari(kPilih),n=L.find(x=>String(x.id)===nk.dataset.nk);if(n&&n.tpl){n.tpl.data=n.tpl.data||{};if(tplTogol(el,n.tpl.data)){all[kPilih]=L;if(!simpanNotaSemua(all)){toast('Storan telefon penuh. Buang gambar atau nota lama dahulu.');return}lukisNota()}}return}
+  bukaNota(nk.dataset.nk)});
 $('#nMod').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(b)nMod(b.dataset.mod)});
-$('#nFont').addEventListener('change',e=>{NE.font=e.target.value;nGaya()});
-$('#nKecil').addEventListener('click',()=>{NE.saiz=Math.max(12,NE.saiz-2);nGaya()});
-$('#nBesar').addEventListener('click',()=>{NE.saiz=Math.min(36,NE.saiz+2);nGaya()});
-$('#nWarna').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){NE.warna=b.dataset.w;nGaya()}});
-$('#nAlign').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b){NE.align=b.dataset.al;nGaya()}});
+$('#nFont').addEventListener('change',e=>{if(!NE)return;NE.font=e.target.value;nGaya()});
+$('#nKecil').addEventListener('click',()=>{if(!NE)return;NE.saiz=Math.max(12,NE.saiz-2);nGaya()});
+$('#nBesar').addEventListener('click',()=>{if(!NE)return;NE.saiz=Math.min(36,NE.saiz+2);nGaya()});
+$('#nWarna').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b&&NE){NE.warna=b.dataset.w;nGaya()}});
+$('#nAlign').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(b&&NE){NE.align=b.dataset.al;nGaya()}});
 $('#nLukisW').addEventListener('click',e=>{const b=e.target.closest('[data-pen]');if(b){kvPen=Number(b.dataset.pen);kvPadam=false;nGaya()}});
 $('#nPadam').addEventListener('click',()=>{kvPadam=!kvPadam;nGaya()});
 $('#nUndur').addEventListener('click',()=>{const u=kvUndo.pop();if(u)kx.putImageData(u,0,0)});
 $('#nKosongkan').addEventListener('click',()=>{nSimpanUndo();kx.save();kx.setTransform(1,0,0,1,0,0);kx.clearRect(0,0,kv.width,kv.height);kx.restore();kvAda=false});
 $('#nEmojiB').addEventListener('click',()=>{const on=$('#nEmoji').hidden;$('#nEmoji').hidden=!on;$('#nStiker').hidden=true;$('#nEmojiB').setAttribute('aria-pressed',String(on));$('#nStikerB').setAttribute('aria-pressed','false')});
 $('#nStikerB').addEventListener('click',()=>{const on=$('#nStiker').hidden;$('#nStiker').hidden=!on;$('#nEmoji').hidden=true;$('#nStikerB').setAttribute('aria-pressed',String(on));$('#nEmojiB').setAttribute('aria-pressed','false')});
-$('#nEmoji').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;if(NE.mod!=='taip')nMod('taip');const t=$('#nTeks'),a=t.selectionStart??t.value.length,z=t.selectionEnd??t.value.length;
+$('#nEmoji').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b||!NE)return;if(NE.mod!=='taip')nMod('taip');const t=$('#nTeks'),a=t.selectionStart??t.value.length,z=t.selectionEnd??t.value.length;
   t.value=t.value.slice(0,a)+b.dataset.em+t.value.slice(z);const p=a+b.dataset.em.length;try{t.setSelectionRange(p,p)}catch(x){}});
-$('#nStiker').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(NE.stiker.length>=12){toast('Maksimum 12 sticker');return}NE.stiker.push(b.dataset.st);nLampir()});
-$('#nLampir').addEventListener('click',e=>{const g=e.target.closest('[data-bg]'),st=e.target.closest('[data-bs]');if(g){NE.gambar.splice(Number(g.dataset.bg),1);nLampir()}else if(st){NE.stiker.splice(Number(st.dataset.bs),1);nLampir()}});
+$('#nStiker').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b||!NE)return;if(NE.stiker.length>=12){toast('Maksimum 12 sticker');return}NE.stiker.push(b.dataset.st);nLampir()});
+$('#nLampir').addEventListener('click',e=>{if(!NE)return;const g=e.target.closest('[data-bg]'),st=e.target.closest('[data-bs]');if(g){NE.gambar.splice(Number(g.dataset.bg),1);nLampir()}else if(st){NE.stiker.splice(Number(st.dataset.bs),1);nLampir()}});
 function kecilGambar(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const m=900,sk=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
   c.width=Math.round(im.width*sk);c.height=Math.round(im.height*sk);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.75))};
   im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
-$('#nGambar').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){if(NE.gambar.length>=4){toast('Maksimum 4 gambar');break}try{NE.gambar.push(await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}nLampir()});
+$('#nGambar').addEventListener('change',async e=>{if(!NE)return;const fs=[...e.target.files];e.target.value='';for(const f of fs){if(NE.gambar.length>=4){toast('Maksimum 4 gambar');break}try{NE.gambar.push(await kecilGambar(f))}catch(x){toast('Gambar tak dapat dibuka')}}nLampir()});
 $('#nBatal').addEventListener('click',tutupN);
 $('#nBuang').addEventListener('click',()=>{const b=$('#nBuang');if(!b.classList.contains('yakin')){b.classList.add('yakin');b.textContent=tr('Buang?');return}
   const all=notaSemua();all[kPilih]=notaHari(kPilih).filter(n=>String(n.id)!==String(NE.id));if(!all[kPilih].length)delete all[kPilih];simpanNotaSemua(all);tutupN();render();toast('Nota dibuang')});
 dN.addEventListener('close',()=>{$('#nBuang').classList.remove('yakin');$('#nBuang').textContent=tr('Buang')});
 $('#frmN').addEventListener('submit',e=>{e.preventDefault();if(!NE)return;const teks=$('#nTeks').value.replace(/\s+$/,'');
   const lukisan=kvSiap?(kvAda?kv.toDataURL('image/png'):''):NE.lukisan;
-  if(!teks.trim()&&!lukisan&&!NE.gambar.length&&!NE.stiker.length){toast('Nota masih kosong');return}
-  const n={id:NE.id,teks,font:NE.font,warna:NE.warna,align:NE.align,saiz:NE.saiz,lukisan,gambar:NE.gambar,stiker:NE.stiker,dikemas:Date.now()};
+  if(!teks.trim()&&!lukisan&&!NE.gambar.length&&!NE.stiker.length&&!NE.tpl){toast('Nota masih kosong');return}
+  const n={id:NE.id,teks,font:NE.font,warna:NE.warna,align:NE.align,saiz:NE.saiz,lukisan,gambar:NE.gambar,stiker:NE.stiker,tpl:NE.tpl||null,dikemas:Date.now()};
   const all=notaSemua(),L=notaHari(kPilih),i=L.findIndex(x=>String(x.id)===String(n.id));if(i>=0)L[i]=n;else L.push(n);all[kPilih]=L;
   if(!simpanNotaSemua(all)){toast('Storan telefon penuh. Buang gambar atau nota lama dahulu.');return}
   tutupN();render();toast('Nota disimpan')});
+
+// ===== Templat nota =====
+const TKAT=[['perancang','Perancang'],['senarai','Senarai'],['diari','Diari'],['belajar','Belajar'],['hidup','Kehidupan']];
+const HMG=[1,2,3,4,5,6,0];
+const TPL=[
+ {id:'harian',kat:'perancang',nama:'Perancang harian',ikon:'🗓️',w:'#4a7fe0',b:[{t:'senarai',k:'goal',l:'Matlamat hari ini',n:5},{t:'jadual',k:'masa',l:'Jadual',baris:['06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00']},{t:'kotak',k:'nota',l:'Nota'}]},
+ {id:'mingguan',kat:'perancang',nama:'Perancang mingguan',ikon:'📅',w:'#7c5cd6',b:[{t:'medan',k:'fokus',l:'Fokus minggu ini'},{t:'jadual',k:'hari',l:'Rancangan setiap hari',hari:1,baris:HMG},{t:'kotak',k:'nota',l:'Nota'}]},
+ {id:'utama',kat:'senarai',nama:'3 perkara utama',ikon:'⭐',w:'#d39400',b:[{t:'senarai',k:'utama',l:'Perkara paling penting',n:3},{t:'senarai',k:'lain',l:'Kalau sempat',n:4},{t:'kotak',k:'nota',l:'Nota'}]},
+ {id:'tugasan',kat:'senarai',nama:'Senarai tugasan',ikon:'✅',w:'#2e9d5b',b:[{t:'senarai',k:'tugas',l:'Tugasan',n:8},{t:'kotak',k:'nota',l:'Nota'}]},
+ {id:'belanja',kat:'senarai',nama:'Senarai beli-belah',ikon:'🛒',w:'#e0672e',b:[{t:'medan',k:'kedai',l:'Kedai'},{t:'medan',k:'bajet',l:'Bajet'},{t:'senarai',k:'barang',l:'Barang',n:10}]},
+ {id:'diari',kat:'diari',nama:'Diari harian',ikon:'📔',w:'#d6487e',b:[{t:'mood',k:'mood',l:'Perasaan hari ini'},{t:'kotak',k:'cerita',l:'Apa yang berlaku hari ini'},{t:'senarai',k:'syukur',l:'Saya bersyukur untuk',n:3},{t:'bintang',k:'nilai',l:'Nilai hari ini',n:5}]},
+ {id:'syukur',kat:'diari',nama:'Jurnal syukur',ikon:'🤲',w:'#22968a',b:[{t:'senarai',k:'syukur',l:'Saya bersyukur untuk',n:5},{t:'kotak',k:'doa',l:'Doa dan hajat'},{t:'kotak',k:'esok',l:'Esok saya mahu'}]},
+ {id:'kelas',kat:'belajar',nama:'Nota kelas',ikon:'📚',w:'#3a74d0',b:[{t:'medan',k:'subjek',l:'Subjek'},{t:'medan',k:'topik',l:'Topik'},{t:'kotak',k:'isi',l:'Isi penting'},{t:'senarai',k:'soalan',l:'Soalan untuk ditanya',n:3},{t:'kotak',k:'ringkas',l:'Ringkasan'}]},
+ {id:'belajar',kat:'belajar',nama:'Jadual belajar',ikon:'✏️',w:'#8e4fd6',b:[{t:'jadual',k:'hari',l:'Subjek setiap hari',hari:1,baris:HMG},{t:'senarai',k:'sasaran',l:'Sasaran minggu ini',n:4},{t:'kotak',k:'nota',l:'Nota'}]},
+ {id:'air',kat:'hidup',nama:'Penjejak air',ikon:'💧',w:'#1f8fd6',b:[{t:'medan',k:'sasaran',l:'Sasaran harian',ph:'8 gelas'},{t:'grid',k:'air',l:'Gelas air',baris:HMG,n:8,ikon:'gelas'},{t:'kotak',k:'nota',l:'Nota'},{t:'kotak',k:'renung',l:'Renungan'}]},
+ {id:'solat',kat:'hidup',nama:'Penjejak solat',ikon:'🕌',w:'#13917a',b:[{t:'grid',k:'solat',l:'Solat 5 waktu',baris:HMG,kolum:['Subuh','Zohor','Asar','Maghrib','Isyak'],ikon:'tick'},{t:'kotak',k:'zikir',l:'Zikir dan selawat'}]},
+ {id:'bajet',kat:'hidup',nama:'Bajet harian',ikon:'💰',w:'#c27c0e',b:[{t:'medan',k:'masuk',l:'Duit masuk'},{t:'senarai',k:'belanja',l:'Belanja hari ini',n:6},{t:'medan',k:'baki',l:'Baki'}]}];
+const tplCari=id=>TPL.find(t=>t.id===id);
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const GELAS='<svg viewBox="0 0 22 26"><path class="isi" d="M5 8h12l-1.3 14.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M3 3h16l-2 19.2A2 2 0 0 1 15 24H7a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const MOOD=['😄','🙂','😐','😢','😡'];
+const tLabel=(x,b)=>b.hari?HARI[x]:x;
+function tplHTML(T,d,mod){d=d||{};const ed=mod==='edit',pra=mod==='pra',v=(x)=>'<span class="tval" data-asal="1">'+esc(x||'')+'</span>';
+  let h='<div class="tp" style="--w:'+T.w+'"><div class="tph"><span>'+T.ikon+'</span><span>'+T.nama+'</span></div>';
+  T.b.forEach(b=>{h+='<div class="tb">';const k=b.k;
+    if(b.t==='medan'){h+=ed?'<label class="tl" for="tf_'+k+'">'+b.l+'</label><input type="text" class="ti" id="tf_'+k+'" data-tk="'+k+'" maxlength="80" placeholder="'+esc(b.ph||'')+'" value="'+esc(d[k]||'')+'">':'<div class="trow"><span class="tlab">'+b.l+'</span>'+v(d[k]||(pra?'':''))+'</div>'}
+    else if(b.t==='kotak'){h+=ed?'<label class="tl" for="tf_'+k+'">'+b.l+'</label><textarea class="tta" id="tf_'+k+'" data-tk="'+k+'" maxlength="1000">'+esc(d[k]||'')+'</textarea>':'<span class="tl">'+b.l+'</span><div class="tbox" data-asal="1">'+esc(d[k]||'')+'</div>'}
+    else if(b.t==='senarai'){const a=Array.isArray(d[k])?d[k]:[],n=pra?Math.min(b.n,4):b.n;h+='<span class="tl">'+b.l+'</span>';
+      for(let i=0;i<n;i++){const it=a[i]||{},on=!!it.s;h+='<div class="trow"><button type="button" class="tck'+(on?' tdone':'')+'" data-tt="'+k+'|'+i+'" aria-pressed="'+on+'" aria-label="Tanda">'+TICK+'</button>'+(ed?'<input type="text" class="ti" data-tk="'+k+'|'+i+'" maxlength="80" aria-label="'+b.l+' '+(i+1)+'" value="'+esc(it.t||'')+'">':v(it.t))+'</div>'}}
+    else if(b.t==='jadual'){const a=Array.isArray(d[k])?d[k]:[],L=pra?b.baris.slice(0,4):b.baris;h+='<span class="tl">'+b.l+'</span>';
+      L.forEach((x,i)=>{h+='<div class="trow"><span class="tlab">'+esc(tLabel(x,b))+'</span>'+(ed?'<input type="text" class="ti" data-tk="'+k+'|'+i+'" maxlength="80" aria-label="'+esc(tLabel(x,b))+'" value="'+esc(a[i]||'')+'">':v(a[i]))+'</div>'})}
+    else if(b.t==='grid'){const g=d[k]&&typeof d[k]==='object'?d[k]:{},kol=b.kolum||Array.from({length:b.n},()=>''),nk=kol.length;
+      h+='<span class="tl">'+b.l+'</span><div class="tgrid" style="grid-template-columns:'+(b.kolum?'64px':'72px')+' repeat('+nk+',minmax(0,1fr))">';
+      if(b.kolum)h+='<span></span>'+kol.map(c=>'<span class="tkol">'+esc(c)+'</span>').join('');
+      b.baris.forEach((x,r)=>{h+='<span class="tlab">'+esc(tLabel(x,{hari:1}))+'</span>';for(let c=0;c<nk;c++){const on=!!g[r+'-'+c];
+        h+='<button type="button" class="tg'+(b.ikon==='tick'?' tick':'')+'" data-tg="'+k+'|'+r+'|'+c+'" aria-pressed="'+on+'" aria-label="'+esc(HARI[x]+' '+(b.kolum?kol[c]:(c+1)))+'">'+(b.ikon==='tick'?'<span>'+TICK+'</span>':GELAS)+'</button>'}});h+='</div>'}
+    else if(b.t==='mood'){h+='<span class="tl">'+b.l+'</span><div class="tmood">'+MOOD.map(m=>'<button type="button" data-tm="'+k+'|'+m+'" aria-pressed="'+(d[k]===m)+'">'+m+'</button>').join('')+'</div>'}
+    else if(b.t==='bintang'){const n=Number(d[k])||0;h+='<span class="tl">'+b.l+'</span><div class="tstar">'+Array.from({length:b.n},(_,i)=>'<button type="button" data-tb="'+k+'|'+(i+1)+'" aria-pressed="'+(i<n)+'" aria-label="'+(i+1)+' / '+b.n+'">★</button>').join('')+'</div>'}
+    h+='</div>'});
+  if(ed)h+='<button type="button" class="tbuangt" data-tbuang="1">Buang templat</button>';
+  return h+'</div>'}
+// tanda/gelas/mood/bintang: ubah data, pulang true kalau ada perubahan
+function tplTogol(el,d){let m;
+  if((m=el.dataset.tt)){const[k,i]=m.split('|');const a=Array.isArray(d[k])?d[k]:[];a[i]=Object.assign({t:''},a[i]||{});a[i].s=!a[i].s;for(let j=0;j<a.length;j++)if(!a[j])a[j]={t:'',s:false};d[k]=a;return true}
+  if((m=el.dataset.tg)){const[k,r,c]=m.split('|');const g=d[k]&&typeof d[k]==='object'?d[k]:{};const key=r+'-'+c;if(g[key])delete g[key];else g[key]=1;d[k]=g;return true}
+  if((m=el.dataset.tm)){const i=m.indexOf('|'),k=m.slice(0,i),v=m.slice(i+1);d[k]=d[k]===v?'':v;return true}
+  if((m=el.dataset.tb)){const[k,n]=m.split('|');d[k]=Number(d[k])===Number(n)?0:Number(n);return true}
+  return false}
+const TSEL='[data-tt],[data-tg],[data-tm],[data-tb]';
+// Pilih templat
+const dT=$('#dlgT');let tKat='perancang',tPilih='';
+function lukisPilihTpl(){$('#tKat').innerHTML=TKAT.map(([k,n])=>'<button type="button" data-kat="'+k+'" aria-pressed="'+(k===tKat)+'">'+n+'</button>').join('');
+  $('#tList').innerHTML='<button type="button" class="tpil" data-tpl="" aria-pressed="'+(tPilih==='')+'"><div class="tkosong">📝 Nota kosong</div></button>'
+   +TPL.filter(t=>t.kat===tKat).map(t=>'<button type="button" class="tpil" data-tpl="'+t.id+'" aria-pressed="'+(tPilih===t.id)+'"><div class="tpra">'+tplHTML(t,{},'pra').replace(/<button\b/g,'<span').replace(/<\/button>/g,'</span>')+'</div></button>').join('')}
+function bukaPilihTpl(){tPilih='';lukisPilihTpl();$('#tList').scrollTop=0;dT.showModal?dT.showModal():dT.setAttribute('open','')}
+const tutupT=()=>dT.close?dT.close():dT.removeAttribute('open');
+$('#tKat').addEventListener('click',e=>{const b=e.target.closest('[data-kat]');if(!b)return;tKat=b.dataset.kat;lukisPilihTpl();$('#tList').scrollTop=0});
+$('#tList').addEventListener('click',e=>{const b=e.target.closest('[data-tpl]');if(!b)return;tPilih=b.dataset.tpl;document.querySelectorAll('#tList [data-tpl]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('#tTutup').addEventListener('click',tutupT);
+$('#tGuna').addEventListener('click',()=>{const id=tPilih;tutupT();bukaNota(null,id)});
+// Templat dalam borang nota
+function lukisTplEdit(){$('#nTplW').innerHTML=NE.tpl&&tplCari(NE.tpl.id)?tplHTML(tplCari(NE.tpl.id),NE.tpl.data,'edit'):''}
+$('#nTplW').addEventListener('input',e=>{const t=e.target.closest('[data-tk]');if(!t||!NE.tpl)return;const d=NE.tpl.data,[k,i]=t.dataset.tk.split('|');
+  if(i==null)d[k]=t.value;else{const b=tplCari(NE.tpl.id).b.find(x=>x.k===k);const a=Array.isArray(d[k])?d[k]:[];if(b.t==='senarai'){a[i]=Object.assign({s:false},a[i]||{});a[i].t=t.value;for(let j=0;j<a.length;j++)if(!a[j])a[j]={t:'',s:false}}else{a[i]=t.value;for(let j=0;j<a.length;j++)if(a[j]==null)a[j]=''}d[k]=a}});
+$('#nTplW').addEventListener('click',e=>{if(!NE||!NE.tpl)return;if(e.target.closest('[data-tbuang]')){NE.tpl=null;lukisTplEdit();return}
+  const el=e.target.closest(TSEL);if(el&&tplTogol(el,NE.tpl.data)){const y=$('#dlgN').scrollTop;lukisTplEdit();$('#dlgN').scrollTop=y}});
 // Widget skrin utama (APK)
 const WG=NATIVE&&CAPX.registerPlugin?CAPX.registerPlugin('JadualWidget'):null;let wgSig='';
 function kemasWidget(){if(!WG)return;try{const t=new Date(),k=ymd(t),{L}=binaHari(t),d=new Set(tanda(k)),A=L.filter(bolehTanda);
